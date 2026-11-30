@@ -64,8 +64,10 @@
       flex-shrink: 0;
     }
     @media print {
-      .site-header, .campaign-banner, .mobile-sticky-cta-bar, .no-print, footer { display: none !important; }
-      body { background: #fff !important; color: #000 !important; padding: 0 !important; }
+      .site-header, .campaign-banner, .mobile-sticky-cta-bar, .uikey-wa-float-widget, #uikeyFloatingWaChatWidget, .no-print, footer { display: none !important; }
+      body { background: #fff !important; color: #000 !important; padding: 0 !important; margin: 0 !important; }
+      #view-qr .grid-2 { display: flex !important; justify-content: center !important; align-items: center !important; min-height: 92vh !important; }
+      #view-qr .card-featured { margin: 0 auto !important; max-width: 420px !important; width: 100% !important; box-shadow: none !important; }
     }
     img, svg, video, canvas { max-width: 100%; height: auto; }
   </style>
@@ -1313,18 +1315,7 @@
           </div>
 
           <!-- Right: Live Co-Branded QR Standee Poster Card (Responsive on 320px Mobile to 4K Desktop) -->
-          <div class="card card-featured" style="background:#FFFFFF; color:#0F172A; text-align:center; padding:1.25rem;">
-            <div style="background:#050811; color:#FFFFFF; padding:0.75rem 0.9rem; border-radius:0.85rem; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.5rem; margin-bottom:1rem;">
-              <div style="display:flex; align-items:center; gap:0.55rem; text-align:left;">
-                <img src="uikeylabs-logo.webp" alt="UIKEY LABS Logo" width="36" height="36" style="border-radius:0.45rem; border:1px solid #22D3EE; flex-shrink:0;" />
-                <div>
-                  <strong style="display:block; font-size:0.88rem;"><span style="color:#22D3EE">UIKEY</span> <span style="color:#FBBF24">LABS</span></strong>
-                  <span style="font-size:0.64rem; color:#CBD5E1;">DIGITAL PARTNER • uikeylabs.com</span>
-                </div>
-              </div>
-              <span class="badge-pill badge-amber" style="font-size:0.64rem;">100% DIRECT UPI</span>
-            </div>
-
+          <div class="card card-featured" style="background:#FFFFFF; color:#0F172A; text-align:center; padding:1.5rem 1.25rem;">
             <span id="previewCategoryBadge" style="display:inline-block; padding:0.22rem 0.65rem; border-radius:999px; background:#0F172A; color:#FBBF24; font-size:0.68rem; font-weight:800; max-width:100%;">
               VERIFIED RETAIL &amp; KIRANA STORE
             </span>
