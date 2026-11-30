@@ -16,6 +16,130 @@
   <style>
     *,*::before,*::after{box-sizing:border-box;min-width:0}
     html,body{width:100%!important;max-width:100vw!important;overflow-x:clip!important;margin:0!important;padding:0!important}
+
+    /* Luxury Standee / Locked QR Card (Screen & Print) */
+    #printableQuoteCard {
+      background: #FFFFFF !important;
+      color: #0F172A !important;
+      max-width: 440px;
+      margin: 0 auto;
+      border: 2px solid #0F172A;
+      border-radius: 28px;
+      padding: 24px 22px;
+      text-align: center;
+      box-shadow: 0 14px 40px rgba(0,0,0,0.12);
+    }
+    .quote-brand-header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .quote-brand-logo {
+      width: 50px;
+      height: 50px;
+      border-radius: 12px;
+      border: 2px solid #22D3EE;
+      object-fit: cover;
+    }
+    .quote-brand-title {
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      text-align: left;
+    }
+    .quote-brand-badge {
+      font-size: 11px;
+      color: #10B981;
+      font-family: monospace;
+      font-weight: 700;
+      display: block;
+      margin-top: 2px;
+    }
+    .quote-amt-box {
+      background: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-radius: 18px;
+      padding: 14px;
+      margin: 12px 0;
+      text-align: center;
+    }
+    .quote-amt-label {
+      font-size: 11px;
+      color: #64748B;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-family: monospace;
+      font-weight: 700;
+    }
+    .quote-amt-val {
+      font-size: 40px;
+      font-weight: 900;
+      color: #0284C7;
+      margin: 2px 0;
+    }
+    .quote-pkg-note {
+      font-size: 12.5px;
+      color: #D97706;
+      font-weight: 800;
+      margin-top: 3px;
+    }
+    .quote-meta-line {
+      font-size: 12px;
+      color: #334155;
+      margin-top: 4px;
+    }
+    .quote-scope-box {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin: 10px 0;
+      text-align: left;
+      font-size: 0.8rem;
+    }
+    .quote-qr-wrap {
+      background: #FFFFFF;
+      padding: 14px;
+      border-radius: 22px;
+      display: inline-block;
+      border: 3.5px solid #22D3EE;
+      margin: 8px auto;
+      box-shadow: 0 4px 16px rgba(2, 132, 199, 0.12);
+      text-align: center;
+    }
+    .quote-qr-inner {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-width: 220px;
+      min-height: 220px;
+    }
+    .quote-qr-tag {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid #E2E8F0;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #0F172A;
+      font-family: monospace;
+    }
+    .quote-apps-strip {
+      font-size: 11.5px;
+      color: #64748B;
+      margin: 10px 0 8px;
+      font-weight: 600;
+    }
+    .quote-terms-footer {
+      font-size: 10.5px;
+      color: #64748B;
+      border-top: 1px dashed #CBD5E1;
+      padding-top: 8px;
+      margin-top: 8px;
+      line-height: 1.4;
+    }
+
     @media print {
       .no-print,
       .site-header,
@@ -27,7 +151,7 @@
       }
       html, body {
         background: #FFFFFF !important;
-        color: #0F172A !important;
+        color: #000000 !important;
         margin: 0 !important;
         padding: 0 !important;
         width: 100% !important;
@@ -50,20 +174,20 @@
       #printableQuoteCard {
         display: block !important;
         width: 100% !important;
-        max-width: 100% !important;
-        margin: 0 auto !important;
-        padding: 2rem !important;
+        max-width: 440px !important;
+        margin: 10mm auto !important;
+        padding: 24px 22px !important;
         box-shadow: none !important;
-        border: 2px solid #0F172A !important;
-        border-radius: 0.5rem !important;
+        border: 2px solid #000000 !important;
+        border-radius: 28px !important;
         background: #FFFFFF !important;
-        color: #0F172A !important;
+        color: #000000 !important;
         page-break-inside: avoid !important;
         break-inside: avoid !important;
       }
       @page {
         size: A4 portrait;
-        margin: 12mm 15mm;
+        margin: 10mm;
       }
     }
   </style>
@@ -72,6 +196,9 @@
       location.replace('https://uikeylabs.com' + location.pathname + location.search + location.hash);
     }
   </script>
+  <script src="qrcode.min.js?v=7.0" defer></script>
+  <link rel="apple-touch-icon" href="uikeylabs-logo.jpg" />
+  <link rel="manifest" href="site.webmanifest" />
 </head>
 <body>
   <a href="#main-content" class="skip-link no-print">Skip to main content</a>
@@ -109,6 +236,7 @@
     </div>
 
     <div class="grid-2" style="align-items:start;">
+      <!-- Left: Form Controls (Hidden in Print) -->
       <section class="card no-print" aria-labelledby="quote-config-title">
         <h2 id="quote-config-title" class="h2-title" style="font-size:1.35rem;">1. Customize Proposal Details</h2>
         <form onsubmit="event.preventDefault(); renderQuotationPreview();">
@@ -136,47 +264,57 @@
         </form>
       </section>
 
-      <section id="printableQuoteCard" class="card" style="background:#FFFFFF; color:#0F172A; padding:2rem;" aria-labelledby="quote-doc-title">
-        <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid #0F172A; padding-bottom:1rem; margin-bottom:1.25rem;">
-          <div style="display:flex; align-items:center; gap:0.75rem;">
-            <img src="uikeylabs-logo.webp" alt="UIKEY LABS" width="44" height="44" style="border-radius:0.5rem;" />
-            <div>
-              <h2 id="quote-doc-title" style="font-size:1.3rem; font-weight:900; color:#0F172A;">UIKEY LABS</h2>
-              <p style="font-size:0.75rem; color:#475569;">Web Engineering &amp; Digital Funnel Desk • uikeylabs.com</p>
+      <!-- Right: Printable Card in Exact Luxury Standee / Locked QR Format requested by user -->
+      <section id="printableQuoteCard" class="card" aria-labelledby="quote-doc-title">
+        <!-- 1. Brand Header -->
+        <div class="quote-brand-header">
+          <img src="uikeylabs-logo.webp" alt="UIKEY LABS Logo" width="50" height="50" class="quote-brand-logo" />
+          <div>
+            <div id="quote-doc-title" class="quote-brand-title">
+              <span style="color:#0284C7;">UIKEY</span> <span style="color:#D97706;">LABS</span>
             </div>
-          </div>
-          <div style="text-align:right; font-size:0.75rem; color:#334155;">
-            <strong>OFFICIAL ESTIMATE</strong><br />
-            Date: <span id="qDateText">30 Sep 2026</span>
+            <span class="quote-brand-badge">🔒 VERIFIED MERCHANT • AMOUNT LOCKED</span>
           </div>
         </div>
 
-        <p style="font-size:0.9rem; margin-bottom:0.5rem;"><strong>Prepared For:</strong> <span id="qOutClient">Valued Business Partner</span></p>
-        <p style="font-size:0.9rem; margin-bottom:1rem;"><strong>Project Scope:</strong> <span id="qOutNotes">Mobile-First Responsive Website + Local SEO + Direct WhatsApp Lead Integration</span></p>
+        <!-- 2. Payable Amount Box -->
+        <div class="quote-amt-box">
+          <div class="quote-amt-label">PAYABLE AMOUNT (LOCKED IN QR)</div>
+          <div id="qOutPrice" class="quote-amt-val">₹9,999</div>
+          <div id="qOutPkgNote" class="quote-pkg-note">Growth Pro + WhatsApp Funnel • 50% OFF Slot</div>
+          <div class="quote-meta-line">Prepared For: <strong id="qOutClient">Valued Business Partner</strong></div>
+          <div class="quote-meta-line">Recipient: <strong>Uikey Labs</strong></div>
+          <div class="quote-meta-line" style="color:#059669; font-weight:700;">Official UPI ID: <strong>8770912734@ybl</strong></div>
+        </div>
 
-        <table style="width:100%; border-collapse:collapse; margin:1rem 0; font-size:0.875rem;">
-          <thead>
-            <tr style="background:#0F172A; color:#FFFFFF; text-align:left;">
-              <th style="padding:0.65rem;">Deliverable Package</th>
-              <th style="padding:0.65rem; text-align:right;">Investment (INR)</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr style="border-bottom:1px solid #CBD5E1;">
-              <td style="padding:0.85rem 0.65rem;">
-                <strong id="qOutPkgTitle">Growth Pro + WhatsApp Lead Funnel Website</strong>
-                <div id="qOutPkgDesc" style="font-size:0.75rem; color:#475569; margin-top:0.25rem;">
-                  Includes responsive mobile/desktop UI, SSL setup, on-page SEO foundation, Google Maps &amp; WhatsApp inquiry integration, and 30-day post-launch support.
-                </div>
-              </td>
-              <td id="qOutPrice" style="padding:0.85rem 0.65rem; text-align:right; font-weight:900; font-size:1.15rem;">₹9,999</td>
-            </tr>
-          </tbody>
-        </table>
+        <!-- 3. Scope & Deliverable Details -->
+        <div class="quote-scope-box">
+          <strong style="color:#0F172A; display:block; margin-bottom:2px;">📋 Scope &amp; Deliverables:</strong>
+          <div id="qOutPkgDesc" style="color:#475569; line-height:1.4;">
+            Includes responsive mobile/desktop UI, SSL setup, on-page SEO foundation, Google Maps &amp; WhatsApp inquiry integration, and 30-day post-launch support.
+          </div>
+          <div style="margin-top:4px; font-size:0.75rem; color:#0284C7;">
+            <strong>Custom Notes:</strong> <span id="qOutNotes">Mobile-First Responsive Website + Local SEO + Direct WhatsApp Lead Integration</span>
+          </div>
+        </div>
 
-        <div style="font-size:0.78rem; color:#475569; margin-top:1.25rem; border-top:1px dashed #94A3B8; padding-top:0.75rem;">
-          <strong>Payment Terms:</strong> 50% Booking Advance to initiate engineering • 50% upon staging approval before domain live deployment.<br />
-          <strong>Official Contact:</strong> +91 87709 12734 • contact@uikeylabs.com
+        <!-- 4. QR Code Box (Exact Cyan Rounded Border from Screenshot) -->
+        <div class="quote-qr-wrap">
+          <div class="quote-qr-inner">
+            <div id="qOutQrBox"></div>
+          </div>
+          <div id="qOutScanTag" class="quote-qr-tag">SCAN TO PAY ₹9,999 • 8770912734@ybl</div>
+        </div>
+
+        <!-- 5. Supported Payment Apps -->
+        <div class="quote-apps-strip">
+          Supported Apps: Google Pay • PhonePe • Paytm • BHIM
+        </div>
+
+        <!-- 6. Footer Terms & Verification -->
+        <div class="quote-terms-footer">
+          <strong>Milestone Terms:</strong> 50% Booking Advance to initiate engineering • 50% upon live staging approval.<br />
+          <strong>Official Contact:</strong> +91 87709 12734 • uikeylabs@gmail.com • Date: <span id="qDateText"></span>
         </div>
       </section>
     </div>
@@ -185,45 +323,79 @@
   <script>
     var PKG_MAP = {
       kit: {
-        title: "Local Digital Kit (Google Map Setup + Mini Card + Acrylic Standee)",
+        title: "Local Digital Kit",
         price: "₹1,999",
+        rawAmount: 1999,
+        note: "Local Digital Kit (Google Map + Acrylic Standee)",
         desc: "Includes Google Business Profile ('Near Me' Map Pin), hosted mini digital web card, and custom printed physical acrylic counter standee delivered to shop."
       },
       starter: {
-        title: "Starter Business Presence Website",
+        title: "Starter Business Website",
         price: "₹4,999",
+        rawAmount: 4999,
+        note: "Starter Business Website • 50% OFF Slot",
         desc: "1-page fast website with direct WhatsApp ordering/inquiry button, click-to-call, Google Map location, free SSL security, and 1-year hosting included."
       },
       growth: {
-        title: "Growth Pro + WhatsApp Lead Funnel Website",
+        title: "Growth Pro + WhatsApp Lead Funnel",
         price: "₹9,999",
+        rawAmount: 9999,
+        note: "Growth Pro + WhatsApp Lead Funnel • 50% OFF Slot",
         desc: "Includes responsive mobile/desktop UI, SSL setup, on-page SEO foundation, Google Maps & WhatsApp inquiry integration, and 30-day post-launch support."
       },
       pro: {
         title: "Pro + Local SEO Dominance Website",
         price: "₹14,999",
+        rawAmount: 14999,
+        note: "Pro Local SEO Dominance • 50% OFF Slot",
         desc: "5–8 custom pages, advanced city local SEO + JSON-LD schema, Google Search Console setup, priority revisions, and quarterly lead reports."
       },
       enterprise: {
-        title: "Enterprise Custom Web Application / Portal",
+        title: "Enterprise Web App / Custom Portal",
         price: "₹19,999",
+        rawAmount: 19999,
+        note: "Enterprise Custom Portal • Dedicated Engineering",
         desc: "Custom database schema, user authentication portal, dynamic workflow engine, REST/UPI API integration, and 90-day SLA priority support."
       }
     };
+
     function renderQuotationPreview() {
-      var client = document.getElementById("qClientName").value.trim() || "Valued Business Partner";
+      var client = (document.getElementById("qClientName").value || "").trim() || "Valued Business Partner";
       var pkgKey = document.getElementById("qPackage").value;
-      var notes = document.getElementById("qNotes").value.trim();
+      var notes = (document.getElementById("qNotes").value || "").trim();
       var info = PKG_MAP[pkgKey] || PKG_MAP.growth;
 
       document.getElementById("qOutClient").textContent = client;
-      document.getElementById("qOutPkgTitle").textContent = info.title;
       document.getElementById("qOutPrice").textContent = info.price;
+      document.getElementById("qOutPkgNote").textContent = info.note;
       var descEl = document.getElementById("qOutPkgDesc");
       if (descEl) descEl.textContent = info.desc;
       document.getElementById("qOutNotes").textContent = notes;
       document.getElementById("qDateText").textContent = new Date().toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
+      document.getElementById("qOutScanTag").textContent = "SCAN TO PAY " + info.price + " • 8770912734@ybl";
+
+      var exactAmt = parseFloat(info.rawAmount).toFixed(2);
+      var upiUri = "upi://pay?pa=8770912734@ybl&pn=" + encodeURIComponent("Uikey Labs") +
+                   "&am=" + exactAmt + "&cu=INR&tn=" + encodeURIComponent(info.title);
+
+      var qrWrap = document.getElementById("qOutQrBox");
+      if (qrWrap) {
+        if (typeof QRCode !== "undefined") {
+          qrWrap.innerHTML = "";
+          new QRCode(qrWrap, {
+            text: upiUri,
+            width: 220,
+            height: 220,
+            colorDark: "#050811",
+            colorLight: "#FFFFFF",
+            correctLevel: QRCode.CorrectLevel.H
+          });
+        } else {
+          qrWrap.innerHTML = '<img class="qr" src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=' + encodeURIComponent(upiUri) + '" alt="UPI QR" width="220" height="220" style="width:220px;height:220px;border-radius:8px;display:block;margin:0 auto;" />';
+        }
+      }
     }
+
     window.addEventListener("load", renderQuotationPreview);
   </script>
 </body>

@@ -1,0 +1,23 @@
+{
+  "name": "UIKEY LABS — Privacy-First Web Tools & Digital Engineering",
+  "short_name": "UIKEY LABS",
+  "description": "Fast, privacy-first browser utilities, PDF Suite, AI web tools, and mobile-first business websites by UIKEY LABS.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#050811",
+  "theme_color": "#050811",
+  "icons": [
+    {
+      "src": "/uikeylabs-logo.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/uikeylabs-logo.webp",
+      "sizes": "512x512",
+      "type": "image/webp",
+      "purpose": "any"
+    }
+  ]
+}
