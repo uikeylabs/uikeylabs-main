@@ -72,7 +72,7 @@
 
   <!-- Universal Offline/Online UPI QR Code Engine + Production Module (v7.0) -->
   <script src="qrcode.min.js?v=7.0" defer></script>
-  <script src="assets/main.min.js?v=7.0" defer></script>
+  <script src="assets/main.min.js?v=7.1" defer></script>
 
   <!-- JSON-LD Structured Data (LocalBusiness, Organization, Service, FAQPage) -->
   <script type="application/ld+json">
@@ -173,18 +173,18 @@
 <body>
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
-  <!-- 1. REAL CAMPAIGN HEADLINE BANNER + FIXED-DATE COUNTDOWN + SOLID 8px SLOTS BADGE -->
-  <div class="campaign-banner" role="region" aria-label="October 2026 Website Launch Campaign">
+  <!-- 1. CAMPAIGN HEADLINE BANNER + AUTO-ROLLING MONTHLY COUNTDOWN + SOLID 8px SLOTS BADGE -->
+  <div class="campaign-banner" role="region" aria-label="Website Launch Campaign">
     <div class="container campaign-inner">
       <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.45rem;">
         <span class="slots-pill" aria-label="Monthly Onboarding Capacity">
           <span class="status-dot-8px" aria-hidden="true"></span>
           <span data-slots-text>Limited Monthly Onboarding Capacity</span>
         </span>
-        <span><strong>October 2026 Website Launch Offer:</strong> 50% Off Starter, Growth &amp; Pro Packages</span>
+        <span><strong><span data-campaign-month>Special</span> Website Launch Offer:</strong> 50% Off Starter, Growth &amp; Pro Packages</span>
       </div>
       <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.5rem;">
-        <span class="countdown-mono" data-campaign-countdown aria-live="off" title="Campaign Ends October 31, 2026">31d : 15h : 30m : 00s</span>
+        <span class="countdown-mono" data-campaign-countdown aria-live="off" title="Monthly Offer Countdown">15d : 12h : 30m : 00s</span>
         <button type="button" onclick="switchAppView('pricing')" style="background:none; border:none; color:var(--amber); font-weight:800; text-decoration:underline; cursor:pointer; min-height:auto; font-size:0.75rem;">
           View Packages →
         </button>
