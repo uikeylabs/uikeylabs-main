@@ -37,6 +37,12 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://uikeylabs.com/shipping</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://uikeylabs.com/legal</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>yearly</changefreq>
