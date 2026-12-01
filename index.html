@@ -70,6 +70,29 @@
       #view-qr .card-featured { margin: 0 auto !important; max-width: 420px !important; width: 100% !important; box-shadow: none !important; }
     }
     img, svg, video, canvas { max-width: 100%; height: auto; }
+    .tools-dropdown-wrap { position: relative; display: none; }
+    @media (min-width: 768px) { .tools-dropdown-wrap { display: inline-block; } }
+    .tools-dropdown-btn {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      padding: 0.48rem 0.85rem; border-radius: 0.65rem;
+      background: rgba(34,211,238,0.12); border: 1px solid rgba(34,211,238,0.45);
+      color: #ECFEFF; font-weight: 800; font-size: 0.8rem; cursor: pointer;
+    }
+    .tools-dropdown-btn:hover { background: rgba(34,211,238,0.22); }
+    .tools-dropdown-menu {
+      display: none; position: absolute; right: 0; top: calc(100% + 0.45rem);
+      min-width: 240px; background: #0B1120; border: 1px solid rgba(34,211,238,0.4);
+      border-radius: 0.85rem; padding: 0.45rem; z-index: 9999;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.65);
+    }
+    .tools-dropdown-wrap.open .tools-dropdown-menu,
+    .tools-dropdown-wrap:hover .tools-dropdown-menu { display: block; }
+    .tools-dropdown-menu a {
+      display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
+      padding: 0.55rem 0.75rem; border-radius: 0.6rem;
+      color: #F8FAFC; font-size: 0.82rem; font-weight: 700; text-decoration: none;
+    }
+    .tools-dropdown-menu a:hover { background: rgba(34,211,238,0.15); color: #22D3EE; }
   </style>
 
   <!-- Universal Offline/Online UPI QR Code Engine + Production Module (v7.0) -->
@@ -197,7 +220,7 @@
   <!-- 2. STICKY HEADER AT 360px: LOGO + FLAG-ONLY LANGUAGE TOGGLE + HAMBURGER MENU (Nothing Cut Off!) -->
   <header class="site-header">
     <div class="container header-inner">
-      <a href="index.html" onclick="switchAppView('home'); return false;" class="brand-link" aria-label="UIKEY LABS Home">
+      <a href="https://uikeylabs.com/" onclick="if(location.hostname==='uikeylabs.com'||location.hostname==='localhost'||location.hostname==='127.0.0.1'){switchAppView('home'); return false;}" class="brand-link" aria-label="UIKEY LABS Home">
         <picture>
           <source srcset="uikeylabs-logo.webp" type="image/webp" />
           <img src="uikeylabs-logo.jpg" alt="UIKEY LABS Official Logo" width="38" height="38" class="brand-logo" />
@@ -209,6 +232,32 @@
       </a>
 
       <div class="header-actions">
+        <!-- Tools Dropdown Menu (Desktop/Tablet; Mobile uses Hamburger Drawer) -->
+        <div id="toolsDropdownWrap" class="tools-dropdown-wrap">
+          <button type="button" id="toolsDropdownBtn" onclick="var w=document.getElementById('toolsDropdownWrap'); var open=w.classList.toggle('open'); this.setAttribute('aria-expanded', open?'true':'false');" aria-expanded="false" aria-haspopup="true" class="tools-dropdown-btn">
+            <span>🧰 Tools</span>
+            <span aria-hidden="true" style="font-size:0.65rem;">▼</span>
+          </button>
+          <div class="tools-dropdown-menu" role="menu" aria-label="UIKEY LABS Tools">
+            <a href="https://pdf.uikeylabs.com/" target="_blank" rel="noopener noreferrer" role="menuitem">
+              <span>📄 Uikey PDF Suite</span>
+              <span style="color:var(--cyan); font-size:0.75rem;">↗</span>
+            </a>
+            <a href="https://uikeysrt.vercel.app/" target="_blank" rel="noopener noreferrer" role="menuitem">
+              <span>🎬 Uikey SRT Studio</span>
+              <span style="color:var(--amber); font-size:0.75rem;">↗</span>
+            </a>
+            <a href="merchant-qr.html" role="menuitem">
+              <span>🏪 Free Shop UPI QR</span>
+              <span style="color:var(--emerald); font-size:0.75rem;">→</span>
+            </a>
+            <a href="quote.html" role="menuitem">
+              <span>🧾 Official Quote PDF</span>
+              <span style="color:var(--cyan); font-size:0.75rem;">→</span>
+            </a>
+          </div>
+        </div>
+
         <!-- Compact Flag-Only Language Toggle on 360px/390px Mobile (44x44px), Flag+Text on >=768px -->
         <button type="button" onclick="toggleSiteLanguage()" aria-label="Switch Website Language between English and Hindi" aria-pressed="false" class="lang-flag-btn">
           <span aria-hidden="true">🇮🇳</span>
@@ -297,7 +346,8 @@
         <li><button type="button" onclick="switchAppView('qr')"><span>🏪 Free Shop UPI QR Standee Maker</span><span class="badge-pill badge-emerald">Instant QR</span></button></li>
         <li><button type="button" onclick="switchAppView('faq')"><span>❓ 3-Step Process &amp; FAQs</span><span>Open</span></button></li>
         <li><button type="button" onclick="switchAppView('contact')"><span>📞 Request Free Consultation</span><span>Open</span></button></li>
-        <li><a href="https://pdf.uikeylabs.com/" target="_blank" rel="noopener noreferrer"><span>📄 PDF Suite (100% Free &amp; Privacy-First)</span><span class="badge-pill badge-emerald">Launch ↗</span></a></li>
+        <li><a href="https://pdf.uikeylabs.com/" target="_blank" rel="noopener noreferrer"><span>📄 Uikey PDF Suite (Free &amp; Privacy-First)</span><span class="badge-pill badge-emerald">Open ↗</span></a></li>
+        <li><a href="https://uikeysrt.vercel.app/" target="_blank" rel="noopener noreferrer"><span>🎬 Uikey SRT Studio (Subtitle &amp; SRT Tool)</span><span class="badge-pill badge-amber">Open ↗</span></a></li>
         <li><a href="dashboard.html"><span>🔐 Merchant &amp; Client Account Portal</span><span>→</span></a></li>
         <li><a href="quote.html"><span>🧾 Official Quotation PDF Generator</span><span>→</span></a></li>
         <li><a href="payment.html"><span>💳 Project Booking &amp; UPI Payment Desk</span><span>→</span></a></li>
@@ -601,20 +651,36 @@
             </div>
           </div>
 
-          <div class="grid-3">
+          <div class="grid-4">
             <article class="card popular-glow-card" style="display:flex; flex-direction:column; justify-content:space-between; border-color:rgba(34,211,238,0.55);">
               <div>
                 <div style="display:flex; flex-wrap:wrap; gap:0.4rem; align-items:center; justify-content:space-between;">
                   <span class="badge-pill badge-emerald">100% Free &amp; Privacy-First</span>
                   <span class="badge-pill badge-cyan">LIVE WEB APP</span>
                 </div>
-                <h3 style="font-size:1.12rem; font-weight:900; color:#fff; margin-top:0.55rem;">📄 UIKEY LABS PDF Suite</h3>
+                <h3 style="font-size:1.12rem; font-weight:900; color:#fff; margin-top:0.55rem;">📄 Uikey PDF Suite</h3>
                 <p style="font-size:0.84rem; color:var(--text-muted); margin-top:0.35rem;">
                   Merge, split, compress, rotate, and convert PDF documents instantaneously in your browser. Zero file uploads, no watermarks, and no sign-up required.
                 </p>
               </div>
               <a href="https://pdf.uikeylabs.com/" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width:100%; margin-top:1rem;">
-                Launch Tool ↗
+                Open Tool ↗
+              </a>
+            </article>
+
+            <article class="card popular-glow-card" style="display:flex; flex-direction:column; justify-content:space-between; border-color:rgba(251,191,36,0.55);">
+              <div>
+                <div style="display:flex; flex-wrap:wrap; gap:0.4rem; align-items:center; justify-content:space-between;">
+                  <span class="badge-pill badge-emerald">100% Free &amp; Privacy-First</span>
+                  <span class="badge-pill badge-amber">SRT STUDIO</span>
+                </div>
+                <h3 style="font-size:1.12rem; font-weight:900; color:#fff; margin-top:0.55rem;">🎬 Uikey SRT Studio</h3>
+                <p style="font-size:0.84rem; color:var(--text-muted); margin-top:0.35rem;">
+                  Create, edit, time-sync, and export clean SRT subtitle files for YouTube, Reels, and video projects directly in your browser with instant preview.
+                </p>
+              </div>
+              <a href="https://uikeysrt.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-amber" style="width:100%; margin-top:1rem;">
+                Open Tool ↗
               </a>
             </article>
 
@@ -630,7 +696,7 @@
                 </p>
               </div>
               <a href="merchant-qr.html" class="btn btn-secondary" style="width:100%; margin-top:1rem;">
-                Launch Tool →
+                Open Tool →
               </a>
             </article>
 
@@ -645,8 +711,8 @@
                   Generate clean, itemized A4 business quotations with embedded UPI booking QR codes in seconds—processed locally with zero server storage.
                 </p>
               </div>
-              <a href="quote.html" class="btn btn-amber" style="width:100%; margin-top:1rem;">
-                Launch Tool →
+              <a href="quote.html" class="btn btn-secondary" style="width:100%; margin-top:1rem;">
+                Open Tool →
               </a>
             </article>
           </div>
@@ -1515,11 +1581,11 @@
   <!-- COMPLETE FOOTER (Phone, WhatsApp, Email + Privacy, Terms, Refund Policy Links) -->
   <footer style="background:#03060C; border-top:1px solid var(--border); padding:2.25rem 0;" role="contentinfo">
     <div class="container">
-      <div class="grid-2" style="align-items:start; gap:1.25rem; margin-bottom:1.25rem;">
+      <div class="grid-3" style="align-items:start; gap:1.5rem; margin-bottom:1.25rem;">
         <div>
           <strong style="color:#fff; font-size:1.05rem;"><span style="color:var(--cyan)">UIKEY</span> <span style="color:var(--amber)">LABS</span></strong>
           <p style="font-size:0.82rem; color:var(--text-muted); margin-top:0.35rem;">
-            Mobile-First Business Websites &amp; WhatsApp Lead Funnels Built to Rank on Google (Betul, MP &amp; Pan-India).
+            Mobile-First Business Websites, Privacy-First Browser Utilities &amp; WhatsApp Lead Funnels (Betul, MP &amp; Pan-India).
           </p>
           <ul style="list-style:none; display:flex; flex-wrap:wrap; gap:0.85rem; margin-top:0.65rem; font-size:0.82rem;">
             <li>📞 <a href="tel:+918770912734" style="color:var(--cyan); font-weight:800;">+91 87709 12734</a></li>
@@ -1528,18 +1594,28 @@
           </ul>
         </div>
 
-        <div style="display:flex; flex-wrap:wrap; gap:0.85rem; font-size:0.82rem; color:var(--text-muted); justify-content:flex-start;">
-          <a href="about.html" style="text-decoration:underline;">About Us</a>
-          <a href="privacy-policy.html" style="text-decoration:underline;">Privacy Policy</a>
-          <a href="terms.html" style="text-decoration:underline;">Terms &amp; Conditions</a>
-          <a href="contact.html" style="text-decoration:underline;">Contact Us</a>
-          <a href="refund.html" style="text-decoration:underline;">Refund Policy</a>
-          <a href="shipping.html" style="text-decoration:underline;">Shipping &amp; Delivery</a>
-          <a href="legal.html" style="text-decoration:underline;">Legal Disclosures</a>
-          <a href="https://pdf.uikeylabs.com/" target="_blank" rel="noopener noreferrer" style="color:var(--cyan); font-weight:700;">PDF Suite ↗</a>
-          <a href="merchant-qr.html" style="color:var(--amber); font-weight:700;">Free QR Tool</a>
-          <a href="quote.html">Official Quote</a>
-          <a href="payment.html">UPI Payment</a>
+        <div>
+          <strong style="color:#fff; font-size:0.88rem; display:block; margin-bottom:0.5rem;">Products</strong>
+          <ul style="list-style:none; display:flex; flex-direction:column; gap:0.4rem; font-size:0.82rem; color:var(--text-muted);">
+            <li><a href="https://pdf.uikeylabs.com/" target="_blank" rel="noopener noreferrer" style="color:var(--cyan); font-weight:700;">Uikey PDF Suite ↗</a></li>
+            <li><a href="https://uikeysrt.vercel.app/" target="_blank" rel="noopener noreferrer" style="color:var(--amber); font-weight:700;">Uikey SRT Studio ↗</a></li>
+            <li><a href="merchant-qr.html" style="color:var(--emerald); font-weight:700;">Free Shop UPI QR Tool →</a></li>
+            <li><a href="quote.html">Official Quote PDF →</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <strong style="color:#fff; font-size:0.88rem; display:block; margin-bottom:0.5rem;">Company &amp; Legal</strong>
+          <div style="display:flex; flex-wrap:wrap; gap:0.7rem 1rem; font-size:0.82rem; color:var(--text-muted); justify-content:flex-start;">
+            <a href="about.html" style="text-decoration:underline;">About Us</a>
+            <a href="privacy-policy.html" style="text-decoration:underline;">Privacy Policy</a>
+            <a href="terms.html" style="text-decoration:underline;">Terms &amp; Conditions</a>
+            <a href="contact.html" style="text-decoration:underline;">Contact Us</a>
+            <a href="refund.html" style="text-decoration:underline;">Refund Policy</a>
+            <a href="shipping.html" style="text-decoration:underline;">Shipping &amp; Delivery</a>
+            <a href="legal.html" style="text-decoration:underline;">Legal Disclosures</a>
+            <a href="payment.html">UPI Payment</a>
+          </div>
         </div>
       </div>
 
