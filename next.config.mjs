@@ -51,6 +51,29 @@ const nextConfig = {
       },
     ];
   },
+  async redirects() {
+    return [
+      { source: "/index.html", destination: "/", permanent: true },
+      { source: "/about.html", destination: "/about", permanent: true },
+      { source: "/contact.html", destination: "/contact", permanent: true },
+      { source: "/privacy.html", destination: "/privacy", permanent: true },
+      { source: "/privacy-policy", destination: "/privacy", permanent: true },
+      { source: "/privacy-policy.html", destination: "/privacy", permanent: true },
+      { source: "/terms.html", destination: "/terms", permanent: true },
+      { source: "/refund.html", destination: "/refund", permanent: true },
+      { source: "/shipping", destination: "/refund", permanent: true },
+      { source: "/shipping.html", destination: "/refund", permanent: true },
+      { source: "/legal", destination: "/security", permanent: true },
+      { source: "/legal.html", destination: "/security", permanent: true },
+      { source: "/merchant-qr.html", destination: "/merchant-qr", permanent: true },
+      { source: "/quote.html", destination: "/quote", permanent: true },
+      { source: "/payment.html", destination: "/payment", permanent: true },
+      { source: "/dashboard", destination: "/portal", permanent: true },
+      { source: "/dashboard.html", destination: "/portal", permanent: true },
+      { source: "/login", destination: "/portal", permanent: true },
+      { source: "/login.html", destination: "/portal", permanent: true },
+    ];
+  },
 };
 
 export default nextConfig;
