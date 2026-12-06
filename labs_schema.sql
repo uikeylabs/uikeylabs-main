@@ -1,0 +1,102 @@
+-- ============================================================================
+-- UIKEY LABS — Stealth Supabase Schema (labs_schema.sql)
+-- Prefix: labs_* (isolated cleanly alongside leads_* and pulse_* tables)
+-- Security: ROW LEVEL SECURITY enabled on ALL tables with ZERO public/anon
+--           policies. All reads/writes occur strictly via server-side
+--           SUPABASE_SERVICE_ROLE_KEY in Next.js Server Actions & /api/* routes.
+-- ============================================================================
+
+CREATE EXTENSION IF NOT EXISTS pgcrypto;
+
+-- 1. Clients Table
+CREATE TABLE IF NOT EXISTS public.labs_clients (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  email TEXT UNIQUE NOT NULL,
+  full_name TEXT NOT NULL,
+  business_name TEXT,
+  phone TEXT,
+  city TEXT,
+  password_hash TEXT NOT NULL,
+  encrypted_metadata TEXT, -- AES-256-GCM encrypted payload
+  role TEXT NOT NULL DEFAULT 'client' CHECK (role IN ('client', 'admin')),
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+-- 2. Inquiries Table
+CREATE TABLE IF NOT EXISTS public.labs_inquiries (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  full_name TEXT NOT NULL,
+  email TEXT,
+  phone TEXT NOT NULL,
+  business_name TEXT,
+  city TEXT,
+  industry TEXT,
+  package_interest TEXT,
+  message TEXT,
+  encrypted_metadata TEXT,
+  source_ip_hash TEXT,
+  status TEXT NOT NULL DEFAULT 'new' CHECK (status IN ('new', 'contacted', 'qualified', 'closed')),
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+-- 3. Project Orders Table
+CREATE TABLE IF NOT EXISTS public.labs_project_orders (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  client_id UUID REFERENCES public.labs_clients(id) ON DELETE SET NULL,
+  order_code TEXT UNIQUE NOT NULL,
+  business_name TEXT NOT NULL,
+  contact_phone TEXT NOT NULL,
+  contact_email TEXT,
+  package_tier TEXT NOT NULL CHECK (package_tier IN ('starter', 'growth', 'pro', 'kit', 'custom')),
+  total_inr INTEGER NOT NULL CHECK (total_inr > 0),
+  advance_inr INTEGER NOT NULL CHECK (advance_inr >= 0),
+  status TEXT NOT NULL DEFAULT 'pending_advance' CHECK (
+    status IN ('pending_advance', 'in_progress', 'staging_review', 'completed', 'cancelled')
+  ),
+  staging_url TEXT,
+  encrypted_notes TEXT,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+-- 4. Payments & UTR Submissions Table
+CREATE TABLE IF NOT EXISTS public.labs_payments (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  order_id UUID REFERENCES public.labs_project_orders(id) ON DELETE CASCADE,
+  client_id UUID REFERENCES public.labs_clients(id) ON DELETE SET NULL,
+  amount_inr INTEGER NOT NULL CHECK (amount_inr > 0),
+  milestone TEXT NOT NULL CHECK (milestone IN ('advance_50', 'final_50', 'full', 'kit')),
+  utr_reference TEXT NOT NULL,
+  payer_vpa_masked TEXT,
+  encrypted_metadata TEXT,
+  verification_status TEXT NOT NULL DEFAULT 'pending' CHECK (
+    verification_status IN ('pending', 'verified', 'rejected')
+  ),
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  verified_at TIMESTAMPTZ
+);
+
+-- Indexes for fast server-side lookups
+CREATE INDEX IF NOT EXISTS idx_labs_clients_email ON public.labs_clients(email);
+CREATE INDEX IF NOT EXISTS idx_labs_inquiries_created ON public.labs_inquiries(created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_labs_orders_code ON public.labs_project_orders(order_code);
+CREATE INDEX IF NOT EXISTS idx_labs_payments_utr ON public.labs_payments(utr_reference);
+
+-- Strict Row Level Security (ZERO anonymous/public access)
+ALTER TABLE public.labs_clients ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.labs_inquiries ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.labs_project_orders ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.labs_payments ENABLE ROW LEVEL SECURITY;
+
+-- Force RLS even for table owners unless bypassed by service_role
+ALTER TABLE public.labs_clients FORCE ROW LEVEL SECURITY;
+ALTER TABLE public.labs_inquiries FORCE ROW LEVEL SECURITY;
+ALTER TABLE public.labs_project_orders FORCE ROW LEVEL SECURITY;
+ALTER TABLE public.labs_payments FORCE ROW LEVEL SECURITY;
+
+-- Revoke all default privileges from anon and authenticated roles
+REVOKE ALL ON public.labs_clients FROM anon, authenticated;
+REVOKE ALL ON public.labs_inquiries FROM anon, authenticated;
+REVOKE ALL ON public.labs_project_orders FROM anon, authenticated;
+REVOKE ALL ON public.labs_payments FROM anon, authenticated;

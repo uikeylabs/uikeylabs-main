@@ -1,0 +1,370 @@
+"use client";
+
+import React, { useState } from "react";
+import Link from "next/link";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Check,
+  ChevronDown,
+  ChevronUp,
+  FileText,
+  MessageSquare,
+  Mic,
+  Sparkles,
+  Users,
+  Zap,
+} from "lucide-react";
+import { useApp } from "@/context/AppContext";
+import {
+  DEMO_CATEGORIES,
+  ECOSYSTEM_PRODUCTS,
+  FEATURE_COMPARISON,
+  INDUSTRY_DEMOS,
+  PRICING_TIERS,
+  type DemoCategory,
+  type ProductItem,
+} from "@/data/site-data";
+
+function ProductIcon({ kind }: { kind: ProductItem["icon"] }) {
+  const cls = "h-5 w-5 text-[var(--accent-primary)]";
+  switch (kind) {
+    case "users":
+      return <Users className={cls} />;
+    case "message":
+      return <MessageSquare className={cls} />;
+    case "zap":
+      return <Zap className={cls} />;
+    case "sparkles":
+      return <Sparkles className={cls} />;
+    case "file":
+      return <FileText className={cls} />;
+    case "mic":
+      return <Mic className={cls} />;
+  }
+}
+
+export function HomeSections() {
+  const { lang, openProjectModal } = useApp();
+  const [activeCategory, setActiveCategory] = useState<DemoCategory>("Healthcare");
+  const [compareOpen, setCompareOpen] = useState(false);
+
+  const visibleDemos = INDUSTRY_DEMOS.filter((d) => d.category === activeCategory).slice(0, 3);
+
+  return (
+    <main>
+      {/* 1. HERO SECTION */}
+      <section className="py-20 sm:py-24">
+        <div className="mx-auto max-w-4xl px-4 text-center sm:px-6">
+          <div className="inline-flex items-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-1 text-xs font-medium text-[var(--text-muted)]">
+            AI Software &amp; Web Engineering Lab • India
+          </div>
+
+          <h1 className="mt-6 text-4xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-5xl lg:text-6xl">
+            {lang === "hi"
+              ? "तेज़ बिज़नेस वेबसाइट्स और AI ऑटोमेशन टूल्स।"
+              : "High-Speed Business Websites & AI Automation Tools."}
+          </h1>
+
+          <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-[var(--text-muted)] sm:text-lg">
+            {lang === "hi"
+              ? "UIKEY LABS स्थानीय बिज़नेस और आधुनिक टीमों के लिए सब-सेकंड वेबसाइट्स, प्राइवेसी-फर्स्ट ब्राउज़र यूटिलिटीज़ और AI वर्कफ़्लो इंजीनियर करता है।"
+              : "UIKEY LABS engineers sub-second business websites, privacy-first browser utilities, and AI automation systems built for reliability and growth."}
+          </p>
+
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+            <a
+              href="#products"
+              className="inline-flex items-center gap-2 rounded-lg bg-[var(--accent-primary)] px-5 py-2.5 text-sm font-semibold text-white transition-opacity hover:opacity-90"
+            >
+              <span>Explore Products</span>
+              <ArrowRight className="h-4 w-4" />
+            </a>
+            <a
+              href="#pricing"
+              className="inline-flex items-center gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-5 py-2.5 text-sm font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--accent-primary)]"
+            >
+              View Website Packages
+            </a>
+          </div>
+
+          <div className="mt-10 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 border-t border-[var(--border-subtle)] pt-8 text-xs font-medium text-[var(--text-muted)]">
+            <span>Sub-1s Mobile Load</span>
+            <span>Privacy-First Browser Tools</span>
+            <span>50% Launch Advance</span>
+          </div>
+        </div>
+      </section>
+
+      {/* 2. UIKEY LABS PRODUCT ECOSYSTEM (2x3 Clean Grid) */}
+      <section id="products" className="border-t border-[var(--border-subtle)] py-20">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <div className="mb-10 max-w-2xl">
+            <h2 className="text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl">
+              Product Ecosystem
+            </h2>
+            <p className="mt-2 text-sm text-[var(--text-muted)]">
+              Focused SaaS products and zero-upload browser utilities engineered by UIKEY LABS.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {ECOSYSTEM_PRODUCTS.map((product) => (
+              <a
+                key={product.id}
+                href={product.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="corporate-card group flex flex-col justify-between rounded-2xl p-6"
+              >
+                <div>
+                  <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)]">
+                    <ProductIcon kind={product.icon} />
+                  </div>
+                  <h3 className="mt-4 text-base font-bold text-[var(--text-primary)]">
+                    {product.name}
+                  </h3>
+                  <p className="mt-1.5 text-sm text-[var(--text-muted)]">{product.description}</p>
+                </div>
+                <span className="mt-5 inline-flex items-center gap-1 text-xs font-semibold text-[var(--accent-primary)] group-hover:underline">
+                  Launch <ArrowRight className="h-3.5 w-3.5" />
+                </span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 3. INTERACTIVE 9 INDUSTRY DEMOS (Tabbed Filter — No Long Scroll) */}
+      <section id="demos" className="border-t border-[var(--border-subtle)] py-20">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div>
+              <h2 className="text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl">
+                9 Industry Website Demos
+              </h2>
+              <p className="mt-2 text-sm text-[var(--text-muted)]">
+                Select a sector to preview live responsive architectures tailored for local conversion.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-2" role="tablist" aria-label="Industry Categories">
+              {DEMO_CATEGORIES.map((category) => {
+                const active = activeCategory === category;
+                return (
+                  <button
+                    key={category}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    onClick={() => setActiveCategory(category)}
+                    className={`rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors ${
+                      active
+                        ? "bg-[var(--accent-primary)] text-white"
+                        : "border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+                    }`}
+                  >
+                    {category}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
+            {visibleDemos.map((demo) => (
+              <article
+                key={demo.id}
+                className="corporate-card flex flex-col justify-between overflow-hidden rounded-2xl"
+              >
+                <div>
+                  <div className="aspect-[16/10] w-full overflow-hidden border-b border-[var(--border-subtle)] bg-slate-100 dark:bg-slate-900">
+                    <img
+                      src={demo.image}
+                      alt={demo.title}
+                      loading="lazy"
+                      className="h-full w-full object-cover"
+                    />
+                  </div>
+                  <div className="p-5">
+                    <span className="text-[11px] font-semibold uppercase tracking-wider text-[var(--accent-primary)]">
+                      {demo.category}
+                    </span>
+                    <h3 className="mt-1 text-base font-bold text-[var(--text-primary)]">
+                      {demo.title}
+                    </h3>
+                    <p className="mt-1.5 text-sm text-[var(--text-muted)]">{demo.subtitle}</p>
+                  </div>
+                </div>
+                <div className="flex items-center gap-2 border-t border-[var(--border-subtle)] px-5 py-3.5">
+                  <a
+                    href={demo.demoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex flex-1 items-center justify-center gap-1 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-3 py-2 text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--accent-primary)]"
+                  >
+                    <span>Live Demo</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => openProjectModal(demo.packageHint)}
+                    className="inline-flex flex-1 items-center justify-center rounded-lg bg-[var(--accent-primary)] px-3 py-2 text-xs font-semibold text-white hover:opacity-90"
+                  >
+                    Request This Site
+                  </button>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 4. CLEAN 3-TIER WEBSITE PACKAGES (INR) */}
+      <section id="pricing" className="border-t border-[var(--border-subtle)] py-24">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <div className="mx-auto max-w-2xl text-center">
+            <h2 className="text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl">
+              Transparent Website Packages (INR)
+            </h2>
+            <p className="mt-2 text-sm text-[var(--text-muted)]">
+              Start with a 50% booking advance. Pay the remaining balance only after approving your live staging site.
+            </p>
+          </div>
+
+          <div className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-3">
+            {PRICING_TIERS.map((tier) => (
+              <article
+                key={tier.id}
+                className={`corporate-card flex flex-col justify-between rounded-2xl p-6 ${
+                  tier.recommended
+                    ? "ring-2 ring-[var(--accent-primary)]"
+                    : ""
+                }`}
+              >
+                <div>
+                  <div className="flex items-center justify-between">
+                    <h3 className="text-base font-bold text-[var(--text-primary)]">{tier.name}</h3>
+                    {tier.badge && (
+                      <span className="rounded-full bg-[var(--accent-primary)]/10 px-2.5 py-0.5 text-[11px] font-semibold text-[var(--accent-primary)]">
+                        {tier.badge}
+                      </span>
+                    )}
+                  </div>
+
+                  <div className="mt-4 flex items-baseline gap-2.5">
+                    <span className="text-3xl font-extrabold tracking-tight text-[var(--text-primary)]">
+                      {tier.priceInr}
+                    </span>
+                    <span className="text-sm text-[var(--text-muted)] line-through">
+                      {tier.originalInr}
+                    </span>
+                  </div>
+                  <p className="mt-1 text-xs font-medium text-[var(--text-muted)]">
+                    {tier.summary} • {tier.advanceInr} advance
+                  </p>
+
+                  <ul className="mt-6 space-y-2.5 border-t border-[var(--border-subtle)] pt-5 text-sm text-[var(--text-muted)]">
+                    {tier.features.map((feat) => (
+                      <li key={feat} className="flex items-start gap-2">
+                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" />
+                        <span>{feat}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="mt-8 flex flex-col gap-2">
+                  <button
+                    type="button"
+                    onClick={() => openProjectModal(tier.id)}
+                    className={`w-full rounded-lg py-2.5 text-xs font-semibold transition-opacity hover:opacity-90 ${
+                      tier.recommended
+                        ? "bg-[var(--accent-primary)] text-white"
+                        : "border border-[var(--border-subtle)] bg-[var(--bg-primary)] text-[var(--text-primary)]"
+                    }`}
+                  >
+                    Start {tier.name} Project
+                  </button>
+                  <Link
+                    href={`/payment?tier=${tier.id}`}
+                    className="text-center text-xs font-medium text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+                  >
+                    Pay Advance via UPI Desk →
+                  </Link>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          {/* Collapsible Feature Comparison Table */}
+          <div className="mt-8 text-center">
+            <button
+              type="button"
+              onClick={() => setCompareOpen((v) => !v)}
+              aria-expanded={compareOpen}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-2 text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--accent-primary)]"
+            >
+              <span>Compare All Features</span>
+              {compareOpen ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
+            </button>
+          </div>
+
+          {compareOpen && (
+            <div className="mt-6 overflow-x-auto rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]">
+              <table className="w-full min-w-[540px] text-left text-xs">
+                <thead>
+                  <tr className="border-b border-[var(--border-subtle)] text-[var(--text-muted)]">
+                    <th className="px-4 py-3 font-semibold">Deliverable</th>
+                    <th className="px-4 py-3 font-semibold">Starter (₹4,999)</th>
+                    <th className="px-4 py-3 font-semibold">Growth (₹9,999)</th>
+                    <th className="px-4 py-3 font-semibold">Pro + SEO (₹14,999)</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[var(--border-subtle)] text-[var(--text-primary)]">
+                  {FEATURE_COMPARISON.map((row) => (
+                    <tr key={row.feature}>
+                      <td className="px-4 py-3 font-medium">{row.feature}</td>
+                      <td className="px-4 py-3 text-[var(--text-muted)]">{row.starter}</td>
+                      <td className="px-4 py-3 font-semibold">{row.growth}</td>
+                      <td className="px-4 py-3 text-[var(--text-muted)]">{row.pro}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+
+          {/* Compact Callout Bar: ₹1,999 Local Digital Starter Kit */}
+          <div className="corporate-card mt-10 flex flex-col items-start justify-between gap-4 rounded-2xl p-6 sm:flex-row sm:items-center">
+            <div>
+              <span className="text-xs font-semibold uppercase tracking-wider text-[var(--accent-primary)]">
+                Local Digital Starter Kit — ₹1,999
+              </span>
+              <h3 className="mt-1 text-base font-bold text-[var(--text-primary)]">
+                Google Map Pin + Hosted Mini Digital Card + Physical Acrylic QR Standee
+              </h3>
+              <p className="mt-1 text-xs text-[var(--text-muted)]">
+                Ideal for local shops and clinics getting started online within 48 hours.
+              </p>
+            </div>
+            <div className="flex shrink-0 gap-2">
+              <button
+                type="button"
+                onClick={() => openProjectModal("kit")}
+                className="rounded-lg bg-[var(--accent-primary)] px-4 py-2 text-xs font-semibold text-white hover:opacity-90"
+              >
+                Book ₹1,999 Kit
+              </button>
+              <Link
+                href="/merchant-qr"
+                className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-4 py-2 text-xs font-semibold text-[var(--text-primary)]"
+              >
+                Free QR Tool
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  );
+}
