@@ -8,22 +8,13 @@ import { NAVBAR_PRODUCTS } from "@/data/site-data";
 
 export function BrandMark() {
   return (
-    <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-slate-900 text-white dark:border-white/10 dark:bg-blue-600">
-      <svg
-        width="16"
-        height="16"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2.4"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        aria-hidden="true"
-      >
-        <path d="M5 4v9a7 7 0 0 0 14 0V4" />
-        <path d="M9 12h6" />
-      </svg>
-    </span>
+    <img
+      src="/uikeylabs-logo.jpg"
+      alt="UIKEY LABS Logo"
+      width={34}
+      height={34}
+      className="h-8 w-8 rounded-lg border border-[var(--border-subtle)] object-cover"
+    />
   );
 }
 

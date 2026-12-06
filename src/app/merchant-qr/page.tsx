@@ -95,11 +95,11 @@ export default function MerchantQrPage() {
           <div className="mb-4 flex items-center justify-between rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-left">
             <div className="flex items-center gap-2.5">
               <img
-                src="/uikeylabs-logo.webp"
+                src="/uikeylabs-logo.jpg"
                 alt="UIKEY LABS Logo"
                 width={32}
                 height={32}
-                className="rounded-md border border-blue-600"
+                className="rounded-md border border-blue-600 object-cover"
               />
               <div>
                 <div className="text-xs font-extrabold tracking-tight text-slate-900">
