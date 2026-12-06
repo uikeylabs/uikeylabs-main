@@ -118,7 +118,7 @@ export function Navbar() {
                   onClick={() => setToolsOpen(false)}
                   className="block rounded-lg px-3 py-2 text-sm font-medium text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-surface)]"
                 >
-                  Quotation PDF Tool
+                  Official Quote PDF
                 </Link>
               </div>
             )}

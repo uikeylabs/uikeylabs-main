@@ -39,7 +39,16 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     const savedTheme = localStorage.getItem("uikey_theme") as ThemeMode | null;
-    const initialTheme: ThemeMode = savedTheme === "dark" ? "dark" : "light";
+    const prefersDark =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-color-scheme: dark)").matches;
+    const initialTheme: ThemeMode = savedTheme
+      ? savedTheme === "dark"
+        ? "dark"
+        : "light"
+      : prefersDark
+      ? "dark"
+      : "light";
     setTheme(initialTheme);
     document.documentElement.classList.toggle("dark", initialTheme === "dark");
 

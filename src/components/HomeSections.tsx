@@ -127,7 +127,7 @@ export function HomeSections() {
                   <p className="mt-1.5 text-sm text-[var(--text-muted)]">{product.description}</p>
                 </div>
                 <span className="mt-5 inline-flex items-center gap-1 text-xs font-semibold text-[var(--accent-primary)] group-hover:underline">
-                  Launch <ArrowRight className="h-3.5 w-3.5" />
+                  Open <ArrowRight className="h-3.5 w-3.5" />
                 </span>
               </a>
             ))}
