@@ -13,10 +13,17 @@ let cachedClient: SupabaseClient | null = null;
 export function getSupabaseAdmin(): SupabaseClient | null {
   if (cachedClient) return cachedClient;
 
-  const url = process.env.SUPABASE_URL;
-  const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  const rawUrl = process.env.SUPABASE_URL?.trim();
+  const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY?.trim();
 
-  if (!url || !serviceRoleKey) {
+  if (!rawUrl || !serviceRoleKey) {
+    return null;
+  }
+
+  let url = rawUrl;
+  try {
+    url = new URL(rawUrl).origin;
+  } catch {
     return null;
   }
 

@@ -77,6 +77,60 @@ CREATE TABLE IF NOT EXISTS public.labs_payments (
   verified_at TIMESTAMPTZ
 );
 
+-- Ensure all required columns exist even if tables were created earlier
+ALTER TABLE public.labs_clients
+  ADD COLUMN IF NOT EXISTS email TEXT,
+  ADD COLUMN IF NOT EXISTS full_name TEXT,
+  ADD COLUMN IF NOT EXISTS business_name TEXT,
+  ADD COLUMN IF NOT EXISTS phone TEXT,
+  ADD COLUMN IF NOT EXISTS city TEXT,
+  ADD COLUMN IF NOT EXISTS password_hash TEXT,
+  ADD COLUMN IF NOT EXISTS encrypted_metadata TEXT,
+  ADD COLUMN IF NOT EXISTS role TEXT NOT NULL DEFAULT 'client',
+  ADD COLUMN IF NOT EXISTS created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  ADD COLUMN IF NOT EXISTS updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW();
+
+ALTER TABLE public.labs_inquiries
+  ADD COLUMN IF NOT EXISTS full_name TEXT,
+  ADD COLUMN IF NOT EXISTS email TEXT,
+  ADD COLUMN IF NOT EXISTS phone TEXT,
+  ADD COLUMN IF NOT EXISTS business_name TEXT,
+  ADD COLUMN IF NOT EXISTS city TEXT,
+  ADD COLUMN IF NOT EXISTS industry TEXT,
+  ADD COLUMN IF NOT EXISTS package_interest TEXT,
+  ADD COLUMN IF NOT EXISTS message TEXT,
+  ADD COLUMN IF NOT EXISTS encrypted_metadata TEXT,
+  ADD COLUMN IF NOT EXISTS source_ip_hash TEXT,
+  ADD COLUMN IF NOT EXISTS status TEXT NOT NULL DEFAULT 'new',
+  ADD COLUMN IF NOT EXISTS created_at TIMESTAMPTZ NOT NULL DEFAULT NOW();
+
+ALTER TABLE public.labs_project_orders
+  ADD COLUMN IF NOT EXISTS client_id UUID,
+  ADD COLUMN IF NOT EXISTS order_code TEXT,
+  ADD COLUMN IF NOT EXISTS business_name TEXT,
+  ADD COLUMN IF NOT EXISTS contact_phone TEXT,
+  ADD COLUMN IF NOT EXISTS contact_email TEXT,
+  ADD COLUMN IF NOT EXISTS package_tier TEXT,
+  ADD COLUMN IF NOT EXISTS total_inr INTEGER,
+  ADD COLUMN IF NOT EXISTS advance_inr INTEGER,
+  ADD COLUMN IF NOT EXISTS status TEXT NOT NULL DEFAULT 'pending_advance',
+  ADD COLUMN IF NOT EXISTS staging_url TEXT,
+  ADD COLUMN IF NOT EXISTS encrypted_notes TEXT,
+  ADD COLUMN IF NOT EXISTS created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  ADD COLUMN IF NOT EXISTS updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW();
+
+ALTER TABLE public.labs_payments
+  ADD COLUMN IF NOT EXISTS order_id UUID,
+  ADD COLUMN IF NOT EXISTS client_id UUID,
+  ADD COLUMN IF NOT EXISTS amount_inr INTEGER,
+  ADD COLUMN IF NOT EXISTS milestone TEXT,
+  ADD COLUMN IF NOT EXISTS utr_reference TEXT,
+  ADD COLUMN IF NOT EXISTS payer_vpa_masked TEXT,
+  ADD COLUMN IF NOT EXISTS encrypted_metadata TEXT,
+  ADD COLUMN IF NOT EXISTS verification_status TEXT NOT NULL DEFAULT 'pending',
+  ADD COLUMN IF NOT EXISTS created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  ADD COLUMN IF NOT EXISTS verified_at TIMESTAMPTZ;
+
 -- Indexes for fast server-side lookups
 CREATE INDEX IF NOT EXISTS idx_labs_clients_email ON public.labs_clients(email);
 CREATE INDEX IF NOT EXISTS idx_labs_inquiries_created ON public.labs_inquiries(created_at DESC);
