@@ -98,7 +98,7 @@ export function HomeSections() {
       </section>
 
       {/* 2. UIKEY LABS PRODUCT ECOSYSTEM (2x3 Clean Grid) */}
-      <section id="products" className="border-t border-[var(--border-subtle)] py-20">
+      <section id="products" className="scroll-mt-20 border-t border-[var(--border-subtle)] py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="mb-10 max-w-2xl">
             <h2 className="text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl">
@@ -137,7 +137,7 @@ export function HomeSections() {
       </section>
 
       {/* 3. INTERACTIVE 9 INDUSTRY DEMOS (Tabbed Filter — No Long Scroll) */}
-      <section id="demos" className="border-t border-[var(--border-subtle)] py-20">
+      <section id="demos" className="scroll-mt-20 border-t border-[var(--border-subtle)] py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
@@ -221,7 +221,7 @@ export function HomeSections() {
       </section>
 
       {/* 4. CLEAN 3-TIER WEBSITE PACKAGES (INR) */}
-      <section id="pricing" className="border-t border-[var(--border-subtle)] py-24">
+      <section id="pricing" className="scroll-mt-20 border-t border-[var(--border-subtle)] py-24">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="mx-auto max-w-2xl text-center">
             <h2 className="text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl">

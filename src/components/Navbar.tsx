@@ -26,7 +26,7 @@ export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 h-16 border-b border-[var(--border-subtle)] bg-[var(--bg-primary)]/90 backdrop-blur-md">
+    <header className="sticky top-0 z-50 h-16 border-b border-[var(--border-subtle)] bg-white/95 backdrop-blur-md dark:bg-[#090D16]/95">
       <div className="mx-auto flex h-full max-w-6xl items-center justify-between px-4 sm:px-6">
         {/* Left: Clean Geometric Wordmark */}
         <Link
