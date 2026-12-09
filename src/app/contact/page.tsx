@@ -10,12 +10,14 @@ export default function ContactPage() {
   const [message, setMessage] = useState("");
   const [honeypot, setHoneypot] = useState("");
   const [loading, setLoading] = useState(false);
-  const [status, setStatus] = useState<{ ok: boolean; text: string } | null>(null);
+  const [status, setStatus] = useState<{ ok: boolean; text: string; waUrl?: string } | null>(null);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setLoading(true);
     setStatus(null);
+    const waText = `Hello UIKEY LABS!%0AName: ${encodeURIComponent(fullName)}%0APhone: ${encodeURIComponent(phone)}${email ? `%0AEmail: ${encodeURIComponent(email)}` : ""}${message ? `%0AMessage: ${encodeURIComponent(message)}` : ""}`;
+    const waUrl = `https://wa.me/918770912734?text=${waText}`;
     try {
       const res = await fetch("/api/inquiry", {
         method: "POST",
@@ -32,7 +34,7 @@ export default function ContactPage() {
       if (!res.ok) {
         setStatus({ ok: false, text: data.error || "Unable to send inquiry." });
       } else {
-        setStatus({ ok: true, text: data.message });
+        setStatus({ ok: true, text: data.message, waUrl });
         setFullName("");
         setEmail("");
         setPhone("");
@@ -41,7 +43,8 @@ export default function ContactPage() {
     } catch {
       setStatus({
         ok: false,
-        text: `Network error. Please email ${BUSINESS_INFO.email} directly.`,
+        text: `Network error. Please email ${BUSINESS_INFO.email} or chat on WhatsApp.`,
+        waUrl,
       });
     } finally {
       setLoading(false);
@@ -114,6 +117,16 @@ export default function ContactPage() {
               </dd>
             </div>
           </dl>
+          <div className="mt-6">
+            <a
+              href="https://wa.me/918770912734?text=Hello%20UIKEY%20LABS!%20I%20would%20like%20to%20connect."
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex w-full items-center justify-center rounded-lg bg-emerald-600 py-2.5 text-xs font-semibold text-white transition-opacity hover:opacity-90"
+            >
+              Chat on WhatsApp (+91 8770912734) →
+            </a>
+          </div>
         </section>
 
         <section className="corporate-card rounded-2xl p-6">
@@ -184,13 +197,23 @@ export default function ContactPage() {
 
             {status && (
               <div
-                className={`rounded-lg px-3 py-2 text-xs font-medium ${
+                className={`space-y-2 rounded-lg px-3 py-2 text-xs font-medium ${
                   status.ok
                     ? "border border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
                     : "border border-red-500/30 bg-red-500/10 text-red-600 dark:text-red-400"
                 }`}
               >
-                {status.text}
+                <div>{status.text}</div>
+                {status.waUrl && (
+                  <a
+                    href={status.waUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center rounded-md bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white hover:opacity-90"
+                  >
+                    Chat on WhatsApp Now →
+                  </a>
+                )}
               </div>
             )}
 
