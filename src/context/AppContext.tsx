@@ -4,6 +4,7 @@ import React, { createContext, useContext, useEffect, useState } from "react";
 
 export type ThemeMode = "light" | "dark";
 export type Language = "en" | "hi";
+export type PricingRegion = "in" | "intl";
 
 export interface AuthUser {
   id: string;
@@ -17,6 +18,8 @@ interface AppContextValue {
   toggleTheme: () => void;
   lang: Language;
   toggleLang: () => void;
+  region: PricingRegion;
+  setRegion: (r: PricingRegion) => void;
   user: AuthUser | null;
   setUser: (u: AuthUser | null) => void;
   authModalOpen: boolean;
@@ -32,6 +35,7 @@ const AppContext = createContext<AppContextValue | undefined>(undefined);
 export function AppProvider({ children }: { children: React.ReactNode }) {
   const [theme, setTheme] = useState<ThemeMode>("light");
   const [lang, setLang] = useState<Language>("en");
+  const [region, setRegionState] = useState<PricingRegion>("in");
   const [user, setUser] = useState<AuthUser | null>(null);
   const [authModalOpen, setAuthModalOpen] = useState(false);
   const [projectModalOpen, setProjectModalOpen] = useState(false);
@@ -55,6 +59,18 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     const savedLang = localStorage.getItem("uikey_lang") as Language | null;
     if (savedLang === "hi" || savedLang === "en") {
       setLang(savedLang);
+    }
+
+    const savedRegion = localStorage.getItem("uikey_region") as PricingRegion | null;
+    if (savedRegion === "in" || savedRegion === "intl") {
+      setRegionState(savedRegion);
+    } else {
+      try {
+        const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+        if (tz && !tz.includes("Kolkata") && !tz.includes("Calcutta")) {
+          setRegionState("intl");
+        }
+      } catch {}
     }
 
     fetch("/api/auth", { method: "GET" })
@@ -84,6 +100,11 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     });
   };
 
+  const setRegion = (r: PricingRegion) => {
+    setRegionState(r);
+    localStorage.setItem("uikey_region", r);
+  };
+
   const openProjectModal = (pkg = "growth") => {
     setSelectedPackage(pkg);
     setProjectModalOpen(true);
@@ -96,6 +117,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         toggleTheme,
         lang,
         toggleLang,
+        region,
+        setRegion,
         user,
         setUser,
         authModalOpen,

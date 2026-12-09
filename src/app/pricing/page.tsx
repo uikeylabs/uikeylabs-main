@@ -1,17 +1,16 @@
-import type { Metadata } from "next";
+"use client";
+
+import React from "react";
 import Link from "next/link";
 import { Check } from "lucide-react";
+import { useApp } from "@/context/AppContext";
 import { PRICING_TIERS, SAAS_PLANS } from "@/data/site-data";
 import { BUSINESS_INFO } from "@/lib/business-info";
 
-export const metadata: Metadata = {
-  title: "Pricing",
-  description:
-    "Transparent INR (₹) and USD ($) SaaS subscription plans, credit packs, and web engineering packages by UIKEY LABS.",
-  alternates: { canonical: "https://uikeylabs.com/pricing" },
-};
-
 export default function PricingPage() {
+  const { region, setRegion } = useApp();
+  const isIntl = region === "intl";
+
   return (
     <main className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
       <div className="mx-auto max-w-2xl text-center">
@@ -19,11 +18,37 @@ export default function PricingPage() {
           Operated by {BUSINESS_INFO.legalName} • {BUSINESS_INFO.udyamNumber}
         </div>
         <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-4xl">
-          Pricing &amp; Subscription Plans (INR &amp; USD)
+          Pricing &amp; Subscription Plans ({isIntl ? "International USD" : "India INR"})
         </h1>
         <p className="mt-3 text-sm leading-relaxed text-[var(--text-muted)]">
           All plans under UIKEY LABS are digital SaaS subscriptions/credits delivered online immediately upon payment confirmation. No physical goods are shipped.
         </p>
+
+        {/* Region / Currency Toggle */}
+        <div className="mt-6 inline-flex rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-1">
+          <button
+            type="button"
+            onClick={() => setRegion("in")}
+            className={`rounded-lg px-4 py-1.5 text-xs font-semibold transition-colors ${
+              !isIntl
+                ? "bg-[var(--accent-primary)] text-white"
+                : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+            }`}
+          >
+            India (INR ₹)
+          </button>
+          <button
+            type="button"
+            onClick={() => setRegion("intl")}
+            className={`rounded-lg px-4 py-1.5 text-xs font-semibold transition-colors ${
+              isIntl
+                ? "bg-[var(--accent-primary)] text-white"
+                : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+            }`}
+          >
+            International (USD $)
+          </button>
+        </div>
       </div>
 
       {/* SaaS Subscription & Credit Plans */}
@@ -51,10 +76,10 @@ export default function PricingPage() {
 
                 <div className="mt-4 flex items-baseline gap-2">
                   <span className="text-3xl font-extrabold text-[var(--text-primary)]">
-                    ₹{plan.inrPrice.toLocaleString("en-IN")}
+                    {isIntl ? `$${plan.usdPrice}` : `₹${plan.inrPrice.toLocaleString("en-IN")}`}
                   </span>
-                  <span className="text-sm font-semibold text-[var(--text-muted)]">
-                    / ${plan.usdPrice} USD • {plan.billingCycle}
+                  <span className="text-xs font-semibold text-[var(--text-muted)]">
+                    {isIntl ? "USD" : "INR"} / {plan.billingCycle}
                   </span>
                 </div>
                 <p className="mt-1.5 text-xs text-[var(--text-muted)]">{plan.summary}</p>
@@ -71,7 +96,7 @@ export default function PricingPage() {
 
               <div className="mt-7 flex flex-col gap-2">
                 <Link
-                  href={`/payment?plan=${plan.id}`}
+                  href={`/payment?plan=${plan.id}&region=${region}`}
                   className={`inline-flex w-full items-center justify-center rounded-lg py-2.5 text-xs font-semibold transition-opacity hover:opacity-90 ${
                     plan.recommended
                       ? "bg-[var(--accent-primary)] text-white"
@@ -101,17 +126,17 @@ export default function PricingPage() {
                 <h3 className="text-base font-bold text-[var(--text-primary)]">{tier.name}</h3>
                 <div className="mt-3 flex items-baseline gap-2">
                   <span className="text-2xl font-extrabold text-[var(--text-primary)]">
-                    {tier.priceInr}
+                    {isIntl ? tier.usdPrice : tier.priceInr}
                   </span>
                   <span className="text-xs font-semibold text-[var(--text-muted)]">
-                    / {tier.usdPrice} USD
+                    {isIntl ? "USD" : "INR"}
                   </span>
                   <span className="text-xs text-[var(--text-muted)] line-through">
-                    {tier.originalInr}
+                    {isIntl ? tier.originalUsd : tier.originalInr}
                   </span>
                 </div>
                 <p className="mt-1 text-xs text-[var(--text-muted)]">
-                  {tier.summary} • {tier.advanceInr} booking advance
+                  {tier.summary} • {isIntl ? tier.advanceUsd : tier.advanceInr} booking advance
                 </p>
                 <ul className="mt-4 space-y-2 border-t border-[var(--border-subtle)] pt-4 text-xs text-[var(--text-muted)]">
                   {tier.features.map((feat) => (
@@ -123,7 +148,7 @@ export default function PricingPage() {
                 </ul>
               </div>
               <Link
-                href={`/payment?tier=${tier.id}`}
+                href={`/payment?tier=${tier.id}&region=${region}`}
                 className="mt-6 inline-flex w-full items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)] py-2.5 text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--accent-primary)]"
               >
                 Buy Now / Proceed to Checkout

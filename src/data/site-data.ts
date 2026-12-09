@@ -77,8 +77,8 @@ export const SAAS_PLANS: SaaSPlan[] = [
     name: "Starter SaaS",
     billingCycle: "Monthly",
     inrPrice: 499,
-    usdPrice: 6,
-    summary: "For solo creators and small local businesses.",
+    usdPrice: 9,
+    summary: "For solo creators and small businesses.",
     features: [
       "1,000 AI & automation credits / month",
       "Access to UikeyLeads & Uikey PDF Suite",
@@ -91,7 +91,7 @@ export const SAAS_PLANS: SaaSPlan[] = [
     name: "Pro Growth",
     billingCycle: "Monthly",
     inrPrice: 1499,
-    usdPrice: 18,
+    usdPrice: 19,
     summary: "For growing teams automating leads, DMs & voice.",
     recommended: true,
     features: [
@@ -106,7 +106,7 @@ export const SAAS_PLANS: SaaSPlan[] = [
     name: "Business Pack",
     billingCycle: "Monthly",
     inrPrice: 3999,
-    usdPrice: 48,
+    usdPrice: 49,
     summary: "High-volume credit pack for agencies & studios.",
     features: [
       "20,000 AI & automation credits / month",
@@ -232,8 +232,10 @@ export interface PricingTier {
   badge?: string;
   originalInr: string;
   priceInr: string;
+  originalUsd: string;
   usdPrice: string;
   advanceInr: string;
+  advanceUsd: string;
   summary: string;
   features: string[];
   recommended?: boolean;
@@ -245,8 +247,10 @@ export const PRICING_TIERS: PricingTier[] = [
     name: "Starter",
     originalInr: "₹9,999",
     priceInr: "₹4,999",
-    usdPrice: "$60",
+    originalUsd: "$249",
+    usdPrice: "$149",
     advanceInr: "₹2,499",
+    advanceUsd: "$75",
     summary: "1-Page Site + WhatsApp Funnel",
     features: [
       "1-Page mobile-first business website",
@@ -262,8 +266,10 @@ export const PRICING_TIERS: PricingTier[] = [
     badge: "Recommended",
     originalInr: "₹19,999",
     priceInr: "₹9,999",
-    usdPrice: "$120",
+    originalUsd: "$499",
+    usdPrice: "$299",
     advanceInr: "₹4,999",
+    advanceUsd: "$150",
     summary: "5-Page Custom Site + Google Business Setup",
     recommended: true,
     features: [
@@ -279,8 +285,10 @@ export const PRICING_TIERS: PricingTier[] = [
     name: "Pro + Local SEO",
     originalInr: "₹29,999",
     priceInr: "₹14,999",
-    usdPrice: "$180",
+    originalUsd: "$799",
+    usdPrice: "$499",
     advanceInr: "₹7,499",
+    advanceUsd: "$250",
     summary: "5–8 Pages + JSON-LD Local SEO + 3-Month Reports",
     features: [
       "5–8 custom pages + everything in Growth",

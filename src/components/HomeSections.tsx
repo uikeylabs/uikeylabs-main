@@ -45,11 +45,12 @@ function ProductIcon({ kind }: { kind: ProductItem["icon"] }) {
 }
 
 export function HomeSections() {
-  const { lang, openProjectModal } = useApp();
+  const { lang, region, setRegion, openProjectModal } = useApp();
   const [activeCategory, setActiveCategory] = useState<DemoCategory>("Healthcare");
   const [compareOpen, setCompareOpen] = useState(false);
 
   const visibleDemos = INDUSTRY_DEMOS.filter((d) => d.category === activeCategory).slice(0, 3);
+  const isIntl = region === "intl";
 
   return (
     <main>
@@ -224,11 +225,37 @@ export function HomeSections() {
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="mx-auto max-w-2xl text-center">
             <h2 className="text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl">
-              Transparent Website Packages (INR &amp; USD)
+              Transparent Website Packages ({isIntl ? "International USD" : "India INR"})
             </h2>
             <p className="mt-2 text-sm text-[var(--text-muted)]">
-              Dual-currency pricing for India (INR) &amp; International clients (USD). Start with a 50% booking advance.
+              Transparent regional pricing for India &amp; International clients. Start with a 50% booking advance.
             </p>
+
+            {/* India (INR) / International (USD) Switcher */}
+            <div className="mt-5 inline-flex rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-1">
+              <button
+                type="button"
+                onClick={() => setRegion("in")}
+                className={`rounded-lg px-4 py-1.5 text-xs font-semibold transition-colors ${
+                  !isIntl
+                    ? "bg-[var(--accent-primary)] text-white"
+                    : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+                }`}
+              >
+                India (INR ₹)
+              </button>
+              <button
+                type="button"
+                onClick={() => setRegion("intl")}
+                className={`rounded-lg px-4 py-1.5 text-xs font-semibold transition-colors ${
+                  isIntl
+                    ? "bg-[var(--accent-primary)] text-white"
+                    : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+                }`}
+              >
+                International (USD $)
+              </button>
+            </div>
           </div>
 
           <div className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-3">
@@ -253,17 +280,17 @@ export function HomeSections() {
 
                   <div className="mt-4 flex flex-wrap items-baseline gap-2">
                     <span className="text-3xl font-extrabold tracking-tight text-[var(--text-primary)]">
-                      {tier.priceInr}
+                      {isIntl ? tier.usdPrice : tier.priceInr}
                     </span>
-                    <span className="text-sm font-semibold text-[var(--accent-primary)]">
-                      / {tier.usdPrice} USD
+                    <span className="text-xs font-semibold text-[var(--text-muted)]">
+                      {isIntl ? "USD" : "INR"}
                     </span>
                     <span className="text-sm text-[var(--text-muted)] line-through">
-                      {tier.originalInr}
+                      {isIntl ? tier.originalUsd : tier.originalInr}
                     </span>
                   </div>
                   <p className="mt-1 text-xs font-medium text-[var(--text-muted)]">
-                    {tier.summary} • {tier.advanceInr} advance
+                    {tier.summary} • {isIntl ? tier.advanceUsd : tier.advanceInr} advance
                   </p>
 
                   <ul className="mt-6 space-y-2.5 border-t border-[var(--border-subtle)] pt-5 text-sm text-[var(--text-muted)]">
@@ -289,10 +316,10 @@ export function HomeSections() {
                     Start {tier.name} Project
                   </button>
                   <Link
-                    href={`/payment?tier=${tier.id}`}
+                    href={`/payment?tier=${tier.id}&region=${region}`}
                     className="text-center text-xs font-medium text-[var(--text-muted)] hover:text-[var(--text-primary)]"
                   >
-                    Pay Advance via UPI Desk →
+                    {isIntl ? "Proceed to International Checkout →" : "Pay Advance via UPI Desk →"}
                   </Link>
                 </div>
               </article>
@@ -318,9 +345,15 @@ export function HomeSections() {
                 <thead>
                   <tr className="border-b border-[var(--border-subtle)] text-[var(--text-muted)]">
                     <th className="px-4 py-3 font-semibold">Deliverable</th>
-                    <th className="px-4 py-3 font-semibold">Starter (₹4,999 / $60)</th>
-                    <th className="px-4 py-3 font-semibold">Growth (₹9,999 / $120)</th>
-                    <th className="px-4 py-3 font-semibold">Pro + SEO (₹14,999 / $180)</th>
+                    <th className="px-4 py-3 font-semibold">
+                      Starter ({isIntl ? "$149" : "₹4,999"})
+                    </th>
+                    <th className="px-4 py-3 font-semibold">
+                      Growth ({isIntl ? "$299" : "₹9,999"})
+                    </th>
+                    <th className="px-4 py-3 font-semibold">
+                      Pro + SEO ({isIntl ? "$499" : "₹14,999"})
+                    </th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[var(--border-subtle)] text-[var(--text-primary)]">
@@ -341,7 +374,7 @@ export function HomeSections() {
           <div className="corporate-card mt-10 flex flex-col items-start justify-between gap-4 rounded-2xl p-6 sm:flex-row sm:items-center">
             <div>
               <span className="text-xs font-semibold uppercase tracking-wider text-[var(--accent-primary)]">
-                Local Digital Starter Kit — ₹1,999 / $24 USD
+                Local Digital Starter Kit — {isIntl ? "$49 USD" : "₹1,999 INR"}
               </span>
               <h3 className="mt-1 text-base font-bold text-[var(--text-primary)]">
                 Google Map Pin + Hosted Mini Digital Card + Physical Acrylic QR Standee
