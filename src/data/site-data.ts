@@ -78,7 +78,7 @@ export const SAAS_PLANS: SaaSPlan[] = [
     billingCycle: "Monthly",
     inrPrice: 499,
     usdPrice: 9,
-    summary: "For solo creators and small businesses.",
+    summary: "For solo creators and small local businesses.",
     features: [
       "1,000 AI & automation credits / month",
       "Access to UikeyLeads & Uikey PDF Suite",
@@ -232,9 +232,9 @@ export interface PricingTier {
   badge?: string;
   originalInr: string;
   priceInr: string;
+  advanceInr: string;
   originalUsd: string;
   usdPrice: string;
-  advanceInr: string;
   advanceUsd: string;
   summary: string;
   features: string[];
@@ -247,9 +247,9 @@ export const PRICING_TIERS: PricingTier[] = [
     name: "Starter",
     originalInr: "₹9,999",
     priceInr: "₹4,999",
+    advanceInr: "₹2,499",
     originalUsd: "$249",
     usdPrice: "$149",
-    advanceInr: "₹2,499",
     advanceUsd: "$75",
     summary: "1-Page Site + WhatsApp Funnel",
     features: [
@@ -266,9 +266,9 @@ export const PRICING_TIERS: PricingTier[] = [
     badge: "Recommended",
     originalInr: "₹19,999",
     priceInr: "₹9,999",
+    advanceInr: "₹4,999",
     originalUsd: "$499",
     usdPrice: "$299",
-    advanceInr: "₹4,999",
     advanceUsd: "$150",
     summary: "5-Page Custom Site + Google Business Setup",
     recommended: true,
@@ -285,9 +285,9 @@ export const PRICING_TIERS: PricingTier[] = [
     name: "Pro + Local SEO",
     originalInr: "₹29,999",
     priceInr: "₹14,999",
+    advanceInr: "₹7,499",
     originalUsd: "$799",
     usdPrice: "$499",
-    advanceInr: "₹7,499",
     advanceUsd: "$250",
     summary: "5–8 Pages + JSON-LD Local SEO + 3-Month Reports",
     features: [

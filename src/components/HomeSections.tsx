@@ -45,12 +45,12 @@ function ProductIcon({ kind }: { kind: ProductItem["icon"] }) {
 }
 
 export function HomeSections() {
-  const { lang, region, setRegion, openProjectModal } = useApp();
+  const { lang, openProjectModal } = useApp();
   const [activeCategory, setActiveCategory] = useState<DemoCategory>("Healthcare");
   const [compareOpen, setCompareOpen] = useState(false);
+  const [pricingRegion, setPricingRegion] = useState<"inr" | "usd">("inr");
 
   const visibleDemos = INDUSTRY_DEMOS.filter((d) => d.category === activeCategory).slice(0, 3);
-  const isIntl = region === "intl";
 
   return (
     <main>
@@ -225,19 +225,21 @@ export function HomeSections() {
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="mx-auto max-w-2xl text-center">
             <h2 className="text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl">
-              Transparent Website Packages ({isIntl ? "International USD" : "India INR"})
+              Transparent Website Packages ({pricingRegion === "inr" ? "India INR" : "International USD"})
             </h2>
             <p className="mt-2 text-sm text-[var(--text-muted)]">
-              Transparent regional pricing for India &amp; International clients. Start with a 50% booking advance.
+              Transparent regional pricing for India (INR) &amp; International clients (USD). Start with a 50% booking advance.
             </p>
-
-            {/* India (INR) / International (USD) Switcher */}
-            <div className="mt-5 inline-flex rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-1">
+            <div
+              className="mt-5 inline-flex rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-1"
+              role="group"
+              aria-label="Select Region Currency"
+            >
               <button
                 type="button"
-                onClick={() => setRegion("in")}
+                onClick={() => setPricingRegion("inr")}
                 className={`rounded-lg px-4 py-1.5 text-xs font-semibold transition-colors ${
-                  !isIntl
+                  pricingRegion === "inr"
                     ? "bg-[var(--accent-primary)] text-white"
                     : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
                 }`}
@@ -246,9 +248,9 @@ export function HomeSections() {
               </button>
               <button
                 type="button"
-                onClick={() => setRegion("intl")}
+                onClick={() => setPricingRegion("usd")}
                 className={`rounded-lg px-4 py-1.5 text-xs font-semibold transition-colors ${
-                  isIntl
+                  pricingRegion === "usd"
                     ? "bg-[var(--accent-primary)] text-white"
                     : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
                 }`}
@@ -258,7 +260,7 @@ export function HomeSections() {
             </div>
           </div>
 
-          <div className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-3">
+          <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-3">
             {PRICING_TIERS.map((tier) => (
               <article
                 key={tier.id}
@@ -280,17 +282,14 @@ export function HomeSections() {
 
                   <div className="mt-4 flex flex-wrap items-baseline gap-2">
                     <span className="text-3xl font-extrabold tracking-tight text-[var(--text-primary)]">
-                      {isIntl ? tier.usdPrice : tier.priceInr}
-                    </span>
-                    <span className="text-xs font-semibold text-[var(--text-muted)]">
-                      {isIntl ? "USD" : "INR"}
+                      {pricingRegion === "inr" ? tier.priceInr : `${tier.usdPrice} USD`}
                     </span>
                     <span className="text-sm text-[var(--text-muted)] line-through">
-                      {isIntl ? tier.originalUsd : tier.originalInr}
+                      {pricingRegion === "inr" ? tier.originalInr : tier.originalUsd}
                     </span>
                   </div>
                   <p className="mt-1 text-xs font-medium text-[var(--text-muted)]">
-                    {tier.summary} • {isIntl ? tier.advanceUsd : tier.advanceInr} advance
+                    {tier.summary} • {pricingRegion === "inr" ? tier.advanceInr : tier.advanceUsd} advance
                   </p>
 
                   <ul className="mt-6 space-y-2.5 border-t border-[var(--border-subtle)] pt-5 text-sm text-[var(--text-muted)]">
@@ -316,10 +315,10 @@ export function HomeSections() {
                     Start {tier.name} Project
                   </button>
                   <Link
-                    href={`/payment?tier=${tier.id}&region=${region}`}
+                    href={`/payment?tier=${tier.id}&currency=${pricingRegion}`}
                     className="text-center text-xs font-medium text-[var(--text-muted)] hover:text-[var(--text-primary)]"
                   >
-                    {isIntl ? "Proceed to International Checkout →" : "Pay Advance via UPI Desk →"}
+                    Pay Advance via Checkout →
                   </Link>
                 </div>
               </article>
@@ -346,13 +345,13 @@ export function HomeSections() {
                   <tr className="border-b border-[var(--border-subtle)] text-[var(--text-muted)]">
                     <th className="px-4 py-3 font-semibold">Deliverable</th>
                     <th className="px-4 py-3 font-semibold">
-                      Starter ({isIntl ? "$149" : "₹4,999"})
+                      Starter ({pricingRegion === "inr" ? "₹4,999" : "$149 USD"})
                     </th>
                     <th className="px-4 py-3 font-semibold">
-                      Growth ({isIntl ? "$299" : "₹9,999"})
+                      Growth ({pricingRegion === "inr" ? "₹9,999" : "$299 USD"})
                     </th>
                     <th className="px-4 py-3 font-semibold">
-                      Pro + SEO ({isIntl ? "$499" : "₹14,999"})
+                      Pro + SEO ({pricingRegion === "inr" ? "₹14,999" : "$499 USD"})
                     </th>
                   </tr>
                 </thead>
@@ -370,27 +369,26 @@ export function HomeSections() {
             </div>
           )}
 
-          {/* Compact Callout Bar: ₹1,999 Local Digital Starter Kit */}
+          {/* Compact Callout Bar: Local Digital Starter Kit */}
           <div className="corporate-card mt-10 flex flex-col items-start justify-between gap-4 rounded-2xl p-6 sm:flex-row sm:items-center">
             <div>
               <span className="text-xs font-semibold uppercase tracking-wider text-[var(--accent-primary)]">
-                Local Digital Starter Kit — {isIntl ? "$49 USD" : "₹1,999 INR"}
+                Local Digital Starter Kit — {pricingRegion === "inr" ? "₹1,999" : "$49 USD"}
               </span>
               <h3 className="mt-1 text-base font-bold text-[var(--text-primary)]">
-                Google Map Pin + Hosted Mini Digital Card + Physical Acrylic QR Standee
+                Google Map Pin + Hosted Mini Digital Card + Printable QR Standee PDF
               </h3>
               <p className="mt-1 text-xs text-[var(--text-muted)]">
                 Ideal for local shops and clinics getting started online within 48 hours.
               </p>
             </div>
             <div className="flex shrink-0 gap-2">
-              <button
-                type="button"
-                onClick={() => openProjectModal("kit")}
+              <Link
+                href={`/payment?tier=kit&currency=${pricingRegion}`}
                 className="rounded-lg bg-[var(--accent-primary)] px-4 py-2 text-xs font-semibold text-white hover:opacity-90"
               >
-                Book ₹1,999 Kit
-              </button>
+                Book {pricingRegion === "inr" ? "₹1,999" : "$49"} Kit
+              </Link>
               <Link
                 href="/merchant-qr"
                 className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-4 py-2 text-xs font-semibold text-[var(--text-primary)]"

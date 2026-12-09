@@ -6,59 +6,52 @@ import { BUSINESS_INFO } from "@/lib/business-info";
 
 const CHECKOUT_ITEMS: Record<
   string,
-  { label: string; labelUsd: string; total: number; advance: number; usd: string; tierKey: string }
+  { label: string; total: number; advance: number; usd: string; tierKey: string }
 > = {
   "saas-starter": {
-    label: "Starter SaaS Monthly (₹499 INR)",
-    labelUsd: "Starter SaaS Monthly ($9 USD)",
+    label: "Starter SaaS Monthly (₹499 / $9 USD)",
     total: 499,
     advance: 499,
     usd: "$9",
     tierKey: "starter",
   },
   "saas-pro": {
-    label: "Pro Growth Monthly (₹1,499 INR)",
-    labelUsd: "Pro Growth Monthly ($19 USD)",
+    label: "Pro Growth Monthly (₹1,499 / $19 USD)",
     total: 1499,
     advance: 1499,
     usd: "$19",
     tierKey: "growth",
   },
   "saas-agency": {
-    label: "Business Pack Monthly (₹3,999 INR)",
-    labelUsd: "Business Pack Monthly ($49 USD)",
+    label: "Business Pack Monthly (₹3,999 / $49 USD)",
     total: 3999,
     advance: 3999,
     usd: "$49",
     tierKey: "pro",
   },
   kit: {
-    label: "Local Digital Starter Kit (₹1,999 INR)",
-    labelUsd: "Local Digital Starter Kit ($49 USD)",
+    label: "Local Digital Starter Kit (₹1,999 / $49 USD)",
     total: 1999,
     advance: 1999,
     usd: "$49",
     tierKey: "kit",
   },
   starter: {
-    label: "Starter Website — 50% Advance (₹2,499 / Total ₹4,999)",
-    labelUsd: "Starter Website — 50% Advance ($75 / Total $149 USD)",
+    label: "Starter Website — 50% Advance (₹2,499 / $75 USD)",
     total: 4999,
     advance: 2499,
     usd: "$75",
     tierKey: "starter",
   },
   growth: {
-    label: "Growth Website — 50% Advance (₹4,999 / Total ₹9,999)",
-    labelUsd: "Growth Website — 50% Advance ($150 / Total $299 USD)",
+    label: "Growth Website — 50% Advance (₹4,999 / $150 USD)",
     total: 9999,
     advance: 4999,
     usd: "$150",
     tierKey: "growth",
   },
   pro: {
-    label: "Pro + Local SEO — 50% Advance (₹7,499 / Total ₹14,999)",
-    labelUsd: "Pro + Local SEO — 50% Advance ($250 / Total $499 USD)",
+    label: "Pro + Local SEO — 50% Advance (₹7,499 / $250 USD)",
     total: 14999,
     advance: 7499,
     usd: "$250",
@@ -69,7 +62,6 @@ const CHECKOUT_ITEMS: Record<
 function PaymentCheckoutInner() {
   const searchParams = useSearchParams();
   const [selectedKey, setSelectedKey] = useState("growth");
-  const [isIntl, setIsIntl] = useState(false);
   const [businessName, setBusinessName] = useState("");
   const [contactPhone, setContactPhone] = useState("");
   const [contactEmail, setContactEmail] = useState("");
@@ -81,9 +73,6 @@ function PaymentCheckoutInner() {
   useEffect(() => {
     const plan = searchParams.get("plan");
     const tier = searchParams.get("tier");
-    const reg = searchParams.get("region");
-    if (reg === "intl") setIsIntl(true);
-    if (reg === "in") setIsIntl(false);
     if (plan && CHECKOUT_ITEMS[plan]) {
       setSelectedKey(plan);
     } else if (tier && CHECKOUT_ITEMS[tier]) {
@@ -167,7 +156,7 @@ function PaymentCheckoutInner() {
             >
               {Object.entries(CHECKOUT_ITEMS).map(([k, v]) => (
                 <option key={k} value={k}>
-                  {isIntl ? v.labelUsd : v.label}
+                  {v.label}
                 </option>
               ))}
             </select>
@@ -178,9 +167,7 @@ function PaymentCheckoutInner() {
           </div>
 
           <p className="font-mono text-xs font-semibold text-[var(--text-primary)]">
-            {isIntl
-              ? `International Payable: ${selected.usd} USD (PayPal / Card)`
-              : `Payable: ₹${selected.advance.toLocaleString("en-IN")} INR • UPI: uikeylabs@ybl`}
+            Payable: ₹{selected.advance.toLocaleString("en-IN")} ({selected.usd} USD) • UPI: uikeylabs@ybl
           </p>
           <a
             href={upiUri}
