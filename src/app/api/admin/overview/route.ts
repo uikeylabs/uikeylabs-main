@@ -19,7 +19,7 @@ export async function GET(req: Request) {
   const [inquiries, orders, payments] = await Promise.all([
     supabase
       .from("labs_inquiries")
-      .select("id, full_name, business_name, industry, package_interest, status, created_at")
+      .select("id, full_name, phone, email, message, business_name, industry, package_interest, status, created_at")
       .order("created_at", { ascending: false })
       .limit(25),
     supabase

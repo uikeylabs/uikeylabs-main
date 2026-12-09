@@ -5,6 +5,9 @@ import React, { useState } from "react";
 interface InquiryRow {
   id: string;
   full_name: string;
+  phone: string;
+  email: string | null;
+  message: string | null;
   business_name: string | null;
   industry: string | null;
   package_interest: string | null;
@@ -98,9 +101,9 @@ export default function AdminInboxPage() {
                 <thead>
                   <tr className="border-b border-[var(--border-subtle)] text-[var(--text-muted)]">
                     <th className="py-2 pr-4">Name</th>
-                    <th className="py-2 pr-4">Business</th>
+                    <th className="py-2 pr-4">Phone / Email</th>
+                    <th className="py-2 pr-4">Message</th>
                     <th className="py-2 pr-4">Package</th>
-                    <th className="py-2 pr-4">Status</th>
                     <th className="py-2">Date</th>
                   </tr>
                 </thead>
@@ -108,9 +111,12 @@ export default function AdminInboxPage() {
                   {inquiries.map((row) => (
                     <tr key={row.id}>
                       <td className="py-2 pr-4 font-semibold">{row.full_name}</td>
-                      <td className="py-2 pr-4 text-[var(--text-muted)]">{row.business_name || "—"}</td>
+                      <td className="py-2 pr-4 text-[var(--text-muted)]">
+                        {row.phone}
+                        {row.email ? ` • ${row.email}` : ""}
+                      </td>
+                      <td className="py-2 pr-4">{row.message || "—"}</td>
                       <td className="py-2 pr-4">{row.package_interest || "—"}</td>
-                      <td className="py-2 pr-4">{row.status}</td>
                       <td className="py-2 text-[var(--text-muted)]">
                         {new Date(row.created_at).toLocaleString("en-IN")}
                       </td>
