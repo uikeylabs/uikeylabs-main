@@ -65,6 +65,26 @@ export async function POST(req: Request) {
     }
   }
 
+  // Optional instant email alert via Resend API (when RESEND_API_KEY is configured)
+  const resendKey = process.env.RESEND_API_KEY?.trim();
+  if (resendKey) {
+    const toEmail = process.env.NOTIFY_EMAIL?.trim() || "support@uikeylabs.com";
+    fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${resendKey}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        from: process.env.RESEND_FROM?.trim() || "UIKEY LABS <onboarding@resend.dev>",
+        to: [toEmail],
+        reply_to: data.email || undefined,
+        subject: `[UIKEY LABS Inquiry] ${data.fullName} (${data.phone})`,
+        text: `Name: ${data.fullName}\nPhone: ${data.phone}\nEmail: ${data.email || "—"}\nBusiness: ${data.businessName || "—"}\nCity: ${data.city || "—"}\nPackage: ${data.packageInterest}\n\nMessage:\n${data.message || "—"}`,
+      }),
+    }).catch(() => {});
+  }
+
   return NextResponse.json(
     {
       ok: true,
