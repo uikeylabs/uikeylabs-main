@@ -173,8 +173,15 @@ function PaymentCheckoutInner() {
             href={upiUri}
             className="mt-4 inline-flex w-full items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)] py-2.5 text-xs font-semibold text-[var(--text-primary)]"
           >
-            Open in UPI App
+            Open in UPI App (India)
           </a>
+          <p className="mt-3 text-[11px] text-[var(--text-muted)]">
+            International Clients ({selected.usd} USD): Pay via PayPal / International Cards — email{" "}
+            <a href={BUSINESS_INFO.emailHref} className="font-semibold text-[var(--accent-primary)] hover:underline">
+              {BUSINESS_INFO.email}
+            </a>{" "}
+            for instant invoice link.
+          </p>
         </section>
 
         <section className="corporate-card rounded-2xl p-6">

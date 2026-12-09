@@ -4,10 +4,10 @@ import React, { useState } from "react";
 import { Printer } from "lucide-react";
 
 const PACKAGES = {
-  kit: { title: "Local Digital Starter Kit", price: 1999, desc: "Google Map Pin + Mini Digital Card + Acrylic QR Standee" },
-  starter: { title: "Starter Website Package", price: 4999, desc: "1-Page Mobile-First Website + Direct WhatsApp Funnel + 1-Year Hosting" },
-  growth: { title: "Growth Website Package", price: 9999, desc: "5-Page Custom Site + Google Map Pin + Physical Acrylic QR Standee" },
-  pro: { title: "Pro + Local SEO Package", price: 14999, desc: "5–8 Pages + JSON-LD Local SEO + 3-Month Performance Reports" },
+  kit: { title: "Local Digital Starter Kit", price: 1999, usd: 24, desc: "Google Map Pin + Mini Digital Card + Digital QR Standee" },
+  starter: { title: "Starter Website Package", price: 4999, usd: 60, desc: "1-Page Mobile-First Website + Direct WhatsApp Funnel + 1-Year Hosting" },
+  growth: { title: "Growth Website Package", price: 9999, usd: 120, desc: "5-Page Custom Site + Google Business Setup + Digital QR Standee" },
+  pro: { title: "Pro + Local SEO Package", price: 14999, usd: 180, desc: "5–8 Pages + JSON-LD Local SEO + 3-Month Performance Reports" },
 };
 
 export default function QuotePage() {
@@ -52,10 +52,10 @@ export default function QuotePage() {
               onChange={(e) => setPkgKey(e.target.value as keyof typeof PACKAGES)}
               className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-3 py-2 text-sm text-[var(--text-primary)]"
             >
-              <option value="kit">Local Digital Kit — ₹1,999</option>
-              <option value="starter">Starter — ₹4,999</option>
-              <option value="growth">Growth — ₹9,999</option>
-              <option value="pro">Pro + Local SEO — ₹14,999</option>
+              <option value="kit">Local Digital Kit — ₹1,999 / $24 USD</option>
+              <option value="starter">Starter — ₹4,999 / $60 USD</option>
+              <option value="growth">Growth — ₹9,999 / $120 USD</option>
+              <option value="pro">Pro + Local SEO — ₹14,999 / $180 USD</option>
             </select>
           </div>
           <div>
@@ -104,7 +104,7 @@ export default function QuotePage() {
             <div className="flex items-baseline justify-between">
               <div className="text-sm font-bold text-slate-900">{pkg.title}</div>
               <div className="text-xl font-extrabold text-blue-600">
-                ₹{pkg.price.toLocaleString("en-IN")}
+                ₹{pkg.price.toLocaleString("en-IN")} / ${pkg.usd} USD
               </div>
             </div>
             <p className="mt-1 text-xs text-slate-600">{pkg.desc}</p>

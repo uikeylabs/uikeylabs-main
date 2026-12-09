@@ -224,10 +224,10 @@ export function HomeSections() {
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="mx-auto max-w-2xl text-center">
             <h2 className="text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl">
-              Transparent Website Packages (INR)
+              Transparent Website Packages (INR &amp; USD)
             </h2>
             <p className="mt-2 text-sm text-[var(--text-muted)]">
-              Start with a 50% booking advance. Pay the remaining balance only after approving your live staging site.
+              Dual-currency pricing for India (INR) &amp; International clients (USD). Start with a 50% booking advance.
             </p>
           </div>
 
@@ -251,9 +251,12 @@ export function HomeSections() {
                     )}
                   </div>
 
-                  <div className="mt-4 flex items-baseline gap-2.5">
+                  <div className="mt-4 flex flex-wrap items-baseline gap-2">
                     <span className="text-3xl font-extrabold tracking-tight text-[var(--text-primary)]">
                       {tier.priceInr}
+                    </span>
+                    <span className="text-sm font-semibold text-[var(--accent-primary)]">
+                      / {tier.usdPrice} USD
                     </span>
                     <span className="text-sm text-[var(--text-muted)] line-through">
                       {tier.originalInr}
@@ -315,9 +318,9 @@ export function HomeSections() {
                 <thead>
                   <tr className="border-b border-[var(--border-subtle)] text-[var(--text-muted)]">
                     <th className="px-4 py-3 font-semibold">Deliverable</th>
-                    <th className="px-4 py-3 font-semibold">Starter (₹4,999)</th>
-                    <th className="px-4 py-3 font-semibold">Growth (₹9,999)</th>
-                    <th className="px-4 py-3 font-semibold">Pro + SEO (₹14,999)</th>
+                    <th className="px-4 py-3 font-semibold">Starter (₹4,999 / $60)</th>
+                    <th className="px-4 py-3 font-semibold">Growth (₹9,999 / $120)</th>
+                    <th className="px-4 py-3 font-semibold">Pro + SEO (₹14,999 / $180)</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[var(--border-subtle)] text-[var(--text-primary)]">
@@ -338,7 +341,7 @@ export function HomeSections() {
           <div className="corporate-card mt-10 flex flex-col items-start justify-between gap-4 rounded-2xl p-6 sm:flex-row sm:items-center">
             <div>
               <span className="text-xs font-semibold uppercase tracking-wider text-[var(--accent-primary)]">
-                Local Digital Starter Kit — ₹1,999
+                Local Digital Starter Kit — ₹1,999 / $24 USD
               </span>
               <h3 className="mt-1 text-base font-bold text-[var(--text-primary)]">
                 Google Map Pin + Hosted Mini Digital Card + Physical Acrylic QR Standee
