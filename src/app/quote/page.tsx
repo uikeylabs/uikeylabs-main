@@ -4,9 +4,8 @@ import React, { useState } from "react";
 import { Printer } from "lucide-react";
 
 const PACKAGES = {
-  kit: { title: "Local Digital Starter Kit", price: 1999, usd: 49, desc: "Google Map Pin + Mini Digital Card + Digital QR Standee" },
   starter: { title: "Starter Website Package", price: 4999, usd: 149, desc: "1-Page Mobile-First Website + Direct WhatsApp Funnel + 1-Year Hosting" },
-  growth: { title: "Growth Website Package", price: 9999, usd: 299, desc: "5-Page Custom Site + Google Business Setup + Digital QR Standee" },
+  growth: { title: "Growth Website Package (Recommended)", price: 9999, usd: 299, desc: "5-Page Custom Site + Google Business Setup + Digital QR Standee" },
   pro: { title: "Pro + Local SEO Package", price: 14999, usd: 499, desc: "5–8 Pages + JSON-LD Local SEO + 3-Month Performance Reports" },
 };
 
@@ -52,9 +51,8 @@ export default function QuotePage() {
               onChange={(e) => setPkgKey(e.target.value as keyof typeof PACKAGES)}
               className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-3 py-2 text-sm text-[var(--text-primary)]"
             >
-              <option value="kit">Local Digital Kit — ₹1,999 / $49 USD</option>
               <option value="starter">Starter — ₹4,999 / $149 USD</option>
-              <option value="growth">Growth — ₹9,999 / $299 USD</option>
+              <option value="growth">Growth (Recommended) — ₹9,999 / $299 USD</option>
               <option value="pro">Pro + Local SEO — ₹14,999 / $499 USD</option>
             </select>
           </div>

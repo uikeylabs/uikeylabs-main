@@ -8,50 +8,22 @@ const CHECKOUT_ITEMS: Record<
   string,
   { label: string; total: number; advance: number; usd: string; tierKey: string }
 > = {
-  "saas-starter": {
-    label: "Starter SaaS Monthly (₹499 / $9 USD)",
-    total: 499,
-    advance: 499,
-    usd: "$9",
-    tierKey: "starter",
-  },
-  "saas-pro": {
-    label: "Pro Growth Monthly (₹1,499 / $19 USD)",
-    total: 1499,
-    advance: 1499,
-    usd: "$19",
-    tierKey: "growth",
-  },
-  "saas-agency": {
-    label: "Business Pack Monthly (₹3,999 / $49 USD)",
-    total: 3999,
-    advance: 3999,
-    usd: "$49",
-    tierKey: "pro",
-  },
-  kit: {
-    label: "Local Digital Starter Kit (₹1,999 / $49 USD)",
-    total: 1999,
-    advance: 1999,
-    usd: "$49",
-    tierKey: "kit",
-  },
   starter: {
-    label: "Starter Website — 50% Advance (₹2,499 / $75 USD)",
+    label: "Starter — ₹4,999 (50% Advance: ₹2,499 / $75 USD)",
     total: 4999,
     advance: 2499,
     usd: "$75",
     tierKey: "starter",
   },
   growth: {
-    label: "Growth Website — 50% Advance (₹4,999 / $150 USD)",
+    label: "Growth (Recommended) — ₹9,999 (50% Advance: ₹4,999 / $150 USD)",
     total: 9999,
     advance: 4999,
     usd: "$150",
     tierKey: "growth",
   },
   pro: {
-    label: "Pro + Local SEO — 50% Advance (₹7,499 / $250 USD)",
+    label: "Pro + Local SEO — ₹14,999 (50% Advance: ₹7,499 / $250 USD)",
     total: 14999,
     advance: 7499,
     usd: "$250",
