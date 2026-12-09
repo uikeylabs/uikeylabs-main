@@ -2,14 +2,15 @@ import type { MetadataRoute } from "next";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = "https://uikeylabs.com";
-  const lastModified = new Date("2026-12-06");
+  const lastModified = new Date("2026-12-09");
   const routes = [
     "",
+    "/pricing",
     "/about",
     "/contact",
     "/privacy",
     "/terms",
-    "/refund",
+    "/refund-policy",
     "/security",
     "/merchant-qr",
     "/quote",

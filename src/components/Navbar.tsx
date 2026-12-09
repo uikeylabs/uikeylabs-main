@@ -116,7 +116,7 @@ export function Navbar() {
           </div>
 
           <Link
-            href="/#pricing"
+            href="/pricing"
             className="py-2 text-sm font-medium text-[var(--text-muted)] transition-colors hover:text-[var(--text-primary)]"
           >
             Pricing
@@ -210,7 +210,7 @@ export function Navbar() {
               <Link href="/quote" onClick={() => setMobileOpen(false)}>
                 Quotation PDF Tool
               </Link>
-              <Link href="/#pricing" onClick={() => setMobileOpen(false)}>
+              <Link href="/pricing" onClick={() => setMobileOpen(false)}>
                 Pricing
               </Link>
             </div>

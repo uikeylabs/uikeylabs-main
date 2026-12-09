@@ -12,7 +12,6 @@ export const NAVBAR_PRODUCTS = [
   { name: "UikeyPulse", href: "https://pulse.uikeylabs.com", tag: "Workflows" },
   { name: "Uikey Studio", href: "https://studio.uikeylabs.com", tag: "Media AI" },
   { name: "Uikey PDF Suite", href: "https://pdf.uikeylabs.com", tag: "Browser PDF" },
-  { name: "Uikey SRT Studio", href: "https://uikeysrt.vercel.app", tag: "Subtitles" },
   { name: "UIKEY Voice AI", href: "https://tts.uikeylabs.com", tag: "Voice Studio" },
 ];
 
@@ -47,8 +46,8 @@ export const ECOSYSTEM_PRODUCTS: ProductItem[] = [
   },
   {
     id: "uikeypdf",
-    name: "Uikey PDF & SRT",
-    description: "Zero-Upload Browser Utilities",
+    name: "Uikey PDF Suite",
+    description: "Zero-Upload Browser PDF Utilities",
     url: "https://pdf.uikeylabs.com",
     icon: "file",
   },
@@ -58,6 +57,63 @@ export const ECOSYSTEM_PRODUCTS: ProductItem[] = [
     description: "Multi-Language AI Voice Studio",
     url: "https://tts.uikeylabs.com",
     icon: "mic",
+  },
+];
+
+export interface SaaSPlan {
+  id: string;
+  name: string;
+  billingCycle: string;
+  inrPrice: number;
+  usdPrice: number;
+  summary: string;
+  features: string[];
+  recommended?: boolean;
+}
+
+export const SAAS_PLANS: SaaSPlan[] = [
+  {
+    id: "saas-starter",
+    name: "Starter SaaS",
+    billingCycle: "Monthly",
+    inrPrice: 499,
+    usdPrice: 6,
+    summary: "For solo creators and small local businesses.",
+    features: [
+      "1,000 AI & automation credits / month",
+      "Access to UikeyLeads & Uikey PDF Suite",
+      "Standard email support (24–48 hrs)",
+      "Instant digital activation (0–15 mins)",
+    ],
+  },
+  {
+    id: "saas-pro",
+    name: "Pro Growth",
+    billingCycle: "Monthly",
+    inrPrice: 1499,
+    usdPrice: 18,
+    summary: "For growing teams automating leads, DMs & voice.",
+    recommended: true,
+    features: [
+      "5,000 AI & automation credits / month",
+      "Full access: DMFlow, UikeyPulse & Voice AI",
+      "Priority email & phone support",
+      "Instant digital activation (0–15 mins)",
+    ],
+  },
+  {
+    id: "saas-agency",
+    name: "Business Pack",
+    billingCycle: "Monthly",
+    inrPrice: 3999,
+    usdPrice: 48,
+    summary: "High-volume credit pack for agencies & studios.",
+    features: [
+      "20,000 AI & automation credits / month",
+      "All UIKEY LABS SaaS apps + Uikey Studio",
+      "Multi-workspace API & webhook access",
+      "Instant digital activation (0–15 mins)",
+    ],
   },
 ];
 
@@ -176,6 +232,7 @@ export interface PricingTier {
   badge?: string;
   originalInr: string;
   priceInr: string;
+  usdPrice: string;
   advanceInr: string;
   summary: string;
   features: string[];
@@ -188,6 +245,7 @@ export const PRICING_TIERS: PricingTier[] = [
     name: "Starter",
     originalInr: "₹9,999",
     priceInr: "₹4,999",
+    usdPrice: "$60",
     advanceInr: "₹2,499",
     summary: "1-Page Site + WhatsApp Funnel",
     features: [
@@ -195,7 +253,7 @@ export const PRICING_TIERS: PricingTier[] = [
       "Direct WhatsApp inquiry & click-to-call",
       "Google Map location embed & SSL",
       "1-Year high-speed global hosting",
-      "3–4 business days delivery",
+      "3–4 business days digital delivery",
     ],
   },
   {
@@ -204,15 +262,16 @@ export const PRICING_TIERS: PricingTier[] = [
     badge: "Recommended",
     originalInr: "₹19,999",
     priceInr: "₹9,999",
+    usdPrice: "$120",
     advanceInr: "₹4,999",
-    summary: "5-Page Custom Site + Google Map Pin + Physical Acrylic QR Standee",
+    summary: "5-Page Custom Site + Google Business Setup",
     recommended: true,
     features: [
       "5-Page custom industry website & gallery",
       "Automated WhatsApp booking / order funnel",
       "Google Business Profile ('Near Me') setup",
-      "Physical Acrylic UPI QR Standee delivered",
-      "5–7 business days delivery + 3 revisions",
+      "Digital QR Standee PDF & web card",
+      "5–7 business days digital delivery",
     ],
   },
   {
@@ -220,6 +279,7 @@ export const PRICING_TIERS: PricingTier[] = [
     name: "Pro + Local SEO",
     originalInr: "₹29,999",
     priceInr: "₹14,999",
+    usdPrice: "$180",
     advanceInr: "₹7,499",
     summary: "5–8 Pages + JSON-LD Local SEO + 3-Month Reports",
     features: [
@@ -236,7 +296,7 @@ export const FEATURE_COMPARISON = [
   { feature: "Custom Responsive Pages", starter: "1 Page", growth: "5 Pages", pro: "5–8 Pages" },
   { feature: "WhatsApp Lead / Order Funnel", starter: "Included", growth: "Automated", pro: "Automated" },
   { feature: "Google Business Profile Setup", starter: "Embed Only", growth: "Full Setup", pro: "Full + SEO" },
-  { feature: "Physical Acrylic QR Standee", starter: "—", growth: "Included", pro: "Included" },
+  { feature: "Digital QR Standee & Web Card", starter: "—", growth: "Included", pro: "Included" },
   { feature: "Local SEO & JSON-LD Schema", starter: "Basic", growth: "Standard", pro: "Advanced" },
   { feature: "Performance & Lead Reports", starter: "—", growth: "—", pro: "3 Months" },
   { feature: "Staging Revisions", starter: "2 Rounds", growth: "3 Rounds", pro: "Unlimited" },

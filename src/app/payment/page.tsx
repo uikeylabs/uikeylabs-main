@@ -1,16 +1,67 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { Suspense, useEffect, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { BUSINESS_INFO } from "@/lib/business-info";
 
-const TIER_AMOUNTS: Record<string, { label: string; total: number; advance: number }> = {
-  kit: { label: "Local Digital Starter Kit (₹1,999)", total: 1999, advance: 1999 },
-  starter: { label: "Starter Website — 50% Advance (₹2,499)", total: 4999, advance: 2499 },
-  growth: { label: "Growth Website — 50% Advance (₹4,999)", total: 9999, advance: 4999 },
-  pro: { label: "Pro + Local SEO — 50% Advance (₹7,499)", total: 14999, advance: 7499 },
+const CHECKOUT_ITEMS: Record<
+  string,
+  { label: string; total: number; advance: number; usd: string; tierKey: string }
+> = {
+  "saas-starter": {
+    label: "Starter SaaS Monthly (₹499 / $6)",
+    total: 499,
+    advance: 499,
+    usd: "$6",
+    tierKey: "starter",
+  },
+  "saas-pro": {
+    label: "Pro Growth Monthly (₹1,499 / $18)",
+    total: 1499,
+    advance: 1499,
+    usd: "$18",
+    tierKey: "growth",
+  },
+  "saas-agency": {
+    label: "Business Pack Monthly (₹3,999 / $48)",
+    total: 3999,
+    advance: 3999,
+    usd: "$48",
+    tierKey: "pro",
+  },
+  kit: {
+    label: "Local Digital Starter Kit (₹1,999 / $24)",
+    total: 1999,
+    advance: 1999,
+    usd: "$24",
+    tierKey: "kit",
+  },
+  starter: {
+    label: "Starter Website — 50% Advance (₹2,499 / Total ₹4,999)",
+    total: 4999,
+    advance: 2499,
+    usd: "$60",
+    tierKey: "starter",
+  },
+  growth: {
+    label: "Growth Website — 50% Advance (₹4,999 / Total ₹9,999)",
+    total: 9999,
+    advance: 4999,
+    usd: "$120",
+    tierKey: "growth",
+  },
+  pro: {
+    label: "Pro + Local SEO — 50% Advance (₹7,499 / Total ₹14,999)",
+    total: 14999,
+    advance: 7499,
+    usd: "$180",
+    tierKey: "pro",
+  },
 };
 
-export default function PaymentPage() {
-  const [tier, setTier] = useState("growth");
+function PaymentCheckoutInner() {
+  const searchParams = useSearchParams();
+  const [selectedKey, setSelectedKey] = useState("growth");
   const [businessName, setBusinessName] = useState("");
   const [contactPhone, setContactPhone] = useState("");
   const [contactEmail, setContactEmail] = useState("");
@@ -19,9 +70,23 @@ export default function PaymentPage() {
   const [loading, setLoading] = useState(false);
   const [status, setStatus] = useState<{ ok: boolean; text: string } | null>(null);
 
-  const selected = TIER_AMOUNTS[tier] || TIER_AMOUNTS.growth;
-  const upiUri = `upi://pay?pa=uikeylabs@ybl&pn=${encodeURIComponent("UIKEY LABS")}&am=${selected.advance.toFixed(2)}&cu=INR`;
-  const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(upiUri)}`;
+  useEffect(() => {
+    const plan = searchParams.get("plan");
+    const tier = searchParams.get("tier");
+    if (plan && CHECKOUT_ITEMS[plan]) {
+      setSelectedKey(plan);
+    } else if (tier && CHECKOUT_ITEMS[tier]) {
+      setSelectedKey(tier);
+    }
+  }, [searchParams]);
+
+  const selected = CHECKOUT_ITEMS[selectedKey] || CHECKOUT_ITEMS.growth;
+  const upiUri = `upi://pay?pa=uikeylabs@ybl&pn=${encodeURIComponent(
+    BUSINESS_INFO.legalName
+  )}&am=${selected.advance.toFixed(2)}&cu=INR`;
+  const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(
+    upiUri
+  )}`;
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -35,8 +100,12 @@ export default function PaymentPage() {
           businessName,
           contactPhone,
           contactEmail,
-          packageTier: tier,
-          milestone: tier === "kit" ? "kit" : "advance_50",
+          packageTier: selected.tierKey,
+          milestone: selectedKey.startsWith("saas-")
+            ? "full"
+            : selectedKey === "kit"
+            ? "kit"
+            : "advance_50",
           amountInr: selected.advance,
           utrReference,
           companyWebsite: honeypot,
@@ -61,25 +130,31 @@ export default function PaymentPage() {
 
   return (
     <main className="mx-auto max-w-4xl px-4 py-16 sm:px-6">
-      <h1 className="text-3xl font-extrabold tracking-tight text-[var(--text-primary)]">
-        Project Booking &amp; UPI Payment Desk
+      <div className="inline-flex items-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1 text-xs font-medium text-[var(--text-muted)]">
+        {BUSINESS_INFO.legalName} • {BUSINESS_INFO.udyamNumber}
+      </div>
+      <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-[var(--text-primary)]">
+        Checkout &amp; Payment Verification
       </h1>
       <p className="mt-2 text-sm text-[var(--text-muted)]">
-        Scan the locked-amount UPI QR and submit your UTR reference for server-verified order tracking.
+        Digital SaaS subscriptions and web engineering plans delivered online (0–15 mins for SaaS activation). Support:{" "}
+        <a href={BUSINESS_INFO.emailHref} className="font-semibold text-[var(--accent-primary)] hover:underline">
+          {BUSINESS_INFO.email}
+        </a>
       </p>
 
       <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
         <section className="corporate-card flex flex-col items-center rounded-2xl p-6 text-center">
           <div className="w-full text-left">
             <label className="mb-1 block text-xs font-medium text-[var(--text-muted)]">
-              Select Milestone
+              Selected Plan / Milestone
             </label>
             <select
-              value={tier}
-              onChange={(e) => setTier(e.target.value)}
+              value={selectedKey}
+              onChange={(e) => setSelectedKey(e.target.value)}
               className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-3 py-2 text-sm text-[var(--text-primary)]"
             >
-              {Object.entries(TIER_AMOUNTS).map(([k, v]) => (
+              {Object.entries(CHECKOUT_ITEMS).map(([k, v]) => (
                 <option key={k} value={k}>
                   {v.label}
                 </option>
@@ -92,7 +167,7 @@ export default function PaymentPage() {
           </div>
 
           <p className="font-mono text-xs font-semibold text-[var(--text-primary)]">
-            Amount: ₹{selected.advance.toLocaleString("en-IN")} • UPI: uikeylabs@ybl
+            Payable: ₹{selected.advance.toLocaleString("en-IN")} ({selected.usd} USD) • UPI: uikeylabs@ybl
           </p>
           <a
             href={upiUri}
@@ -104,7 +179,7 @@ export default function PaymentPage() {
 
         <section className="corporate-card rounded-2xl p-6">
           <h2 className="text-base font-bold text-[var(--text-primary)]">
-            Submit Payment UTR Reference
+            Confirm Order &amp; Payment Reference
           </h2>
           <form onSubmit={handleSubmit} className="mt-4 space-y-3.5">
             <input
@@ -119,7 +194,7 @@ export default function PaymentPage() {
             />
             <div>
               <label className="mb-1 block text-xs font-medium text-[var(--text-muted)]">
-                Business Name *
+                Business / Account Name *
               </label>
               <input
                 type="text"
@@ -143,7 +218,7 @@ export default function PaymentPage() {
             </div>
             <div>
               <label className="mb-1 block text-xs font-medium text-[var(--text-muted)]">
-                Email (Optional)
+                Email (For Invoice &amp; Activation)
               </label>
               <input
                 type="email"
@@ -154,7 +229,7 @@ export default function PaymentPage() {
             </div>
             <div>
               <label className="mb-1 block text-xs font-medium text-[var(--text-muted)]">
-                UPI UTR / Transaction ID *
+                UPI UTR / Transaction Reference *
               </label>
               <input
                 type="text"
@@ -183,11 +258,19 @@ export default function PaymentPage() {
               disabled={loading}
               className="w-full rounded-lg bg-[var(--accent-primary)] py-2.5 text-xs font-semibold text-white hover:opacity-90 disabled:opacity-50"
             >
-              {loading ? "Verifying..." : "Submit UTR for Verification"}
+              {loading ? "Verifying..." : "Submit Payment Reference"}
             </button>
           </form>
         </section>
       </div>
     </main>
+  );
+}
+
+export default function PaymentPage() {
+  return (
+    <Suspense fallback={<div className="mx-auto max-w-4xl px-4 py-16 text-sm">Loading checkout...</div>}>
+      <PaymentCheckoutInner />
+    </Suspense>
   );
 }

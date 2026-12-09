@@ -27,7 +27,7 @@ const PILLARS = [
   {
     icon: ShieldCheck,
     title: "Zero-Upload Client-Side Utilities & HTTP Headers",
-    body: "Browser tools such as Uikey PDF Suite, Uikey SRT Studio, and Shop UPI QR Maker execute 100% locally in browser memory. Every route enforces strict CSP, X-Frame-Options: DENY, HSTS, and nosniff headers.",
+    body: "Browser tools such as Uikey PDF Suite and Shop UPI QR Maker execute 100% locally in browser memory. Every route enforces strict CSP, X-Frame-Options: DENY, HSTS, and nosniff headers.",
   },
 ];
 
@@ -64,10 +64,10 @@ export default function SecurityPage() {
         <p className="mt-2 text-sm text-[var(--text-muted)]">
           To report a security issue or request a compliance audit summary, contact{" "}
           <a
-            href="mailto:contact@uikeylabs.com"
+            href="mailto:support@uikeylabs.com"
             className="font-semibold text-[var(--accent-primary)] hover:underline"
           >
-            contact@uikeylabs.com
+            support@uikeylabs.com
           </a>
           .
         </p>

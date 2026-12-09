@@ -85,7 +85,7 @@ export default function QuotePage() {
             <div>
               <h2 className="text-xl font-extrabold tracking-tight text-slate-900">UIKEY LABS</h2>
               <p className="text-xs text-slate-500">
-                Official Project Quotation • contact@uikeylabs.com
+                Udyam Reg: UDYAM-MP-08-0052240 • support@uikeylabs.com • +91 8770912734
               </p>
             </div>
             <span className="rounded-md bg-slate-100 px-2.5 py-1 font-mono text-xs font-semibold text-slate-700">

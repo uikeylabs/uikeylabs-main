@@ -27,7 +27,7 @@ export default function AboutPage() {
             Privacy-First Browser Utilities
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">
-            Tools like Uikey PDF Suite, Uikey SRT Studio, and Shop UPI QR Maker run directly in browser memory—zero server uploads, zero watermarks, and instant execution.
+            Tools like Uikey PDF Suite and Shop UPI QR Maker run directly in browser memory—zero server uploads, zero watermarks, and instant execution.
           </p>
         </article>
         <article className="corporate-card rounded-2xl p-6">
@@ -35,7 +35,7 @@ export default function AboutPage() {
             AI Automation &amp; Web Engineering
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">
-            From UikeyLeads, DMFlow, and UikeyPulse to custom conversion-focused business websites, we help growing teams automate outreach and launch reliably.
+            Operated by UIKEY LABS (UDYAM-MP-08-0052240), we build UikeyLeads, DMFlow, UikeyPulse, Uikey Studio, UIKEY Voice AI, and fast business websites.
           </p>
         </article>
       </div>
@@ -46,7 +46,7 @@ export default function AboutPage() {
             Want to work with UIKEY LABS?
           </h2>
           <p className="mt-1 text-xs text-[var(--text-muted)]">
-            Reach our engineering desk at contact@uikeylabs.com or review our security architecture.
+            Reach our engineering desk at support@uikeylabs.com or +91 8770912734.
           </p>
         </div>
         <div className="flex gap-2">

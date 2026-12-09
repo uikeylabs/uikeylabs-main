@@ -80,12 +80,12 @@ export function HomeSections() {
               <span>Explore Products</span>
               <ArrowRight className="h-4 w-4" />
             </a>
-            <a
-              href="#pricing"
+            <Link
+              href="/pricing"
               className="inline-flex items-center gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-5 py-2.5 text-sm font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--accent-primary)]"
             >
               View Website Packages
-            </a>
+            </Link>
           </div>
 
           <div className="mt-10 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 border-t border-[var(--border-subtle)] pt-8 text-xs font-medium text-[var(--text-muted)]">
