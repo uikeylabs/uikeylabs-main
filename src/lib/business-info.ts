@@ -5,6 +5,7 @@ export const BUSINESS_INFO = {
   domain: "https://uikeylabs.com",
   email: "support@uikeylabs.com",
   emailHref: "mailto:support@uikeylabs.com",
+  upiId: "8770912734@ybl",
   phoneDisplay: "+91 8770912734",
   phoneHref: "tel:+918770912734",
   addressFull:

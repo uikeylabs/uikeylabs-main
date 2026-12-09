@@ -81,7 +81,7 @@ function PaymentCheckoutInner() {
   }, [searchParams]);
 
   const selected = CHECKOUT_ITEMS[selectedKey] || CHECKOUT_ITEMS.growth;
-  const upiUri = `upi://pay?pa=uikeylabs@ybl&pn=${encodeURIComponent(
+  const upiUri = `upi://pay?pa=${encodeURIComponent(BUSINESS_INFO.upiId)}&pn=${encodeURIComponent(
     BUSINESS_INFO.legalName
   )}&am=${selected.advance.toFixed(2)}&cu=INR`;
   const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(
@@ -167,7 +167,7 @@ function PaymentCheckoutInner() {
           </div>
 
           <p className="font-mono text-xs font-semibold text-[var(--text-primary)]">
-            Payable: ₹{selected.advance.toLocaleString("en-IN")} ({selected.usd} USD) • UPI: uikeylabs@ybl
+            Payable: ₹{selected.advance.toLocaleString("en-IN")} ({selected.usd} USD) • UPI: {BUSINESS_INFO.upiId}
           </p>
           <a
             href={upiUri}
