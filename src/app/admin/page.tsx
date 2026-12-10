@@ -33,6 +33,25 @@ export default function AdminInboxPage() {
   const [inquiries, setInquiries] = useState<InquiryRow[]>([]);
   const [orders, setOrders] = useState<OrderRow[]>([]);
   const [loaded, setLoaded] = useState(false);
+  const [tgStatus, setTgStatus] = useState<string | null>(null);
+
+  async function sendOffersToTelegram() {
+    setTgStatus("Sending...");
+    try {
+      const res = await fetch("/api/cron/daily-offers", {
+        method: "POST",
+        headers: { "x-admin-secret": secret.trim() },
+      });
+      const data = await res.json();
+      setTgStatus(
+        res.ok
+          ? "Today's Offers sent to Telegram!"
+          : data.error || "Failed to send Telegram alert."
+      );
+    } catch {
+      setTgStatus("Network error.");
+    }
+  }
 
   async function loadOverview(e: React.FormEvent) {
     e.preventDefault();
@@ -82,7 +101,18 @@ export default function AdminInboxPage() {
         >
           {loading ? "Loading..." : "Load Inquiries & Orders"}
         </button>
+        <button
+          type="button"
+          onClick={sendOffersToTelegram}
+          disabled={!secret.trim()}
+          className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-4 py-2 text-xs font-semibold text-[var(--text-primary)] disabled:opacity-50"
+        >
+          Send Today&apos;s Offers to Telegram
+        </button>
       </form>
+      {tgStatus && (
+        <div className="mt-3 text-xs font-medium text-[var(--accent-primary)]">{tgStatus}</div>
+      )}
 
       {error && (
         <div className="mt-4 rounded-lg border border-red-500/30 bg-red-500/10 px-4 py-2 text-xs text-red-500">

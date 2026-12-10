@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 import { encryptMetadata, hashIp } from "@/lib/security";
 import { getSupabaseAdmin } from "@/lib/supabase-admin";
+import { sendTelegramAlert } from "@/lib/telegram";
 import { inquirySchema } from "@/lib/validators";
 
 export async function POST(req: Request) {
@@ -64,6 +65,25 @@ export async function POST(req: Request) {
       );
     }
   }
+
+  // Instant Telegram alert (when TELEGRAM_BOT_TOKEN & TELEGRAM_CHAT_ID are configured)
+  const cleanDigits = data.phone.replace(/\D/g, "");
+  const waPhone = cleanDigits.length === 10 ? `91${cleanDigits}` : cleanDigits;
+  await sendTelegramAlert(
+    [
+      `<b>New Lead Inquiry — UIKEY LABS</b>`,
+      `• <b>Name:</b> ${data.fullName}`,
+      `• <b>Phone:</b> ${data.phone}`,
+      `• <b>Email:</b> ${data.email || "—"}`,
+      `• <b>Package:</b> ${data.packageInterest}`,
+      `• <b>Message:</b> ${data.message || "—"}`,
+      ``,
+      `<b>Today's Best Offer:</b> Growth ₹9,999 ($299 USD) • Starter ₹4,999 ($149 USD)`,
+      `• WhatsApp Client: https://wa.me/${waPhone}`,
+      `• Pricing Link: https://uikeylabs.com/pricing`,
+      `• Admin Inbox: https://uikeylabs.com/admin`,
+    ].join("\n")
+  );
 
   // Optional instant email alert via Resend API (when RESEND_API_KEY is configured)
   const resendKey = process.env.RESEND_API_KEY?.trim();

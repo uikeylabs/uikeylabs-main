@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 import { encryptMetadata } from "@/lib/security";
 import { getSupabaseAdmin } from "@/lib/supabase-admin";
+import { sendTelegramAlert } from "@/lib/telegram";
 import { bookingSchema } from "@/lib/validators";
 
 const TIER_TOTALS: Record<string, number> = {
@@ -89,6 +90,21 @@ export async function POST(req: Request) {
       );
     }
   }
+
+  await sendTelegramAlert(
+    [
+      `<b>New Payment / UTR Submitted — UIKEY LABS</b>`,
+      `• <b>Order:</b> ${orderCode}`,
+      `• <b>Business:</b> ${data.businessName}`,
+      `• <b>Phone:</b> ${data.contactPhone}`,
+      `• <b>Tier:</b> ${data.packageTier} (${data.milestone})`,
+      `• <b>Amount:</b> ₹${data.amountInr}`,
+      `• <b>UTR:</b> <code>${data.utrReference}</code>`,
+      ``,
+      `• Verify in Admin: https://uikeylabs.com/admin`,
+      `• Checkout Link: https://uikeylabs.com/payment`,
+    ].join("\n")
+  );
 
   return NextResponse.json(
     {
