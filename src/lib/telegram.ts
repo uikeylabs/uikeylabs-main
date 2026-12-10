@@ -32,28 +32,3 @@ export async function sendTelegramAlert(text: string): Promise<{ sent: boolean; 
     return { sent: false, error: err instanceof Error ? err.message : "Network error" };
   }
 }
-
-export function buildTodayOffersMessage(): string {
-  const today = new Date().toLocaleDateString("en-IN", {
-    day: "2-digit",
-    month: "short",
-    year: "numeric",
-  });
-
-  return [
-    `<b>UIKEY LABS — Today's Best Offers (${today})</b>`,
-    ``,
-    `1. <b>Starter</b>: ₹4,999 (Reg. ₹9,999) | $149 USD`,
-    `   • 1-Page Site + WhatsApp Funnel • 50% Advance: ₹2,499 / $75`,
-    `2. <b>Growth (Recommended)</b>: ₹9,999 (Reg. ₹19,999) | $299 USD`,
-    `   • 5-Page Custom Site + Google Map Setup • 50% Advance: ₹4,999 / $150`,
-    `3. <b>Pro + Local SEO</b>: ₹14,999 (Reg. ₹29,999) | $499 USD`,
-    `   • 5–8 Pages + JSON-LD Local SEO + 3-Mo Reports • 50% Advance: ₹7,499 / $250`,
-    ``,
-    `<b>Quick Links:</b>`,
-    `• Pricing: https://uikeylabs.com/pricing`,
-    `• Checkout: https://uikeylabs.com/payment`,
-    `• Quote PDF: https://uikeylabs.com/quote`,
-    `• Admin Inbox: https://uikeylabs.com/admin`,
-  ].join("\n");
-}

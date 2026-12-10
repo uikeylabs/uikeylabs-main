@@ -78,9 +78,7 @@ export async function POST(req: Request) {
       `• <b>Package:</b> ${data.packageInterest}`,
       `• <b>Message:</b> ${data.message || "—"}`,
       ``,
-      `<b>Today's Best Offer:</b> Growth ₹9,999 ($299 USD) • Starter ₹4,999 ($149 USD)`,
       `• WhatsApp Client: https://wa.me/${waPhone}`,
-      `• Pricing Link: https://uikeylabs.com/pricing`,
       `• Admin Inbox: https://uikeylabs.com/admin`,
     ].join("\n")
   );
