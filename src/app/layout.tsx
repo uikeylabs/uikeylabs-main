@@ -65,6 +65,47 @@ export default function RootLayout({
             __html: `(function(){try{var t=localStorage.getItem('uikey_theme');if(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches){t='dark';}if(t==='dark'){document.documentElement.classList.add('dark');}}catch(e){}})();`,
           }}
         />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@graph": [
+                {
+                  "@type": "Organization",
+                  "@id": "https://uikeylabs.com/#organization",
+                  name: "UIKEY LABS",
+                  url: "https://uikeylabs.com/",
+                  logo: {
+                    "@type": "ImageObject",
+                    url: "https://uikeylabs.com/uikeylabs-logo.jpg",
+                  },
+                  email: "support@uikeylabs.com",
+                  telephone: "+91-8770912734",
+                  address: {
+                    "@type": "PostalAddress",
+                    streetAddress:
+                      "96, Mehkar, P.H. No. 54, Mehkar, Block: Ghodadongri",
+                    addressLocality: "Ghodadongri, Betul",
+                    addressRegion: "Madhya Pradesh",
+                    postalCode: "460443",
+                    addressCountry: "IN",
+                  },
+                },
+                {
+                  "@type": "WebSite",
+                  "@id": "https://uikeylabs.com/#website",
+                  name: "UIKEY",
+                  alternateName: "UIKEY LABS",
+                  url: "https://uikeylabs.com/",
+                  publisher: {
+                    "@id": "https://uikeylabs.com/#organization",
+                  },
+                },
+              ],
+            }),
+          }}
+        />
       </head>
       <body className="min-h-screen font-sans antialiased">
         <AppProvider>

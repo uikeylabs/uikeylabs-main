@@ -371,6 +371,41 @@ export function HomeSections() {
 
         </div>
       </section>
+
+      {/* 5. FREQUENTLY ASKED QUESTIONS (Matches Homepage FAQPage JSON-LD) */}
+      <section id="faq" className="border-t border-[var(--border-subtle)] py-16">
+        <div className="mx-auto max-w-4xl px-4 sm:px-6">
+          <h2 className="text-center text-2xl font-bold tracking-tight text-[var(--text-primary)]">
+            Frequently Asked Questions
+          </h2>
+          <div className="mt-8 space-y-4">
+            <article className="corporate-card rounded-2xl p-5">
+              <h3 className="text-sm font-bold text-[var(--text-primary)]">
+                What is UIKEY LABS and what services does it provide?
+              </h3>
+              <p className="mt-1.5 text-sm text-[var(--text-muted)]">
+                UIKEY LABS (UDYAM-MP-08-0052240) is an AI Software and Web Engineering Lab in India that builds high-speed business websites, AI automation workflows (UikeyLeads, DMFlow, UikeyPulse, Uikey Studio), and privacy-first browser utilities.
+              </p>
+            </article>
+            <article className="corporate-card rounded-2xl p-5">
+              <h3 className="text-sm font-bold text-[var(--text-primary)]">
+                Is Uikey PDF Suite free and safe for sensitive documents?
+              </h3>
+              <p className="mt-1.5 text-sm text-[var(--text-muted)]">
+                Yes. Uikey PDF Suite (https://pdf.uikeylabs.com/) is 100% free and privacy-first. All PDF merging, splitting, compressing, and conversion run locally inside your browser with zero server uploads.
+              </p>
+            </article>
+            <article className="corporate-card rounded-2xl p-5">
+              <h3 className="text-sm font-bold text-[var(--text-primary)]">
+                What can I do with UIKEY Voice AI?
+              </h3>
+              <p className="mt-1.5 text-sm text-[var(--text-muted)]">
+                UIKEY Voice AI (https://tts.uikeylabs.com/) is a multi-language AI voice studio for generating natural-sounding voiceovers and audio narration across Indian and global languages directly online.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
     </main>
   );
 }
