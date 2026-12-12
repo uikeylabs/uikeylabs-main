@@ -5,15 +5,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
-      disallow: [
-        "/api/",
-        "/demos/",
-        "/login",
-        "/signup",
-        "/forgot-password",
-        "/portal",
-        "/admin",
-      ],
+      disallow: ["/api/", "/login", "/signup", "/forgot-password"],
     },
     sitemap: "https://uikeylabs.com/sitemap.xml",
   };

@@ -50,11 +50,7 @@ const nextConfig = {
         headers: securityHeaders,
       },
       {
-        source: "/demos/:path*",
-        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
-      },
-      {
-        source: "/(portal|login|signup|forgot-password|admin)",
+        source: "/(login|signup|forgot-password)",
         headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
       },
     ];
