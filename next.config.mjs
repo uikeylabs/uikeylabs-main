@@ -49,6 +49,14 @@ const nextConfig = {
         source: "/(.*)",
         headers: securityHeaders,
       },
+      {
+        source: "/demos/:path*",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
+      {
+        source: "/(portal|login|signup|forgot-password|admin)",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
     ];
   },
   async redirects() {
@@ -73,8 +81,7 @@ const nextConfig = {
       { source: "/payment.html", destination: "/payment", permanent: true },
       { source: "/dashboard", destination: "/portal", permanent: true },
       { source: "/dashboard.html", destination: "/portal", permanent: true },
-      { source: "/login", destination: "/portal", permanent: true },
-      { source: "/login.html", destination: "/portal", permanent: true },
+      { source: "/login.html", destination: "/login", permanent: true },
     ];
   },
 };
