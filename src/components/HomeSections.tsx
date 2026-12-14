@@ -480,54 +480,7 @@ export function HomeSections() {
         </div>
       </section>
 
-      {/* 5. CLIENT CASE STUDIES (TODO: Replace placeholders with verified client data) */}
-      <section id="case-studies" className="scroll-mt-20 border-t border-[var(--border-subtle)] py-20">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <div className="mb-10 max-w-2xl">
-            <h2 className="text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl">
-              Client Case Studies
-            </h2>
-            <p className="mt-2 text-sm text-[var(--text-muted)]">
-              Structured slots ready for verified client outcomes and measurable before/after metrics.
-            </p>
-          </div>
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-            {[
-              {
-                sector: "Healthcare Clinic",
-                title: "TODO: Verified Clinic Name",
-                metric: "TODO: e.g. OPD booking turnaround",
-                note: "TODO: Add verified client quote, launch URL, and measurable lead outcome.",
-              },
-              {
-                sector: "Education & Coaching",
-                title: "TODO: Verified Institute Name",
-                metric: "TODO: e.g. Admission inquiry volume",
-                note: "TODO: Add verified client quote, launch URL, and measurable lead outcome.",
-              },
-              {
-                sector: "Local Retail & Cafe",
-                title: "TODO: Verified Business Name",
-                metric: "TODO: e.g. Direct WhatsApp orders",
-                note: "TODO: Add verified client quote, launch URL, and measurable lead outcome.",
-              },
-            ].map((cs) => (
-              <article key={cs.sector} className="corporate-card rounded-2xl p-6">
-                <span className="text-[11px] font-semibold uppercase tracking-wider text-[var(--accent-primary)]">
-                  {cs.sector}
-                </span>
-                <h3 className="mt-2 text-base font-bold text-[var(--text-primary)]">{cs.title}</h3>
-                <p className="mt-1 font-mono text-xs font-semibold text-emerald-600 dark:text-emerald-400">
-                  {cs.metric}
-                </p>
-                <p className="mt-3 text-xs leading-relaxed text-[var(--text-muted)]">{cs.note}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 6. FREQUENTLY ASKED QUESTIONS (Matches Homepage FAQPage JSON-LD) */}
+      {/* 5. FREQUENTLY ASKED QUESTIONS (Matches Homepage FAQPage JSON-LD) */}
       <section id="faq" className="border-t border-[var(--border-subtle)] py-16">
         <div className="mx-auto max-w-4xl px-4 sm:px-6">
           <h2 className="text-center text-2xl font-bold tracking-tight text-[var(--text-primary)]">
