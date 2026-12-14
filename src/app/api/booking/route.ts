@@ -68,8 +68,18 @@ export async function POST(req: Request) {
       .single();
 
     if (orderErr || !orderRow) {
+      console.error("[api/booking] Supabase labs_project_orders insert error:", orderErr);
+      const isMissingSchema =
+        orderErr?.code === "42P01" ||
+        orderErr?.code === "42703" ||
+        /schema cache|does not exist/i.test(orderErr?.message || "");
       return NextResponse.json(
-        { ok: false, error: "Could not create project booking." },
+        {
+          ok: false,
+          error: isMissingSchema
+            ? "Booking table or column is missing in Supabase. Please run the labs_project_orders & labs_payments SQL migration."
+            : orderErr?.message || "Could not create project booking.",
+        },
         { status: 500 }
       );
     }
@@ -84,8 +94,18 @@ export async function POST(req: Request) {
     });
 
     if (payErr) {
+      console.error("[api/booking] Supabase labs_payments insert error:", payErr);
+      const isMissingSchema =
+        payErr.code === "42P01" ||
+        payErr.code === "42703" ||
+        /schema cache|does not exist/i.test(payErr.message || "");
       return NextResponse.json(
-        { ok: false, error: "Order created, but payment reference logging failed." },
+        {
+          ok: false,
+          error: isMissingSchema
+            ? "Payments table or column is missing in Supabase. Please run the labs_payments SQL migration."
+            : `Order created, but payment reference logging failed: ${payErr.message}`,
+        },
         { status: 500 }
       );
     }
