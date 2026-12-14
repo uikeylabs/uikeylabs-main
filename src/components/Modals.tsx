@@ -6,6 +6,7 @@ import { useApp } from "@/context/AppContext";
 import { SHOW_STARTER_KIT } from "@/config/plans";
 import { PRICING_CONFIG } from "@/lib/pricing-config";
 import { startGoogleOAuth } from "@/lib/supabase-browser";
+import { TurnstileWidget } from "@/components/TurnstileWidget";
 
 export function ProjectInquiryModal() {
   const { projectModalOpen, setProjectModalOpen, selectedPackage } = useApp();
@@ -17,6 +18,8 @@ export function ProjectInquiryModal() {
   const [pkg, setPkg] = useState(selectedPackage || "growth");
   const [message, setMessage] = useState("");
   const [honeypot, setHoneypot] = useState("");
+  const [formStartedAt] = useState(() => Date.now());
+  const [turnstileToken, setTurnstileToken] = useState("");
   const [loading, setLoading] = useState(false);
   const [status, setStatus] = useState<{ ok: boolean; text: string } | null>(null);
 
@@ -40,6 +43,8 @@ export function ProjectInquiryModal() {
           packageInterest: pkg,
           message,
           companyWebsite: honeypot,
+          formStartedAt,
+          turnstileToken,
         }),
       });
       const data = await res.json();
@@ -210,6 +215,8 @@ export function ProjectInquiryModal() {
             />
           </div>
 
+          <TurnstileWidget onToken={setTurnstileToken} />
+
           {status && (
             <div
               className={`rounded-lg px-3 py-2 text-xs font-medium ${
@@ -266,6 +273,8 @@ export function AuthModal() {
   const [password, setPassword] = useState("");
   const [fullName, setFullName] = useState("");
   const [honeypot, setHoneypot] = useState("");
+  const [formStartedAt] = useState(() => Date.now());
+  const [turnstileToken, setTurnstileToken] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -335,9 +344,9 @@ export function AuthModal() {
               const err = await startGoogleOAuth("/portal");
               if (err) setError(err);
             }}
-            className="flex w-full items-center justify-center gap-2.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] py-2.5 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--accent-primary)]"
+            className="flex w-full items-center justify-center gap-2.5 rounded-lg bg-[var(--accent-primary)] py-2.5 text-xs font-semibold text-white transition-opacity hover:opacity-90"
           >
-            <svg className="h-4 w-4" viewBox="0 0 24 24" aria-hidden="true">
+            <svg className="h-4 w-4 rounded-full bg-white p-0.5" viewBox="0 0 24 24" aria-hidden="true">
               <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z" />
               <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z" />
               <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z" />
@@ -345,6 +354,9 @@ export function AuthModal() {
             </svg>
             {mode === "register" ? "Sign up with Google" : "Continue with Google"}
           </button>
+          <p className="mt-2 text-center text-[11px] text-[var(--text-muted)]">
+            For instant access without email verification delays, continue with Google.
+          </p>
           <div className="my-4 flex items-center gap-3 text-[11px] text-[var(--text-muted)]">
             <div className="h-px flex-1 bg-[var(--border-subtle)]" />
             <span>OR</span>

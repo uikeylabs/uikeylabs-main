@@ -144,6 +144,9 @@ CREATE INDEX IF NOT EXISTS idx_labs_clients_email ON public.labs_clients(email);
 CREATE INDEX IF NOT EXISTS idx_labs_inquiries_created ON public.labs_inquiries(created_at DESC);
 CREATE INDEX IF NOT EXISTS idx_labs_orders_code ON public.labs_project_orders(order_code);
 CREATE INDEX IF NOT EXISTS idx_labs_payments_utr ON public.labs_payments(utr_reference);
+CREATE UNIQUE INDEX IF NOT EXISTS idx_labs_payments_utr_number_unique
+  ON public.labs_payments(utr_number)
+  WHERE utr_number IS NOT NULL;
 
 -- Strict Row Level Security (ZERO anonymous/public access)
 ALTER TABLE public.labs_clients ENABLE ROW LEVEL SECURITY;

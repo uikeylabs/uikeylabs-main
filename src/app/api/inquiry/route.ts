@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 import { encryptMetadata, hashIp } from "@/lib/security";
+import { verifyTurnstileToken } from "@/lib/security/turnstile";
 import { getSupabaseAdmin } from "@/lib/supabase-admin";
 import { sendTelegramAlert } from "@/lib/telegram";
 import { inquirySchema } from "@/lib/validators";
@@ -35,6 +36,21 @@ export async function POST(req: Request) {
   }
 
   const data = parsed.data;
+  if (typeof data.formStartedAt === "number" && Date.now() - data.formStartedAt < 2000) {
+    return NextResponse.json(
+      { ok: false, error: "Submission was too fast. Please wait a moment and try again." },
+      { status: 400 }
+    );
+  }
+
+  const turnstileCheck = await verifyTurnstileToken(data.turnstileToken, ip);
+  if (!turnstileCheck.ok) {
+    return NextResponse.json(
+      { ok: false, error: turnstileCheck.error || "Human verification failed." },
+      { status: 400 }
+    );
+  }
+
   const encryptedMeta = encryptMetadata({
     email: data.email || null,
     phone: data.phone,

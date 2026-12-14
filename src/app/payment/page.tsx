@@ -4,9 +4,12 @@ import React, { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { CheckCircle2, Lock, ShieldCheck } from "lucide-react";
+import { TurnstileWidget } from "@/components/TurnstileWidget";
 import { useApp } from "@/context/AppContext";
 import { SHOW_STARTER_KIT } from "@/config/plans";
 import { BUSINESS_INFO } from "@/lib/business-info";
+import { validateBusinessOrPersonalEmail } from "@/lib/security/emailValidator";
+import { isValidRealName, isValidRealPhone, isValidUtr } from "@/lib/security/inputGuards";
 import { startGoogleOAuth } from "@/lib/supabase-browser";
 import {
   getPayableAmount,
@@ -62,6 +65,8 @@ function PaymentCheckoutInner() {
   const [note, setNote] = useState("");
   const [consent, setConsent] = useState(false);
   const [honeypot, setHoneypot] = useState("");
+  const [formStartedAt] = useState(() => Date.now());
+  const [turnstileToken, setTurnstileToken] = useState("");
 
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -116,10 +121,11 @@ function PaymentCheckoutInner() {
   const payable = useMemo(() => getPayableAmount(tier, currency), [tier, currency]);
 
   const isFormValid = useMemo(() => {
+    const emailCheck = validateBusinessOrPersonalEmail(email);
     return (
-      name.trim().length >= 2 &&
-      /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()) &&
-      /^[+\d\s()-]{8,20}$/.test(phone.trim()) &&
+      isValidRealName(name) &&
+      emailCheck.valid &&
+      isValidRealPhone(phone) &&
       businessName.trim().length >= 2 &&
       consent
     );
@@ -381,16 +387,17 @@ function PaymentCheckoutInner() {
     e.preventDefault();
     const resolvedName =
       name.trim() || user?.name?.trim() || (email.trim() ? email.trim().split("@")[0] : "");
-    if (resolvedName.length < 2) {
-      setUpiStatus({ ok: false, text: "Please enter your Full Name above before submitting UTR." });
+    if (!isValidRealName(resolvedName)) {
+      setUpiStatus({ ok: false, text: "Please enter your real Full Name (at least 3 letters) above before submitting UTR." });
       return;
     }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
-      setUpiStatus({ ok: false, text: "Please enter a valid Email Address above before submitting UTR." });
+    const emailCheck = validateBusinessOrPersonalEmail(email);
+    if (!emailCheck.valid) {
+      setUpiStatus({ ok: false, text: emailCheck.error || "Please enter a valid Email Address above before submitting UTR." });
       return;
     }
-    if (!/^[+\d\s()-]{8,20}$/.test(phone.trim())) {
-      setUpiStatus({ ok: false, text: "Please enter a valid Phone / WhatsApp number above before submitting UTR." });
+    if (!isValidRealPhone(phone)) {
+      setUpiStatus({ ok: false, text: "Please enter a valid 10-digit Indian mobile (starting 6–9) or international number above." });
       return;
     }
     if (businessName.trim().length < 2) {
@@ -398,10 +405,10 @@ function PaymentCheckoutInner() {
       return;
     }
     const cleanUtr = utrReference.trim().toUpperCase();
-    if (!/^[A-Z0-9]{12}$/.test(cleanUtr)) {
+    if (!isValidUtr(cleanUtr)) {
       setUpiStatus({
         ok: false,
-        text: "Please enter a valid 12-character UTR / Transaction ID (no spaces).",
+        text: "Please enter a valid 12-character non-repeating UTR / Transaction ID (no spaces).",
       });
       return;
     }
@@ -432,6 +439,8 @@ function PaymentCheckoutInner() {
           utr: utrReference,
           utrReference,
           companyWebsite: honeypot,
+          formStartedAt,
+          turnstileToken,
         }),
       });
       const data = await res.json();
@@ -567,10 +576,12 @@ function PaymentCheckoutInner() {
               name="companyWebsite"
               value={honeypot}
               onChange={(e) => setHoneypot(e.target.value)}
-              className="hidden"
+              className="pointer-events-none absolute -left-[9999px] h-0 w-0 opacity-0"
+              aria-hidden="true"
               tabIndex={-1}
               autoComplete="off"
             />
+            <TurnstileWidget onToken={setTurnstileToken} />
 
             <div>
               <label className="mb-1 block text-xs font-medium text-[var(--text-muted)]">

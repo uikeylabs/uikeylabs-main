@@ -1,7 +1,10 @@
 "use client";
 
 import React, { useState } from "react";
+import { TurnstileWidget } from "@/components/TurnstileWidget";
 import { BUSINESS_INFO } from "@/lib/business-info";
+import { DISPOSABLE_EMAIL_ERROR, isDisposableEmail } from "@/lib/security/emailValidator";
+import { isValidRealName, isValidRealPhone } from "@/lib/security/inputGuards";
 
 export default function ContactPage() {
   const [fullName, setFullName] = useState("");
@@ -9,12 +12,29 @@ export default function ContactPage() {
   const [phone, setPhone] = useState("");
   const [message, setMessage] = useState("");
   const [honeypot, setHoneypot] = useState("");
+  const [formStartedAt] = useState(() => Date.now());
+  const [turnstileToken, setTurnstileToken] = useState("");
   const [loading, setLoading] = useState(false);
   const [status, setStatus] = useState<{ ok: boolean; text: string; waUrl?: string } | null>(null);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (loading) return;
+    if (!isValidRealName(fullName)) {
+      setStatus({ ok: false, text: "Please enter your real full name (at least 3 letters)." });
+      return;
+    }
+    if (email.trim() && isDisposableEmail(email)) {
+      setStatus({ ok: false, text: DISPOSABLE_EMAIL_ERROR });
+      return;
+    }
+    if (!isValidRealPhone(phone)) {
+      setStatus({
+        ok: false,
+        text: "Please enter a valid 10-digit Indian mobile (starting 6–9) or E.164 international number.",
+      });
+      return;
+    }
     setLoading(true);
     setStatus(null);
     const waText = `Hello UIKEY LABS!%0AName: ${encodeURIComponent(fullName)}%0APhone: ${encodeURIComponent(phone)}${email ? `%0AEmail: ${encodeURIComponent(email)}` : ""}${message ? `%0AMessage: ${encodeURIComponent(message)}` : ""}`;
@@ -29,6 +49,8 @@ export default function ContactPage() {
           phone,
           message,
           companyWebsite: honeypot,
+          formStartedAt,
+          turnstileToken,
         }),
       });
       const data = await res.json();
@@ -218,6 +240,7 @@ export default function ContactPage() {
               </div>
             )}
 
+            <TurnstileWidget onToken={setTurnstileToken} />
             <button
               type="submit"
               disabled={loading}

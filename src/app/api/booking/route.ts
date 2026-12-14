@@ -1,7 +1,8 @@
 import crypto from "crypto";
 import { NextResponse } from "next/server";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
-import { encryptMetadata } from "@/lib/security";
+import { encryptMetadata, hashIp } from "@/lib/security";
+import { verifyTurnstileToken } from "@/lib/security/turnstile";
 import { getSupabaseAdmin } from "@/lib/supabase-admin";
 import { sendTelegramAlert } from "@/lib/telegram";
 import { PRICING_CONFIG, resolveTier } from "@/lib/pricing-config";
@@ -74,6 +75,23 @@ export async function POST(req: Request) {
   }
 
   const data = parsed.data;
+
+  if (typeof data.formStartedAt === "number" && Date.now() - data.formStartedAt < 2000) {
+    return NextResponse.json(
+      { ok: false, error: "Submission was too fast. Please wait a moment and try again." },
+      { status: 400 }
+    );
+  }
+
+  const turnstileCheck = await verifyTurnstileToken(data.turnstileToken, ip);
+  if (!turnstileCheck.ok) {
+    return NextResponse.json(
+      { ok: false, error: turnstileCheck.error || "Human verification failed." },
+      { status: 400 }
+    );
+  }
+
+  const ipHash = hashIp(ip);
   const orderCode = `UL-${crypto.randomBytes(3).toString("hex").toUpperCase()}`;
   const totalInr = TIER_TOTALS[data.packageTier] ?? data.amountInr;
   const rawTier =
@@ -101,6 +119,42 @@ export async function POST(req: Request) {
 
   const supabase = getSupabaseAdmin();
   if (supabase) {
+    // Prevent multi-ID / repeat spam: max 2 pending orders per 24h per email, phone, or IP
+    const sinceIso = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
+    const { data: recentEmailOrders } = await supabase
+      .from("labs_project_orders")
+      .select("id")
+      .eq("contact_email", data.contactEmail)
+      .in("status", ["pending_advance", "pending", "pending_verification"])
+      .gte("created_at", sinceIso);
+    const { data: recentPhoneOrders } = await supabase
+      .from("labs_project_orders")
+      .select("id")
+      .eq("contact_phone", data.contactPhone)
+      .in("status", ["pending_advance", "pending", "pending_verification"])
+      .gte("created_at", sinceIso);
+    const { data: recentIpOrders } = await supabase
+      .from("labs_project_orders")
+      .select("id")
+      .eq("source_ip_hash", ipHash)
+      .in("status", ["pending_advance", "pending", "pending_verification"])
+      .gte("created_at", sinceIso);
+
+    if (
+      (recentEmailOrders?.length || 0) >= 2 ||
+      (recentPhoneOrders?.length || 0) >= 2 ||
+      (recentIpOrders?.length || 0) >= 2
+    ) {
+      return NextResponse.json(
+        {
+          ok: false,
+          error:
+            "Too many pending orders from this email, phone, or network within 24 hours. Please verify your existing order first.",
+        },
+        { status: 429 }
+      );
+    }
+
     // Reject duplicate UTR submissions before creating a new order
     for (const col of ["utr_reference", "utr_number"] as const) {
       const { data: dupRow, error: dupErr } = await supabase
@@ -147,6 +201,7 @@ export async function POST(req: Request) {
       payment_status: "pending",
       notes: data.notes || "",
       project_note: data.notes || "",
+      source_ip_hash: ipHash,
       encrypted_notes: encryptedNotes,
     };
 
