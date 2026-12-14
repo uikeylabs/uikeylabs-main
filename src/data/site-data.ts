@@ -246,10 +246,8 @@ export interface PricingTier {
   id: "starter" | "growth" | "pro";
   name: string;
   badge?: string;
-  originalInr: string;
   priceInr: string;
   advanceInr: string;
-  originalUsd: string;
   usdPrice: string;
   advanceUsd: string;
   summary: string;
@@ -257,16 +255,16 @@ export interface PricingTier {
   recommended?: boolean;
 }
 
+import { PRICING_CONFIG } from "@/lib/pricing-config";
+
 export const PRICING_TIERS: PricingTier[] = [
   {
     id: "starter",
     name: "Starter",
-    originalInr: "₹9,999",
-    priceInr: "₹4,999",
-    advanceInr: "₹2,499",
-    originalUsd: "$249",
-    usdPrice: "$149",
-    advanceUsd: "$75",
+    priceInr: `₹${PRICING_CONFIG.starter.totalInr.toLocaleString("en-IN")}`,
+    advanceInr: `₹${PRICING_CONFIG.starter.advanceInr.toLocaleString("en-IN")}`,
+    usdPrice: `$${PRICING_CONFIG.starter.totalUsd}`,
+    advanceUsd: `$${PRICING_CONFIG.starter.advanceUsd}`,
     summary: "1-Page Site + WhatsApp Funnel",
     features: [
       "1-Page mobile-first business website",
@@ -280,12 +278,10 @@ export const PRICING_TIERS: PricingTier[] = [
     id: "growth",
     name: "Growth",
     badge: "Recommended",
-    originalInr: "₹19,999",
-    priceInr: "₹9,999",
-    advanceInr: "₹4,999",
-    originalUsd: "$499",
-    usdPrice: "$299",
-    advanceUsd: "$150",
+    priceInr: `₹${PRICING_CONFIG.growth.totalInr.toLocaleString("en-IN")}`,
+    advanceInr: `₹${PRICING_CONFIG.growth.advanceInr.toLocaleString("en-IN")}`,
+    usdPrice: `$${PRICING_CONFIG.growth.totalUsd}`,
+    advanceUsd: `$${PRICING_CONFIG.growth.advanceUsd}`,
     summary: "5-Page Custom Site + Google Business Setup",
     recommended: true,
     features: [
@@ -299,12 +295,10 @@ export const PRICING_TIERS: PricingTier[] = [
   {
     id: "pro",
     name: "Pro + Local SEO",
-    originalInr: "₹29,999",
-    priceInr: "₹14,999",
-    advanceInr: "₹7,499",
-    originalUsd: "$799",
-    usdPrice: "$499",
-    advanceUsd: "$250",
+    priceInr: `₹${PRICING_CONFIG.pro.totalInr.toLocaleString("en-IN")}`,
+    advanceInr: `₹${PRICING_CONFIG.pro.advanceInr.toLocaleString("en-IN")}`,
+    usdPrice: `$${PRICING_CONFIG.pro.totalUsd}`,
+    advanceUsd: `$${PRICING_CONFIG.pro.advanceUsd}`,
     summary: "5–8 Pages + JSON-LD Local SEO + 3-Month Reports",
     features: [
       "5–8 custom pages + everything in Growth",

@@ -135,9 +135,6 @@ export function PricingView() {
                   <span className="text-3xl font-extrabold text-[var(--text-primary)]">
                     {region === "inr" ? tier.priceInr : `${tier.usdPrice} USD`}
                   </span>
-                  <span className="text-xs text-[var(--text-muted)] line-through">
-                    {region === "inr" ? tier.originalInr : tier.originalUsd}
-                  </span>
                 </div>
                 <p className="mt-1 text-xs text-[var(--text-muted)]">
                   {tier.summary} • {region === "inr" ? tier.advanceInr : tier.advanceUsd} booking advance

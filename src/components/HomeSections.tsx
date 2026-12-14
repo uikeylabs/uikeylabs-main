@@ -365,9 +365,6 @@ export function HomeSections() {
                     <span className="text-3xl font-extrabold tracking-tight text-[var(--text-primary)]">
                       {pricingRegion === "inr" ? tier.priceInr : `${tier.usdPrice} USD`}
                     </span>
-                    <span className="text-sm text-[var(--text-muted)] line-through">
-                      {pricingRegion === "inr" ? tier.originalInr : tier.originalUsd}
-                    </span>
                   </div>
                   <p className="mt-1 text-xs font-medium text-[var(--text-muted)]">
                     {tier.summary} • {pricingRegion === "inr" ? tier.advanceInr : tier.advanceUsd} advance
