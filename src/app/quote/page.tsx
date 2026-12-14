@@ -1,55 +1,32 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
 import { Printer } from "lucide-react";
 import { BUSINESS_INFO } from "@/lib/business-info";
+import { PaymentTierId, PRICING_CONFIG } from "@/lib/pricing-config";
 
-const PACKAGES = {
-  kit: {
-    title: "Digital Starter Kit",
-    price: 1999,
-    advance: 1999,
-    usd: 49,
-    advanceUsd: 49,
-    desc: "Google Business Map Pin + Hosted Mini Digital Card + Printable QR Standee PDF",
-  },
-  starter: {
-    title: "Starter Website Package",
-    price: 4999,
-    advance: 2499,
-    usd: 149,
-    advanceUsd: 75,
-    desc: "1-Page Mobile-First Website + Direct WhatsApp Funnel + 1-Year Hosting",
-  },
-  growth: {
-    title: "Growth Website Package (Recommended)",
-    price: 9999,
-    advance: 4999,
-    usd: 299,
-    advanceUsd: 150,
-    desc: "5-Page Custom Site + Google Business Setup + Digital QR Standee",
-  },
-  pro: {
-    title: "Pro + Local SEO Package",
-    price: 14999,
-    advance: 7499,
-    usd: 499,
-    advanceUsd: 250,
-    desc: "5–8 Pages + JSON-LD Local SEO + 3-Month Performance Reports",
-  },
-};
+const QUOTE_TIERS: PaymentTierId[] = ["kit", "starter", "growth", "pro"];
 
 export default function QuotePage() {
   const [clientName, setClientName] = useState("Valued Business Partner");
-  const [pkgKey, setPkgKey] = useState<keyof typeof PACKAGES>("growth");
+  const [pkgKey, setPkgKey] = useState<PaymentTierId>("growth");
   const [currency, setCurrency] = useState<"inr" | "usd">("inr");
   const [notes, setNotes] = useState("");
 
-  const pkg = PACKAGES[pkgKey];
-  const upiUri = `upi://pay?pa=${encodeURIComponent(BUSINESS_INFO.upiId)}&pn=${encodeURIComponent(
-    BUSINESS_INFO.legalName
-  )}&am=${pkg.advance.toFixed(2)}&cu=INR&tn=${encodeURIComponent(pkg.title)}`;
-  const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(upiUri)}`;
+  const pkg = PRICING_CONFIG[pkgKey];
+
+  const paymentTarget = useMemo(() => {
+    if (currency === "usd") {
+      return `${BUSINESS_INFO.domain}/payment?tier=${pkg.id}&currency=usd`;
+    }
+    return `upi://pay?pa=${encodeURIComponent(BUSINESS_INFO.upiId)}&pn=${encodeURIComponent(
+      BUSINESS_INFO.legalName
+    )}&am=${pkg.advanceInr.toFixed(2)}&cu=INR&tn=${encodeURIComponent(pkg.name)}`;
+  }, [currency, pkg]);
+
+  const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(
+    paymentTarget
+  )}`;
 
   return (
     <main className="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-16">
@@ -58,7 +35,7 @@ export default function QuotePage() {
           Official Quotation PDF Tool
         </h1>
         <p className="mt-1.5 text-sm text-[var(--text-muted)]">
-          Generate a clean A4 quotation with an embedded 50% booking advance UPI QR code.
+          Generate a clean A4 quotation with an embedded advance payment QR ({currency === "inr" ? "UPI INR" : "PayPal USD"}).
         </p>
       </div>
 
@@ -111,21 +88,28 @@ export default function QuotePage() {
             </label>
             <select
               value={pkgKey}
-              onChange={(e) => setPkgKey(e.target.value as keyof typeof PACKAGES)}
-              className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-3 py-2 text-sm text-[var(--text-primary)]"
+              onChange={(e) => setPkgKey(e.target.value as PaymentTierId)}
+              className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-3 py-2 text-xs sm:text-sm text-[var(--text-primary)]"
             >
-              <option value="kit">
-                Digital Starter Kit — {currency === "inr" ? "₹1,999" : "$49 USD"}
-              </option>
-              <option value="starter">
-                Starter — {currency === "inr" ? "₹4,999" : "$149 USD"}
-              </option>
-              <option value="growth">
-                Growth (Recommended) — {currency === "inr" ? "₹9,999" : "$299 USD"}
-              </option>
-              <option value="pro">
-                Pro + Local SEO — {currency === "inr" ? "₹14,999" : "$499 USD"}
-              </option>
+              {QUOTE_TIERS.map((id) => {
+                const item = PRICING_CONFIG[id];
+                const shortName =
+                  id === "kit"
+                    ? "Digital Starter Kit"
+                    : id === "starter"
+                    ? "Starter"
+                    : id === "growth"
+                    ? "Growth (Recommended)"
+                    : "Pro + Local SEO";
+                return (
+                  <option key={id} value={id}>
+                    {shortName} —{" "}
+                    {currency === "inr"
+                      ? `₹${item.totalInr.toLocaleString("en-IN")}`
+                      : `$${item.totalUsd} USD`}
+                  </option>
+                );
+              })}
             </select>
           </div>
           <div>
@@ -175,14 +159,14 @@ export default function QuotePage() {
 
           <div className="mt-5 rounded-xl border border-slate-200 bg-slate-50 p-4">
             <div className="flex items-baseline justify-between gap-4">
-              <div className="text-sm font-bold text-slate-900">{pkg.title}</div>
+              <div className="text-sm font-bold text-slate-900">{pkg.name}</div>
               <div className="shrink-0 whitespace-nowrap text-xl font-extrabold text-blue-600">
                 {currency === "inr"
-                  ? `₹${pkg.price.toLocaleString("en-IN")}`
-                  : `$${pkg.usd} USD`}
+                  ? `₹${pkg.totalInr.toLocaleString("en-IN")}`
+                  : `$${pkg.totalUsd} USD`}
               </div>
             </div>
-            <p className="mt-1 text-xs text-slate-600">{pkg.desc}</p>
+            <p className="mt-1 text-xs text-slate-600">{pkg.features.join(" • ")}</p>
             {notes && (
               <p className="mt-2 border-t border-slate-200 pt-2 text-xs text-slate-700">
                 {notes}
@@ -191,14 +175,33 @@ export default function QuotePage() {
           </div>
 
           <div className="mt-6 flex flex-col items-center text-center">
-            <img src={qrUrl} alt="Official Quotation UPI QR" width={170} height={170} />
-            <p className="mt-2 font-mono text-xs font-semibold text-slate-700">
-              50% Booking Advance (
-              {currency === "inr"
-                ? `₹${pkg.advance.toLocaleString("en-IN")}`
-                : `$${pkg.advanceUsd} USD`}
-              ) • UPI: {BUSINESS_INFO.upiId}
-            </p>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              key={paymentTarget}
+              src={qrUrl}
+              alt={currency === "inr" ? "Official Quotation UPI QR" : "PayPal Checkout QR"}
+              width={170}
+              height={170}
+            />
+            {currency === "inr" ? (
+              <p className="mt-2 font-mono text-xs font-semibold text-slate-700">
+                {pkg.billingType === "advance_50" ? "50% Booking Advance" : "Total Payable"} (₹
+                {pkg.advanceInr.toLocaleString("en-IN")}) • UPI: {BUSINESS_INFO.upiId}
+              </p>
+            ) : (
+              <div className="mt-2 space-y-1 text-xs text-slate-700">
+                <p className="font-mono font-semibold">
+                  {pkg.billingType === "advance_50" ? "50% Booking Advance" : "Total Payable"} ($
+                  {pkg.advanceUsd} USD) • PayPal Checkout
+                </p>
+                <a
+                  href={paymentTarget}
+                  className="inline-block font-semibold text-blue-600 underline break-all"
+                >
+                  {paymentTarget}
+                </a>
+              </div>
+            )}
           </div>
         </section>
       </div>
