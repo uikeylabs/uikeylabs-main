@@ -186,6 +186,12 @@ export async function POST(req: Request) {
     const paymentPayload: Record<string, unknown> = {
       order_id: orderRow.id,
       order_code: orderCode,
+      package_selected:
+        (typeof rawBody.packageName === "string" && rawBody.packageName.trim()) ||
+        PRICING_CONFIG[resolvedTierId]?.name ||
+        data.packageTier ||
+        "Growth Website Package",
+      business_name: data.businessName || "Individual",
       payer_name: data.clientName || "Client",
       payer_email: data.contactEmail || "client@uikeylabs.com",
       payer_phone: data.contactPhone || "Not Provided",
