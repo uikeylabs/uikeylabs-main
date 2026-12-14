@@ -157,26 +157,30 @@ export default function PortalPage() {
               <div className="mt-4 space-y-3">
                 {orders.map((order) => {
                   const symbol = order.currency === "USD" ? "$" : "₹";
+                  const isPaid = order.status === "paid";
+                  const isPendingUpi = !isPaid && order.gateway === "upi";
                   return (
                     <div
                       key={order.id}
                       className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)] p-4 text-xs"
                     >
                       <div>
-                        <div className="flex items-center gap-2">
+                        <div className="flex flex-wrap items-center gap-2">
                           <span className="font-mono font-bold text-[var(--text-primary)]">
                             {order.order_code}
                           </span>
                           <span
                             className={`rounded-full px-2 py-0.5 text-[10px] font-bold uppercase ${
-                              order.status === "paid"
+                              isPaid
                                 ? "bg-emerald-500/15 text-emerald-500"
                                 : order.status === "failed"
                                 ? "bg-red-500/15 text-red-500"
                                 : "bg-amber-500/15 text-amber-500"
                             }`}
                           >
-                            {order.status}
+                            {isPendingUpi
+                              ? "Payment Under Manual Verification (2–4 hrs)"
+                              : order.status}
                           </span>
                         </div>
                         <div className="mt-1 font-medium text-[var(--text-primary)]">
@@ -189,13 +193,19 @@ export default function PortalPage() {
                           {new Date(order.created_at).toLocaleDateString("en-IN")}
                         </div>
                       </div>
-                      <Link
-                        href={`/payment/invoice/${encodeURIComponent(order.order_code)}`}
-                        className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1.5 font-semibold text-[var(--text-primary)] hover:border-[var(--accent-primary)]"
-                      >
-                        <FileText className="h-3.5 w-3.5" />
-                        Invoice PDF
-                      </Link>
+                      {isPaid ? (
+                        <Link
+                          href={`/payment/invoice/${encodeURIComponent(order.order_code)}`}
+                          className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1.5 font-semibold text-[var(--text-primary)] hover:border-[var(--accent-primary)]"
+                        >
+                          <FileText className="h-3.5 w-3.5" />
+                          Invoice PDF
+                        </Link>
+                      ) : (
+                        <span className="rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-1.5 text-[11px] font-semibold text-amber-500">
+                          {isPendingUpi ? "Verification Pending" : "Awaiting Payment"}
+                        </span>
+                      )}
                     </div>
                   );
                 })}

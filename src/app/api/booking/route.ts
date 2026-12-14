@@ -101,6 +101,22 @@ export async function POST(req: Request) {
 
   const supabase = getSupabaseAdmin();
   if (supabase) {
+    // Reject duplicate UTR submissions before creating a new order
+    for (const col of ["utr_reference", "utr_number"] as const) {
+      const { data: dupRow, error: dupErr } = await supabase
+        .from("labs_payments")
+        .select("id")
+        .eq(col, data.utrReference)
+        .limit(1)
+        .maybeSingle();
+      if (!dupErr && dupRow) {
+        return NextResponse.json(
+          { ok: false, error: "This UTR reference has already been submitted." },
+          { status: 409 }
+        );
+      }
+    }
+
     const insertPayload: Record<string, unknown> = {
       order_code: orderCode,
       client_name: data.clientName || "Client",
@@ -128,7 +144,7 @@ export async function POST(req: Request) {
       payment_method: "UPI_DIRECT",
       gateway: "UPI_DIRECT",
       status: "pending_advance",
-      payment_status: "pending_verification",
+      payment_status: "pending",
       notes: data.notes || "",
       project_note: data.notes || "",
       encrypted_notes: encryptedNotes,
@@ -206,7 +222,7 @@ export async function POST(req: Request) {
       milestone: data.milestone,
       payment_method: "UPI_DIRECT",
       gateway: "UPI_DIRECT",
-      status: "pending_verification",
+      status: "pending",
       verification_status: "pending",
       encrypted_metadata: encryptedNotes,
     };

@@ -397,6 +397,14 @@ function PaymentCheckoutInner() {
       setUpiStatus({ ok: false, text: "Please enter your Business Name above before submitting UTR." });
       return;
     }
+    const cleanUtr = utrReference.trim().toUpperCase();
+    if (!/^[A-Z0-9]{12}$/.test(cleanUtr)) {
+      setUpiStatus({
+        ok: false,
+        text: "Please enter a valid 12-character UTR / Transaction ID (no spaces).",
+      });
+      return;
+    }
 
     setLoading(true);
     setUpiStatus(null);
@@ -867,8 +875,10 @@ function PaymentCheckoutInner() {
                 <input
                   type="text"
                   required
+                  minLength={12}
+                  maxLength={12}
                   value={utrReference}
-                  onChange={(e) => setUtrReference(e.target.value)}
+                  onChange={(e) => setUtrReference(e.target.value.replace(/\s+/g, "").toUpperCase())}
                   placeholder="12-digit UTR / Transaction ID"
                   className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-3 py-2 font-mono text-sm text-[var(--text-primary)]"
                 />

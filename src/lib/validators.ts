@@ -63,9 +63,9 @@ export const bookingSchema = z.object({
   amountInr: z.number().int().min(499).max(500000),
   utrReference: z
     .string()
-    .transform((v) => sanitizeString(v, 40).toUpperCase())
-    .refine((v) => /^[A-Z0-9]{8,30}$/.test(v), {
-      message: "Enter a valid 8–30 character UPI UTR / Reference ID",
+    .transform((v) => sanitizeString(v, 20).replace(/\s+/g, "").toUpperCase())
+    .refine((v) => /^[A-Z0-9]{12}$/.test(v), {
+      message: "Enter a valid 12-character UTR / Transaction ID (no spaces).",
     }),
   notes: z
     .string()
