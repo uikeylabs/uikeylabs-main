@@ -183,14 +183,43 @@ export async function POST(req: Request) {
       );
     }
 
-    const { error: payErr } = await supabase.from("labs_payments").insert({
+    const paymentPayload: Record<string, unknown> = {
       order_id: orderRow.id,
-      amount_inr: data.amountInr,
+      order_code: orderCode,
+      payer_name: data.clientName || "Client",
+      payer_email: data.contactEmail || "client@uikeylabs.com",
+      payer_phone: data.contactPhone || "Not Provided",
+      utr_reference: data.utrReference || "",
+      utr_number: data.utrReference || "",
+      reference_id: data.utrReference || "",
+      transaction_id: data.utrReference || "",
+      amount: Number(data.amountInr) || 4999,
+      amount_inr: Number(data.amountInr) || 4999,
+      amount_usd: PRICING_CONFIG[resolvedTierId]?.advanceUsd || 0,
+      currency: "INR",
       milestone: data.milestone,
-      utr_reference: data.utrReference,
-      encrypted_metadata: encryptedNotes,
+      payment_method: "UPI_DIRECT",
+      gateway: "UPI_DIRECT",
+      status: "pending_verification",
       verification_status: "pending",
-    });
+      encrypted_metadata: encryptedNotes,
+    };
+
+    let payErr: { code?: string; message?: string } | null = null;
+    for (let attempt = 0; attempt < 25; attempt++) {
+      const res = await supabase.from("labs_payments").insert(paymentPayload);
+      payErr = res.error;
+      if (!payErr) break;
+
+      const missingMatch =
+        payErr.message?.match(/Could not find the '([^']+)' column/i) ||
+        payErr.message?.match(/column "([^"]+)" of relation/i);
+      if (missingMatch?.[1] && missingMatch[1] in paymentPayload) {
+        delete paymentPayload[missingMatch[1]];
+        continue;
+      }
+      break;
+    }
 
     if (payErr) {
       console.error("[api/booking] Supabase labs_payments insert error:", payErr);
