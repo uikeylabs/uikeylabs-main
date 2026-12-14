@@ -76,7 +76,6 @@ function PaymentCheckoutInner() {
   const [showUpiFallback, setShowUpiFallback] = useState(false);
   const [utrReference, setUtrReference] = useState("");
   const [upiStatus, setUpiStatus] = useState<{ ok: boolean; text: string } | null>(null);
-  const [testGatewayStatus, setTestGatewayStatus] = useState<string | null>(null);
 
   const paypalContainerRef = useRef<HTMLDivElement | null>(null);
 
@@ -338,28 +337,36 @@ function PaymentCheckoutInner() {
     }
   }
 
-  async function triggerTestCheckout(gateway: "razorpay_test" | "paypal_sandbox") {
-    setTestGatewayStatus("Creating test session...");
+  async function handlePayPalFallbackPay() {
+    if (!isFormValid) {
+      setErrorMsg("Please complete all required fields and accept the policies.");
+      return;
+    }
+    setLoading(true);
+    setErrorMsg(null);
     try {
-      const res = await fetch("/api/checkout/test-session", {
+      const res = await fetch("/api/payments/paypal/create-order", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          gateway,
-          tierKey: tier,
-          currency: gateway === "razorpay_test" ? "INR" : "USD",
-          businessName: businessName || "Test Client Business",
-          contactEmail: email || BUSINESS_INFO.email,
+          name,
+          email,
+          phone,
+          businessName,
+          tier,
+          note,
+          consent,
+          companyWebsite: honeypot,
         }),
       });
       const data = await res.json();
-      setTestGatewayStatus(
-        res.ok
-          ? `${data.message} Session ID: ${data.sessionId}`
-          : data.error || "Test session failed"
-      );
+      if (!res.ok) {
+        setErrorMsg(data.error || "Unable to initiate PayPal checkout.");
+      }
     } catch {
-      setTestGatewayStatus("Network error creating test session.");
+      setErrorMsg("Network error starting PayPal payment. Please try again.");
+    } finally {
+      setLoading(false);
     }
   }
 
@@ -754,10 +761,10 @@ function PaymentCheckoutInner() {
                     <button
                       type="button"
                       disabled={!isFormValid || loading}
-                      onClick={() => triggerTestCheckout("paypal_sandbox")}
+                      onClick={handlePayPalFallbackPay}
                       className="w-full rounded-xl bg-[#0070BA] px-4 py-3 text-sm font-bold text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
                     >
-                      Pay ${payable.amount} USD via PayPal
+                      {loading ? "Connecting PayPal..." : `Pay $${payable.amount} USD via PayPal`}
                     </button>
                   )}
                 </div>
@@ -776,34 +783,6 @@ function PaymentCheckoutInner() {
                 <span>Payments are processed securely by Razorpay and PayPal. We never store your card details.</span>
               </div>
             </div>
-          </div>
-
-          {/* Sandbox / Test Session Diagnostic */}
-          <div className="mt-6 border-t border-[var(--border-subtle)] pt-4">
-            <div className="text-[11px] font-semibold text-[var(--text-muted)]">
-              Gateway Sandbox / Integration Check
-            </div>
-            <div className="mt-2 flex gap-2">
-              <button
-                type="button"
-                onClick={() => triggerTestCheckout("razorpay_test")}
-                className="flex-1 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-2.5 py-1.5 text-[11px] font-semibold text-[var(--text-primary)] hover:border-[var(--accent-primary)]"
-              >
-                Razorpay (Test Mode)
-              </button>
-              <button
-                type="button"
-                onClick={() => triggerTestCheckout("paypal_sandbox")}
-                className="flex-1 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-2.5 py-1.5 text-[11px] font-semibold text-[var(--text-primary)] hover:border-[var(--accent-primary)]"
-              >
-                PayPal (Sandbox)
-              </button>
-            </div>
-            {testGatewayStatus && (
-              <div className="mt-2 rounded-lg border border-[var(--accent-primary)]/30 bg-[var(--accent-primary)]/10 p-2 text-[11px] text-[var(--text-primary)]">
-                {testGatewayStatus}
-              </div>
-            )}
           </div>
         </section>
       </div>

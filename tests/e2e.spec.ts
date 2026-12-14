@@ -53,10 +53,16 @@ for (const vp of VIEWPORTS) {
       }
     });
 
-    test("Payment page creates test-mode Razorpay & PayPal sessions", async ({ page }) => {
-      await page.goto("/payment?tier=growth&currency=inr");
-      await page.getByRole("button", { name: /Razorpay \(Test Mode\)/i }).click();
-      await expect(page.locator("main")).toContainText("order_rzp_test_");
+    test("Payment page defaults to INR Razorpay and toggles to USD PayPal cleanly", async ({
+      page,
+    }) => {
+      await page.goto("/payment?tier=growth");
+      const rzpBtn = page.getByRole("button", { name: /Pay ₹4,999 via Razorpay/i });
+      await expect(rzpBtn).toBeVisible();
+      await expect(rzpBtn).toBeDisabled();
+
+      await page.getByRole("button", { name: /International \(USD \$\) • PayPal/i }).click();
+      await expect(page.locator("main")).toContainText("$150 USD");
     });
   });
 }
