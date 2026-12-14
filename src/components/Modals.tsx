@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { X } from "lucide-react";
 import { useApp } from "@/context/AppContext";
+import { SHOW_STARTER_KIT } from "@/config/plans";
 import { PRICING_CONFIG } from "@/lib/pricing-config";
 import { startGoogleOAuth } from "@/lib/supabase-browser";
 
@@ -151,9 +152,11 @@ export function ProjectInquiryModal() {
                 onChange={(e) => setPkg(e.target.value)}
                 className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-2 text-sm text-[var(--text-primary)] outline-none focus:border-[var(--accent-primary)]"
               >
-                <option value="kit">
-                  {PRICING_CONFIG.kit.name} — ₹{PRICING_CONFIG.kit.totalInr.toLocaleString("en-IN")} / ${PRICING_CONFIG.kit.totalUsd} USD
-                </option>
+                {SHOW_STARTER_KIT && (
+                  <option value="kit">
+                    {PRICING_CONFIG.kit.name} — ₹{PRICING_CONFIG.kit.totalInr.toLocaleString("en-IN")} / ${PRICING_CONFIG.kit.totalUsd} USD
+                  </option>
+                )}
                 <option value="starter">
                   Starter — ₹{PRICING_CONFIG.starter.totalInr.toLocaleString("en-IN")} / ${PRICING_CONFIG.starter.totalUsd} USD
                 </option>

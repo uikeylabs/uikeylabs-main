@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { CheckCircle2, Lock, ShieldCheck } from "lucide-react";
 import { useApp } from "@/context/AppContext";
+import { SHOW_STARTER_KIT } from "@/config/plans";
 import { BUSINESS_INFO } from "@/lib/business-info";
 import { startGoogleOAuth } from "@/lib/supabase-browser";
 import {
@@ -534,7 +535,9 @@ function PaymentCheckoutInner() {
                 }}
                 className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-3 py-2.5 text-sm text-[var(--text-primary)]"
               >
-                {Object.values(PRICING_CONFIG).map((item) => (
+                {Object.values(PRICING_CONFIG)
+                  .filter((item) => item.category === "website" || (item.id === "kit" && SHOW_STARTER_KIT))
+                  .map((item) => (
                   <option key={item.id} value={item.id}>
                     {item.name} —{" "}
                     {currency === "USD"

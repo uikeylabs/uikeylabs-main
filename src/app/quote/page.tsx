@@ -2,10 +2,13 @@
 
 import React, { useMemo, useState } from "react";
 import { Printer } from "lucide-react";
+import { SHOW_STARTER_KIT } from "@/config/plans";
 import { BUSINESS_INFO } from "@/lib/business-info";
 import { PaymentTierId, PRICING_CONFIG } from "@/lib/pricing-config";
 
-const QUOTE_TIERS: PaymentTierId[] = ["kit", "starter", "growth", "pro"];
+const QUOTE_TIERS: PaymentTierId[] = SHOW_STARTER_KIT
+  ? ["kit", "starter", "growth", "pro"]
+  : ["starter", "growth", "pro"];
 
 export default function QuotePage() {
   const [clientName, setClientName] = useState("Valued Business Partner");

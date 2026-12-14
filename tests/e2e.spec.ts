@@ -30,18 +30,17 @@ for (const vp of VIEWPORTS) {
       expect(consoleErrors).toEqual([]);
     });
 
-    test("Pricing page toggles INR/USD and shows Website Packages & ₹1,999 Starter Kit", async ({
+    test("Pricing page toggles INR/USD and shows Website Packages", async ({
       page,
     }) => {
       await page.goto("/pricing");
-      await expect(page.locator("main")).toContainText("₹1,999");
       await expect(page.locator("main")).toContainText("₹4,999");
       await expect(page.locator("main")).toContainText("₹9,999");
       await expect(page.locator("main")).toContainText("₹14,999");
 
       await page.getByRole("button", { name: /International \(USD \$\)/i }).click();
-      await expect(page.locator("main")).toContainText("$49 USD");
       await expect(page.locator("main")).toContainText("$149 USD");
+      await expect(page.locator("main")).toContainText("$299 USD");
     });
 
     test("Compliance pages (/contact, /terms, /privacy, /refund-policy) load without login", async ({

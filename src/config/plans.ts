@@ -75,3 +75,13 @@ export const ALL_SOFTWARE_PLANS: SoftwarePlanConfig[] = [
 ];
 
 export const VISIBLE_SOFTWARE_PLANS = ALL_SOFTWARE_PLANS.filter((p) => p.visible);
+
+export const STARTER_KIT_CONFIG = {
+  id: "kit" as const,
+  name: "Digital Starter Kit",
+  inrPrice: "₹1,999",
+  usdPrice: "$49",
+  visible: false,
+};
+
+export const SHOW_STARTER_KIT = STARTER_KIT_CONFIG.visible;

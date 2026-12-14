@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { Check } from "lucide-react";
+import { SHOW_STARTER_KIT } from "@/config/plans";
 import { PRICING_TIERS, SOFTWARE_PLANS, STARTER_KIT_OFFER } from "@/data/site-data";
 import { BUSINESS_INFO } from "@/lib/business-info";
 
@@ -167,24 +168,26 @@ export function PricingView() {
         </div>
       </section>
 
-      {/* Consistent Digital Starter Kit Offer (Matches leads.uikeylabs.com) */}
-      <section className="corporate-card mt-10 flex flex-col items-start justify-between gap-4 rounded-2xl p-6 sm:flex-row sm:items-center">
-        <div>
-          <span className="text-xs font-semibold uppercase tracking-wider text-[var(--accent-primary)]">
-            {STARTER_KIT_OFFER.name} — {region === "inr" ? STARTER_KIT_OFFER.inrPrice : `${STARTER_KIT_OFFER.usdPrice} USD`}
-          </span>
-          <h2 className="mt-1 text-base font-bold text-[var(--text-primary)]">
-            {STARTER_KIT_OFFER.summary}
-          </h2>
-          <p className="mt-1 text-xs text-[var(--text-muted)]">{STARTER_KIT_OFFER.note}</p>
-        </div>
-        <Link
-          href={`/payment?tier=kit&currency=${region}`}
-          className="shrink-0 rounded-lg bg-[var(--accent-primary)] px-4 py-2.5 text-xs font-semibold text-white hover:opacity-90"
-        >
-          Book {region === "inr" ? STARTER_KIT_OFFER.inrPrice : STARTER_KIT_OFFER.usdPrice} Kit
-        </Link>
-      </section>
+      {/* Digital Starter Kit Offer (Gated by STARTER_KIT_CONFIG.visible) */}
+      {SHOW_STARTER_KIT && (
+        <section className="corporate-card mt-10 flex flex-col items-start justify-between gap-4 rounded-2xl p-6 sm:flex-row sm:items-center">
+          <div>
+            <span className="text-xs font-semibold uppercase tracking-wider text-[var(--accent-primary)]">
+              {STARTER_KIT_OFFER.name} — {region === "inr" ? STARTER_KIT_OFFER.inrPrice : `${STARTER_KIT_OFFER.usdPrice} USD`}
+            </span>
+            <h2 className="mt-1 text-base font-bold text-[var(--text-primary)]">
+              {STARTER_KIT_OFFER.summary}
+            </h2>
+            <p className="mt-1 text-xs text-[var(--text-muted)]">{STARTER_KIT_OFFER.note}</p>
+          </div>
+          <Link
+            href={`/payment?tier=kit&currency=${region}`}
+            className="shrink-0 rounded-lg bg-[var(--accent-primary)] px-4 py-2.5 text-xs font-semibold text-white hover:opacity-90"
+          >
+            Book {region === "inr" ? STARTER_KIT_OFFER.inrPrice : STARTER_KIT_OFFER.usdPrice} Kit
+          </Link>
+        </section>
+      )}
 
       <div className="corporate-card mt-8 rounded-2xl p-5 text-xs text-[var(--text-muted)]">
         <strong className="text-[var(--text-primary)]">Digital Billing &amp; Delivery Notice:</strong>{" "}

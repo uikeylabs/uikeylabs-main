@@ -18,6 +18,7 @@ import {
   Zap,
 } from "lucide-react";
 import { useApp } from "@/context/AppContext";
+import { SHOW_STARTER_KIT } from "@/config/plans";
 import { PRICING_CONFIG } from "@/lib/pricing-config";
 import { trackEvent } from "@/lib/analytics";
 import {
@@ -487,32 +488,34 @@ export function HomeSections() {
           )}
 
           {/* Consistent Digital Starter Kit Bar */}
-          <div className="corporate-card mt-10 flex flex-col items-start justify-between gap-4 rounded-2xl p-6 sm:flex-row sm:items-center">
-            <div>
-              <span className="text-xs font-semibold uppercase tracking-wider text-[var(--accent-primary)]">
-                {STARTER_KIT_OFFER.name} —{" "}
-                {pricingRegion === "inr" ? STARTER_KIT_OFFER.inrPrice : `${STARTER_KIT_OFFER.usdPrice} USD`}
-              </span>
-              <h3 className="mt-1 text-base font-bold text-[var(--text-primary)]">
-                {STARTER_KIT_OFFER.summary}
-              </h3>
-              <p className="mt-1 text-xs text-[var(--text-muted)]">{STARTER_KIT_OFFER.note}</p>
+          {SHOW_STARTER_KIT && (
+            <div className="corporate-card mt-10 flex flex-col items-start justify-between gap-4 rounded-2xl p-6 sm:flex-row sm:items-center">
+              <div>
+                <span className="text-xs font-semibold uppercase tracking-wider text-[var(--accent-primary)]">
+                  {STARTER_KIT_OFFER.name} —{" "}
+                  {pricingRegion === "inr" ? STARTER_KIT_OFFER.inrPrice : `${STARTER_KIT_OFFER.usdPrice} USD`}
+                </span>
+                <h3 className="mt-1 text-base font-bold text-[var(--text-primary)]">
+                  {STARTER_KIT_OFFER.summary}
+                </h3>
+                <p className="mt-1 text-xs text-[var(--text-muted)]">{STARTER_KIT_OFFER.note}</p>
+              </div>
+              <div className="flex shrink-0 gap-2">
+                <Link
+                  href={`/payment?tier=kit&currency=${pricingRegion}`}
+                  className="rounded-lg bg-[var(--accent-primary)] px-4 py-2 text-xs font-semibold text-white hover:opacity-90"
+                >
+                  Book {pricingRegion === "inr" ? STARTER_KIT_OFFER.inrPrice : STARTER_KIT_OFFER.usdPrice} Kit
+                </Link>
+                <Link
+                  href="/merchant-qr"
+                  className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-4 py-2 text-xs font-semibold text-[var(--text-primary)]"
+                >
+                  Free QR Tool
+                </Link>
+              </div>
             </div>
-            <div className="flex shrink-0 gap-2">
-              <Link
-                href={`/payment?tier=kit&currency=${pricingRegion}`}
-                className="rounded-lg bg-[var(--accent-primary)] px-4 py-2 text-xs font-semibold text-white hover:opacity-90"
-              >
-                Book {pricingRegion === "inr" ? STARTER_KIT_OFFER.inrPrice : STARTER_KIT_OFFER.usdPrice} Kit
-              </Link>
-              <Link
-                href="/merchant-qr"
-                className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-4 py-2 text-xs font-semibold text-[var(--text-primary)]"
-              >
-                Free QR Tool
-              </Link>
-            </div>
-          </div>
+          )}
         </div>
       </section>
 
