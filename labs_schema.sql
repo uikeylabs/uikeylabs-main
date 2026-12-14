@@ -153,6 +153,7 @@ ALTER TABLE public.labs_payments FORCE ROW LEVEL SECURITY;
 CREATE TABLE IF NOT EXISTS public.labs_orders (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   order_code TEXT UNIQUE NOT NULL,
+  user_id UUID REFERENCES auth.users(id) ON DELETE SET NULL,
   tier TEXT NOT NULL,
   currency TEXT NOT NULL CHECK (currency IN ('INR', 'USD')),
   amount NUMERIC(12, 2) NOT NULL CHECK (amount > 0),
@@ -173,6 +174,7 @@ CREATE TABLE IF NOT EXISTS public.labs_orders (
 );
 
 ALTER TABLE public.labs_orders ADD COLUMN IF NOT EXISTS note TEXT;
+ALTER TABLE public.labs_orders ADD COLUMN IF NOT EXISTS user_id UUID REFERENCES auth.users(id) ON DELETE SET NULL;
 
 -- 6. Idempotent Webhook Events Log
 CREATE TABLE IF NOT EXISTS public.labs_webhook_events (
@@ -204,3 +206,12 @@ REVOKE ALL ON public.labs_project_orders FROM anon, authenticated;
 REVOKE ALL ON public.labs_payments FROM anon, authenticated;
 REVOKE ALL ON public.labs_orders FROM anon, authenticated;
 REVOKE ALL ON public.labs_webhook_events FROM anon, authenticated;
+
+GRANT SELECT ON public.labs_orders TO authenticated;
+
+DROP POLICY IF EXISTS "Users can view own orders" ON public.labs_orders;
+CREATE POLICY "Users can view own orders"
+  ON public.labs_orders
+  FOR SELECT
+  TO authenticated
+  USING (auth.uid() = user_id);

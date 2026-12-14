@@ -12,6 +12,6 @@ export async function GET() {
     return NextResponse.json({ ok: false, error: "Authentication required" }, { status: 401 });
   }
 
-  const orders = await getOrdersForEmail(session.email);
+  const orders = await getOrdersForEmail(session.email, session.sub);
   return NextResponse.json({ ok: true, orders });
 }

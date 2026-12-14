@@ -1,9 +1,11 @@
+import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 import { createOrderRecord, generateOrderCode } from "@/lib/orders";
 import { checkoutCustomerSchema } from "@/lib/payment-validators";
 import { createPayPalOrder, getPayPalConfig } from "@/lib/paypal";
 import { getPayableAmount } from "@/lib/pricing-config";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
+import { verifySessionToken } from "@/lib/security";
 
 export async function POST(req: Request) {
   const ip = getClientIp(req.headers);
@@ -46,6 +48,14 @@ export async function POST(req: Request) {
   const pricing = getPayableAmount(data.tier, "USD");
   const orderCode = generateOrderCode();
 
+  const cookieStore = await cookies();
+  const session = verifySessionToken(cookieStore.get("uikey_session")?.value);
+  const userId =
+    session?.sub &&
+    /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(session.sub)
+      ? session.sub
+      : null;
+
   try {
     const ppOrder = await createPayPalOrder({
       amountUsd: pricing.amount,
@@ -56,6 +66,7 @@ export async function POST(req: Request) {
 
     await createOrderRecord({
       orderCode,
+      userId,
       tier: data.tier,
       currency: "USD",
       amount: pricing.amount,

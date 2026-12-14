@@ -11,6 +11,7 @@ export type OrderStatus = "created" | "paid" | "failed" | "refunded";
 export interface OrderRecord {
   id: string;
   order_code: string;
+  user_id?: string | null;
   tier: string;
   currency: PaymentCurrency;
   amount: number;
@@ -43,6 +44,7 @@ export function generateOrderCode(): string {
 
 export async function createOrderRecord(input: {
   orderCode: string;
+  userId?: string | null;
   tier: PaymentTierId;
   currency: PaymentCurrency;
   amount: number;
@@ -69,6 +71,7 @@ export async function createOrderRecord(input: {
       .from("labs_orders")
       .insert({
         order_code: input.orderCode,
+        user_id: input.userId || null,
         tier: input.tier,
         currency: input.currency,
         amount: input.amount,
@@ -102,6 +105,7 @@ export async function createOrderRecord(input: {
   const fallback: OrderRecord = {
     id: crypto.randomUUID(),
     order_code: input.orderCode,
+    user_id: input.userId || null,
     tier: input.tier,
     currency: input.currency,
     amount: input.amount,
@@ -168,18 +172,26 @@ export async function getOrderByGatewayOrderId(
   return null;
 }
 
-export async function getOrdersForEmail(email: string): Promise<OrderRecord[]> {
+export async function getOrdersForEmail(email: string, userId?: string | null): Promise<OrderRecord[]> {
   const normalized = email.trim().toLowerCase();
+  const isUuid = Boolean(
+    userId && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(userId)
+  );
   const supabase = getSupabaseAdmin();
   if (supabase) {
-    const { data } = await supabase
+    let query = supabase
       .from("labs_orders")
       .select(
-        "id, order_code, tier, currency, amount, gateway, gateway_order_id, gateway_payment_id, status, customer_name, customer_email, customer_phone, business_name, service_description, created_at, updated_at, paid_at"
-      )
-      .eq("customer_email", normalized)
-      .order("created_at", { ascending: false })
-      .limit(50);
+        "id, order_code, user_id, tier, currency, amount, gateway, gateway_order_id, gateway_payment_id, status, customer_name, customer_email, customer_phone, business_name, service_description, note, created_at, updated_at, paid_at"
+      );
+
+    if (isUuid && userId) {
+      query = query.or(`user_id.eq.${userId},customer_email.eq.${normalized}`);
+    } else {
+      query = query.eq("customer_email", normalized);
+    }
+
+    const { data } = await query.order("created_at", { ascending: false }).limit(50);
 
     if (data) {
       return data.map((row) => ({ ...row, amount: Number(row.amount) })) as OrderRecord[];
@@ -187,7 +199,7 @@ export async function getOrdersForEmail(email: string): Promise<OrderRecord[]> {
   }
 
   return Array.from(localOrders.values())
-    .filter((o) => o.customer_email === normalized)
+    .filter((o) => o.customer_email === normalized || (isUuid && o.user_id === userId))
     .sort((a, b) => b.created_at.localeCompare(a.created_at));
 }
 
