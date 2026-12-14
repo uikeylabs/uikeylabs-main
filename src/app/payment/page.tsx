@@ -6,8 +6,29 @@ import { BUSINESS_INFO } from "@/lib/business-info";
 
 const CHECKOUT_ITEMS: Record<
   string,
-  { label: string; total: number; advance: number; usd: string; tierKey: "kit" | "starter" | "growth" | "pro" }
+  { label: string; total: number; advance: number; usd: string; tierKey: "sub-starter" | "sub-pro" | "sub-business" | "kit" | "starter" | "growth" | "pro" }
 > = {
+  "sub-starter": {
+    label: "Starter Plan — ₹199/mo ($3 USD)",
+    total: 199,
+    advance: 199,
+    usd: "$3",
+    tierKey: "sub-starter",
+  },
+  "sub-pro": {
+    label: "Pro Plan — ₹499/mo ($7 USD)",
+    total: 499,
+    advance: 499,
+    usd: "$7",
+    tierKey: "sub-pro",
+  },
+  "sub-business": {
+    label: "Business Suite — ₹999/mo ($12 USD)",
+    total: 999,
+    advance: 999,
+    usd: "$12",
+    tierKey: "sub-business",
+  },
   kit: {
     label: "Digital Starter Kit — ₹1,999 ($49 USD)",
     total: 1999,
@@ -105,8 +126,8 @@ function PaymentCheckoutInner() {
           businessName,
           contactPhone,
           contactEmail,
-          packageTier: selected.tierKey,
-          milestone: selectedKey.startsWith("saas-")
+          packageTier: selected.tierKey.startsWith("sub-") ? "custom" : selected.tierKey,
+          milestone: selected.tierKey.startsWith("sub-")
             ? "full"
             : selectedKey === "kit"
             ? "kit"

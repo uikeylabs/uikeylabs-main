@@ -43,91 +43,36 @@ export function Footer() {
             </div>
           </div>
 
-          {/* Column 2 — Live Products */}
+          {/* Column 2 — Software & AI Offerings (Self-Contained on uikeylabs.com) */}
           <div>
             <h3 className="text-xs font-semibold uppercase tracking-wider text-[var(--text-primary)]">
-              Products
+              Software Offerings
             </h3>
             <ul className="mt-4 space-y-2.5 text-xs text-[var(--text-muted)]">
               <li>
-                <a
-                  href="https://leads.uikeylabs.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-[var(--text-primary)]"
-                >
-                  UikeyLeads
-                </a>
+                <Link href="/#products" className="hover:text-[var(--text-primary)]">
+                  DMFlow &amp; UikeyLeads
+                </Link>
               </li>
               <li>
-                <a
-                  href="https://dmflow.uikeylabs.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-[var(--text-primary)]"
-                >
-                  DMFlow
-                </a>
+                <Link href="/#products" className="hover:text-[var(--text-primary)]">
+                  UikeyPulse &amp; Voice AI
+                </Link>
               </li>
               <li>
-                <a
-                  href="https://pulse.uikeylabs.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-[var(--text-primary)]"
-                >
-                  UikeyPulse
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://studio.uikeylabs.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-[var(--text-primary)]"
-                >
-                  Uikey AI Studio
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://tts.uikeylabs.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-[var(--text-primary)]"
-                >
-                  Uikey Voice AI
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://pdf.uikeylabs.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-[var(--text-primary)]"
-                >
+                <Link href="/#products" className="hover:text-[var(--text-primary)]">
                   Uikey PDF Suite
-                </a>
+                </Link>
               </li>
               <li>
-                <a
-                  href="https://srt.uikeylabs.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-[var(--text-primary)]"
-                >
-                  Uikey Sync
-                </a>
+                <Link href="/#products" className="hover:text-[var(--text-primary)]">
+                  Uikey AI Studio &amp; Sync
+                </Link>
               </li>
               <li>
-                <a
-                  href="https://vault.uikeylabs.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-[var(--text-primary)]"
-                >
+                <Link href="/#products" className="hover:text-[var(--text-primary)]">
                   Uikey Vault
-                </a>
+                </Link>
               </li>
             </ul>
           </div>
@@ -140,7 +85,7 @@ export function Footer() {
             <ul className="mt-4 space-y-2.5 text-xs text-[var(--text-muted)]">
               <li>
                 <Link href="/pricing" className="hover:text-[var(--text-primary)]">
-                  Pricing
+                  Pricing &amp; Plans
                 </Link>
               </li>
               <li>
@@ -193,8 +138,8 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/refund-policy" className="hover:text-[var(--text-primary)]">
-                  Refund &amp; Cancellation Policy
+                <Link href="/refund" className="hover:text-[var(--text-primary)]">
+                  Refund Policy
                 </Link>
               </li>
               <li>

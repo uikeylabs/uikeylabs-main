@@ -21,6 +21,7 @@ for (const vp of VIEWPORTS) {
       await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
       await expect(page.locator("footer")).toContainText("UDYAM-MP-08-0052240");
       await expect(page.locator("footer")).toContainText("support@uikeylabs.com");
+      await expect(page.locator('a[href*=".uikeylabs.com"]')).toHaveCount(0);
 
       const overflow = await page.evaluate(
         () => document.documentElement.scrollWidth > window.innerWidth + 1
@@ -29,10 +30,13 @@ for (const vp of VIEWPORTS) {
       expect(consoleErrors).toEqual([]);
     });
 
-    test("Pricing page toggles INR/USD and shows consistent ₹1,999 Starter Kit", async ({
+    test("Pricing page toggles INR/USD and shows ₹199/₹499/₹999 plans & ₹1,999 Starter Kit", async ({
       page,
     }) => {
       await page.goto("/pricing");
+      await expect(page.locator("main")).toContainText("₹199");
+      await expect(page.locator("main")).toContainText("₹499");
+      await expect(page.locator("main")).toContainText("₹999");
       await expect(page.locator("main")).toContainText("₹1,999");
       await expect(page.locator("main")).toContainText("₹4,999");
 

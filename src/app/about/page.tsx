@@ -27,16 +27,7 @@ export default function AboutPage() {
             Privacy-First Browser Utilities
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">
-            Tools like Uikey PDF Suite, Uikey Sync (AI Song &amp; Audio to Time-Synced SRT / LRC Subtitle Generator at{" "}
-            <a
-              href="https://srt.uikeylabs.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-medium text-[var(--accent-primary)] hover:underline"
-            >
-              srt.uikeylabs.com
-            </a>
-            ), and Shop UPI QR Maker run directly in browser memory—zero server uploads, zero watermarks, and instant execution.
+            Tools like Uikey PDF Suite, Uikey Sync (AI Song &amp; Audio to Time-Synced SRT / LRC Subtitle Generator), and Shop UPI QR Maker are engineered for zero-upload local browser execution.
           </p>
         </article>
         <article className="corporate-card rounded-2xl p-6">

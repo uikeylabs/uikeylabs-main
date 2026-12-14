@@ -25,6 +25,7 @@ import {
   FEATURE_COMPARISON,
   INDUSTRY_DEMOS,
   PRICING_TIERS,
+  SOFTWARE_PLANS,
   STARTER_KIT_OFFER,
   type DemoCategory,
   type ProductItem,
@@ -121,26 +122,38 @@ export function HomeSections() {
 
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {ECOSYSTEM_PRODUCTS.map((product) => (
-              <a
+              <article
                 key={product.id}
-                href={product.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="corporate-card group flex flex-col justify-between rounded-2xl p-6"
+                className="corporate-card flex flex-col justify-between rounded-2xl p-6"
               >
                 <div>
-                  <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)]">
-                    <ProductIcon kind={product.icon} />
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)]">
+                      <ProductIcon kind={product.icon} />
+                    </div>
+                    <span
+                      className={`rounded-full px-2.5 py-0.5 text-[10px] font-semibold ${
+                        product.status === "Available on Request"
+                          ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
+                          : "bg-amber-500/10 text-amber-600 dark:text-amber-400"
+                      }`}
+                    >
+                      {product.status}
+                    </span>
                   </div>
                   <h3 className="mt-4 text-base font-bold text-[var(--text-primary)]">
                     {product.name}
                   </h3>
                   <p className="mt-1.5 text-sm text-[var(--text-muted)]">{product.description}</p>
                 </div>
-                <span className="mt-5 inline-flex items-center gap-1 text-xs font-semibold text-[var(--accent-primary)] group-hover:underline">
-                  Open <ArrowRight className="h-3.5 w-3.5" />
-                </span>
-              </a>
+                <Link
+                  href="/contact"
+                  onClick={() => trackEvent("product_request_access", product.id)}
+                  className="mt-5 inline-flex items-center gap-1 text-xs font-semibold text-[var(--accent-primary)] hover:underline"
+                >
+                  Request Access <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+              </article>
             ))}
           </div>
         </div>
@@ -230,10 +243,68 @@ export function HomeSections() {
         </div>
       </section>
 
-      {/* 4. CLEAN 3-TIER WEBSITE PACKAGES (INR) */}
+      {/* 4. SOFTWARE SUBSCRIPTION PLANS & WEBSITE PACKAGES (INR) */}
       <section id="pricing" className="scroll-mt-20 border-t border-[var(--border-subtle)] py-24">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="mx-auto max-w-2xl text-center">
+            <h2 className="text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl">
+              Software Subscription Plans (INR)
+            </h2>
+            <p className="mt-2 text-sm text-[var(--text-muted)]">
+              Transparent monthly INR subscriptions for UIKEY LABS AI &amp; browser software utilities.
+            </p>
+          </div>
+
+          <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-3">
+            {SOFTWARE_PLANS.map((plan) => (
+              <article
+                key={plan.id}
+                className={`corporate-card flex flex-col justify-between rounded-2xl p-6 ${
+                  plan.recommended ? "ring-2 ring-[var(--accent-primary)]" : ""
+                }`}
+              >
+                <div>
+                  <div className="flex items-center justify-between">
+                    <h3 className="text-base font-bold text-[var(--text-primary)]">{plan.name}</h3>
+                    {plan.recommended && (
+                      <span className="rounded-full bg-[var(--accent-primary)]/10 px-2.5 py-0.5 text-[11px] font-semibold text-[var(--accent-primary)]">
+                        Popular
+                      </span>
+                    )}
+                  </div>
+                  <div className="mt-4 flex items-baseline gap-1.5">
+                    <span className="text-3xl font-extrabold text-[var(--text-primary)]">
+                      {plan.priceInr}
+                    </span>
+                    <span className="text-sm font-medium text-[var(--text-muted)]">
+                      {plan.period} ({plan.usdPrice} USD)
+                    </span>
+                  </div>
+                  <p className="mt-1 text-xs text-[var(--text-muted)]">{plan.summary}</p>
+                  <ul className="mt-5 space-y-2 border-t border-[var(--border-subtle)] pt-4 text-sm text-[var(--text-muted)]">
+                    {plan.features.map((feat) => (
+                      <li key={feat} className="flex items-start gap-2">
+                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" />
+                        <span>{feat}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <Link
+                  href={`/payment?plan=${plan.id}&currency=${pricingRegion}`}
+                  className={`mt-6 inline-flex w-full items-center justify-center rounded-lg py-2.5 text-xs font-semibold transition-opacity hover:opacity-90 ${
+                    plan.recommended
+                      ? "bg-[var(--accent-primary)] text-white"
+                      : "border border-[var(--border-subtle)] bg-[var(--bg-primary)] text-[var(--text-primary)]"
+                  }`}
+                >
+                  Get Started
+                </Link>
+              </article>
+            ))}
+          </div>
+
+          <div className="mx-auto mt-20 max-w-2xl text-center">
             <h2 className="text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl">
               Transparent Website Packages ({pricingRegion === "inr" ? "India INR" : "International USD"})
             </h2>
@@ -476,15 +547,15 @@ export function HomeSections() {
                 Is Uikey PDF Suite free and safe for sensitive documents?
               </h3>
               <p className="mt-1.5 text-sm text-[var(--text-muted)]">
-                Yes. Uikey PDF Suite (https://pdf.uikeylabs.com/) is 100% free and privacy-first. All PDF merging, splitting, compressing, and conversion run locally inside your browser with zero server uploads.
+                Yes. Uikey PDF Suite is privacy-first: PDF merging, splitting, compressing, and conversion run locally inside your browser with zero server uploads.
               </p>
             </article>
             <article className="corporate-card rounded-2xl p-5">
               <h3 className="text-sm font-bold text-[var(--text-primary)]">
-                What can I do with UIKEY Voice AI?
+                What can I do with Uikey Voice AI?
               </h3>
               <p className="mt-1.5 text-sm text-[var(--text-muted)]">
-                UIKEY Voice AI (https://tts.uikeylabs.com/) is a multi-language AI voice studio for generating natural-sounding voiceovers and audio narration across Indian and global languages directly online.
+                Uikey Voice AI is a multi-language AI voice studio for generating natural-sounding voiceovers and audio narration across Indian and global languages.
               </p>
             </article>
           </div>

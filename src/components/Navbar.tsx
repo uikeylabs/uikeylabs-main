@@ -56,18 +56,17 @@ export function Navbar() {
             </button>
 
             {productsOpen && (
-              <div className="absolute left-0 top-full w-64 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)] p-2 shadow-xl">
+              <div className="absolute left-0 top-full w-72 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)] p-2 shadow-xl">
                 {NAVBAR_PRODUCTS.map((item) => (
-                  <a
+                  <Link
                     key={item.name}
                     href={item.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    onClick={() => setProductsOpen(false)}
                     className="flex items-center justify-between rounded-lg px-3 py-2 text-sm font-medium text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-surface)]"
                   >
                     <span>{item.name}</span>
-                    <span className="text-xs text-[var(--text-muted)]">{item.tag}</span>
-                  </a>
+                    <span className="text-[11px] text-[var(--text-muted)]">{item.tag}</span>
+                  </Link>
                 ))}
               </div>
             )}
@@ -189,15 +188,14 @@ export function Navbar() {
             </div>
             <div className="grid grid-cols-2 gap-2">
               {NAVBAR_PRODUCTS.map((item) => (
-                <a
+                <Link
                   key={item.name}
                   href={item.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  onClick={() => setMobileOpen(false)}
                   className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-2 text-xs font-semibold text-[var(--text-primary)]"
                 >
                   {item.name}
-                </a>
+                </Link>
               ))}
             </div>
             <div className="mt-1 flex flex-col gap-2 border-t border-[var(--border-subtle)] pt-3 text-sm font-medium">

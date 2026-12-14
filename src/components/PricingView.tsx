@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { Check } from "lucide-react";
-import { PRICING_TIERS, STARTER_KIT_OFFER } from "@/data/site-data";
+import { PRICING_TIERS, SOFTWARE_PLANS, STARTER_KIT_OFFER } from "@/data/site-data";
 import { BUSINESS_INFO } from "@/lib/business-info";
 
 export function PricingView() {
@@ -53,8 +53,66 @@ export function PricingView() {
         </div>
       </div>
 
-      {/* 3 Core Website Packages */}
+      {/* Software Subscription Plans (INR) */}
       <section className="mt-12">
+        <h2 className="mb-5 text-lg font-bold text-[var(--text-primary)]">
+          Software Subscription Plans ({region === "inr" ? "INR ₹" : "USD $"})
+        </h2>
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+          {SOFTWARE_PLANS.map((plan) => (
+            <article
+              key={plan.id}
+              className={`corporate-card flex flex-col justify-between rounded-2xl p-6 ${
+                plan.recommended ? "ring-2 ring-[var(--accent-primary)]" : ""
+              }`}
+            >
+              <div>
+                <div className="flex items-center justify-between">
+                  <h3 className="text-base font-bold text-[var(--text-primary)]">{plan.name}</h3>
+                  {plan.recommended && (
+                    <span className="rounded-full bg-[var(--accent-primary)]/10 px-2.5 py-0.5 text-[11px] font-semibold text-[var(--accent-primary)]">
+                      Recommended
+                    </span>
+                  )}
+                </div>
+                <div className="mt-4 flex items-baseline gap-1.5">
+                  <span className="text-3xl font-extrabold text-[var(--text-primary)]">
+                    {region === "inr" ? plan.priceInr : plan.usdPrice}
+                  </span>
+                  <span className="text-xs font-medium text-[var(--text-muted)]">
+                    {plan.period} ({region === "inr" ? `${plan.usdPrice} USD` : plan.priceInr})
+                  </span>
+                </div>
+                <p className="mt-1 text-xs text-[var(--text-muted)]">{plan.summary}</p>
+                <ul className="mt-5 space-y-2.5 border-t border-[var(--border-subtle)] pt-4 text-sm text-[var(--text-muted)]">
+                  {plan.features.map((feat) => (
+                    <li key={feat} className="flex items-start gap-2">
+                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" />
+                      <span>{feat}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <Link
+                href={`/payment?plan=${plan.id}&currency=${region}`}
+                className={`mt-7 inline-flex w-full items-center justify-center rounded-lg py-2.5 text-xs font-semibold transition-opacity hover:opacity-90 ${
+                  plan.recommended
+                    ? "bg-[var(--accent-primary)] text-white"
+                    : "border border-[var(--border-subtle)] bg-[var(--bg-primary)] text-[var(--text-primary)]"
+                }`}
+              >
+                Subscribe / Get Started
+              </Link>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* 3 Core Website Packages */}
+      <section className="mt-14 border-t border-[var(--border-subtle)] pt-12">
+        <h2 className="mb-5 text-lg font-bold text-[var(--text-primary)]">
+          Website Engineering Packages
+        </h2>
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
           {PRICING_TIERS.map((tier) => (
             <article

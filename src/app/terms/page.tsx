@@ -24,7 +24,7 @@ export default function TermsPage() {
             1. Platform Ownership &amp; Acceptance
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">
-            This platform ({BUSINESS_INFO.domain}) and its connected SaaS subdomains (dmflow.uikeylabs.com, tts.uikeylabs.com, studio.uikeylabs.com, leads.uikeylabs.com, pulse.uikeylabs.com, pdf.uikeylabs.com) are owned and operated by{" "}
+            This platform ({BUSINESS_INFO.domain}) and its software offerings (DMFlow, UikeyLeads, UikeyPulse, Uikey Voice AI, Uikey PDF Suite, Uikey AI Studio, Uikey Sync, and Uikey Vault) are owned and operated by{" "}
             <strong>{BUSINESS_INFO.legalName}</strong> (Udyam Registration Number:{" "}
             <strong>{BUSINESS_INFO.udyamNumber}</strong>), registered at {BUSINESS_INFO.addressFull}. By accessing or purchasing any service, you agree to these Terms &amp; Conditions.
           </p>

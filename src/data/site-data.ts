@@ -2,19 +2,19 @@ export interface ProductItem {
   id: string;
   name: string;
   description: string;
-  url: string;
+  status: "Available on Request" | "Launching Soon";
   icon: "users" | "message" | "zap" | "sparkles" | "file" | "mic" | "music" | "shield";
 }
 
 export const NAVBAR_PRODUCTS = [
-  { name: "DMFlow", href: "https://dmflow.uikeylabs.com", tag: "AI DM Engine" },
-  { name: "UikeyLeads", href: "https://leads.uikeylabs.com", tag: "B2B & Booking" },
-  { name: "UikeyPulse", href: "https://pulse.uikeylabs.com", tag: "Workflows" },
-  { name: "Uikey Voice AI", href: "https://tts.uikeylabs.com", tag: "Voice Studio" },
-  { name: "Uikey PDF Suite", href: "https://pdf.uikeylabs.com", tag: "Browser PDF" },
-  { name: "Uikey AI Studio", href: "https://studio.uikeylabs.com", tag: "Media AI" },
-  { name: "Uikey Sync", href: "https://srt.uikeylabs.com", tag: "SRT / LRC" },
-  { name: "Uikey Vault", href: "https://vault.uikeylabs.com", tag: "Cloud Vault" },
+  { name: "DMFlow", href: "/#products", tag: "Available on Request" },
+  { name: "UikeyLeads", href: "/#products", tag: "Available on Request" },
+  { name: "UikeyPulse", href: "/#products", tag: "Available on Request" },
+  { name: "Uikey Voice AI", href: "/#products", tag: "Available on Request" },
+  { name: "Uikey PDF Suite", href: "/#products", tag: "Available on Request" },
+  { name: "Uikey AI Studio", href: "/#products", tag: "Launching Soon" },
+  { name: "Uikey Sync", href: "/#products", tag: "Launching Soon" },
+  { name: "Uikey Vault", href: "/#products", tag: "Launching Soon" },
 ];
 
 export const ECOSYSTEM_PRODUCTS: ProductItem[] = [
@@ -22,113 +22,113 @@ export const ECOSYSTEM_PRODUCTS: ProductItem[] = [
     id: "dmflow",
     name: "DMFlow",
     description: "Multi-platform AI Direct-Message & Comment Automation for Instagram & Facebook.",
-    url: "https://dmflow.uikeylabs.com",
+    status: "Available on Request",
     icon: "message",
   },
   {
     id: "uikeyleads",
     name: "UikeyLeads",
     description: "B2B & Local Business Lead Generation Engine with Online Booking.",
-    url: "https://leads.uikeylabs.com",
+    status: "Available on Request",
     icon: "users",
   },
   {
     id: "uikeypulse",
     name: "UikeyPulse",
     description: "Automated Workflows, Webhook Triggers & Cron Job Scheduling.",
-    url: "https://pulse.uikeylabs.com",
+    status: "Available on Request",
     icon: "zap",
   },
   {
     id: "uikeyvoice",
     name: "Uikey Voice AI",
     description: "Multi-Language AI Text-to-Speech & Natural Voice Studio.",
-    url: "https://tts.uikeylabs.com",
+    status: "Available on Request",
     icon: "mic",
   },
   {
     id: "uikeypdf",
     name: "Uikey PDF Suite",
     description: "Zero-Upload, Browser-Based Privacy-First PDF Editor & Utilities.",
-    url: "https://pdf.uikeylabs.com",
+    status: "Available on Request",
     icon: "file",
   },
   {
     id: "uikeystudio",
     name: "Uikey AI Studio",
     description: "AI Creative Media, Image & Visual Production Studio.",
-    url: "https://studio.uikeylabs.com",
+    status: "Launching Soon",
     icon: "sparkles",
   },
   {
     id: "uikeysync",
     name: "Uikey Sync",
-    description: "Free AI Song & Audio to Time-Synced SRT / LRC Subtitle Generator.",
-    url: "https://srt.uikeylabs.com",
+    description: "AI Song & Audio to Time-Synced SRT / LRC Subtitle Generator.",
+    status: "Launching Soon",
     icon: "music",
   },
   {
     id: "uikeyvault",
     name: "Uikey Vault",
     description: "Secure Cloud Storage & Digital Asset Vault.",
-    url: "https://vault.uikeylabs.com",
+    status: "Launching Soon",
     icon: "shield",
   },
 ];
 
-export interface SaaSPlan {
-  id: string;
+export interface SoftwareSubscriptionPlan {
+  id: "sub-starter" | "sub-pro" | "sub-business";
   name: string;
-  billingCycle: string;
-  inrPrice: number;
-  usdPrice: number;
+  priceInr: string;
+  period: string;
+  usdPrice: string;
   summary: string;
   features: string[];
   recommended?: boolean;
 }
 
-export const SAAS_PLANS: SaaSPlan[] = [
+export const SOFTWARE_PLANS: SoftwareSubscriptionPlan[] = [
   {
-    id: "saas-starter",
-    name: "Starter SaaS",
-    billingCycle: "Monthly",
-    inrPrice: 499,
-    usdPrice: 9,
-    summary: "For solo creators and small local businesses.",
+    id: "sub-starter",
+    name: "Starter Plan",
+    priceInr: "₹199",
+    period: "/mo",
+    usdPrice: "$3",
+    summary: "Essential browser utilities & starter automation credits.",
     features: [
-      "1,000 AI & automation credits / month",
-      "Access to UikeyLeads & Uikey PDF Suite",
-      "Standard email support (24–48 hrs)",
+      "1,000 monthly utility & automation credits",
+      "Access to Uikey PDF Suite & QR tools",
+      "Standard email support (support@uikeylabs.com)",
       "Instant digital activation (0–15 mins)",
     ],
   },
   {
-    id: "saas-pro",
-    name: "Pro Growth",
-    billingCycle: "Monthly",
-    inrPrice: 1499,
-    usdPrice: 19,
-    summary: "For growing teams automating leads, DMs & voice.",
+    id: "sub-pro",
+    name: "Pro Plan",
+    priceInr: "₹499",
+    period: "/mo",
+    usdPrice: "$7",
+    summary: "For growing teams using DMFlow, UikeyLeads & Voice AI.",
     recommended: true,
     features: [
-      "5,000 AI & automation credits / month",
-      "Full access: DMFlow, UikeyPulse & Voice AI",
+      "5,000 monthly AI & automation credits",
+      "DMFlow, UikeyLeads & Uikey Voice AI access",
       "Priority email & phone support",
       "Instant digital activation (0–15 mins)",
     ],
   },
   {
-    id: "saas-agency",
-    name: "Business Pack",
-    billingCycle: "Monthly",
-    inrPrice: 3999,
-    usdPrice: 49,
-    summary: "High-volume credit pack for agencies & studios.",
+    id: "sub-business",
+    name: "Business Suite",
+    priceInr: "₹999",
+    period: "/mo",
+    usdPrice: "$12",
+    summary: "Full UIKEY LABS software suite for agencies & studios.",
     features: [
-      "20,000 AI & automation credits / month",
-      "All UIKEY LABS SaaS apps + Uikey Studio",
-      "Multi-workspace API & webhook access",
-      "Instant digital activation (0–15 mins)",
+      "15,000 monthly AI & workflow credits",
+      "All active UIKEY LABS software utilities",
+      "Webhook & scheduled workflow support",
+      "Dedicated onboarding & priority SLA",
     ],
   },
 ];
@@ -332,5 +332,5 @@ export const STARTER_KIT_OFFER = {
   inrPrice: "₹1,999",
   usdPrice: "$49",
   summary: "Google Business Map Pin + Hosted Mini Digital Card + Printable QR Standee PDF",
-  note: "Synced with leads.uikeylabs.com entry offer • Digital delivery within 48 hours",
+  note: "Entry digital kit • Delivered online within 48 hours",
 };

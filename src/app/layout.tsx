@@ -82,16 +82,6 @@ export default function RootLayout({
                   },
                   email: "support@uikeylabs.com",
                   telephone: "+91-8770912734",
-                  sameAs: [
-                    "https://dmflow.uikeylabs.com",
-                    "https://leads.uikeylabs.com",
-                    "https://pulse.uikeylabs.com",
-                    "https://tts.uikeylabs.com",
-                    "https://pdf.uikeylabs.com",
-                    "https://studio.uikeylabs.com",
-                    "https://srt.uikeylabs.com",
-                    "https://vault.uikeylabs.com",
-                  ],
                   hasOfferCatalog: {
                     "@type": "OfferCatalog",
                     name: "UIKEY LABS Software & AI Ecosystem",
@@ -101,7 +91,7 @@ export default function RootLayout({
                         itemOffered: {
                           "@type": "SoftwareApplication",
                           name: "DMFlow",
-                          url: "https://dmflow.uikeylabs.com",
+                          url: "https://uikeylabs.com/#products",
                           applicationCategory: "BusinessApplication",
                           description:
                             "Multi-platform AI Direct-Message & Comment Automation for Instagram & Facebook.",
@@ -112,7 +102,7 @@ export default function RootLayout({
                         itemOffered: {
                           "@type": "SoftwareApplication",
                           name: "UikeyLeads",
-                          url: "https://leads.uikeylabs.com",
+                          url: "https://uikeylabs.com/#products",
                           applicationCategory: "BusinessApplication",
                           description:
                             "B2B & Local Business Lead Generation Engine with Online Booking.",
@@ -123,7 +113,7 @@ export default function RootLayout({
                         itemOffered: {
                           "@type": "SoftwareApplication",
                           name: "UikeyPulse",
-                          url: "https://pulse.uikeylabs.com",
+                          url: "https://uikeylabs.com/#products",
                           applicationCategory: "DeveloperApplication",
                           description:
                             "Automated Workflows, Webhook Triggers & Cron Job Scheduling.",
@@ -134,7 +124,7 @@ export default function RootLayout({
                         itemOffered: {
                           "@type": "SoftwareApplication",
                           name: "Uikey Voice AI",
-                          url: "https://tts.uikeylabs.com",
+                          url: "https://uikeylabs.com/#products",
                           applicationCategory: "MultimediaApplication",
                           description:
                             "Multi-Language AI Text-to-Speech & Natural Voice Studio.",
@@ -145,7 +135,7 @@ export default function RootLayout({
                         itemOffered: {
                           "@type": "SoftwareApplication",
                           name: "Uikey PDF Suite",
-                          url: "https://pdf.uikeylabs.com",
+                          url: "https://uikeylabs.com/#products",
                           applicationCategory: "UtilitiesApplication",
                           description:
                             "Zero-Upload, Browser-Based Privacy-First PDF Editor & Utilities.",
@@ -156,7 +146,7 @@ export default function RootLayout({
                         itemOffered: {
                           "@type": "SoftwareApplication",
                           name: "Uikey AI Studio",
-                          url: "https://studio.uikeylabs.com",
+                          url: "https://uikeylabs.com/#products",
                           applicationCategory: "MultimediaApplication",
                           description:
                             "AI Creative Media, Image & Visual Production Studio.",
@@ -167,7 +157,7 @@ export default function RootLayout({
                         itemOffered: {
                           "@type": "SoftwareApplication",
                           name: "Uikey Sync",
-                          url: "https://srt.uikeylabs.com",
+                          url: "https://uikeylabs.com/#products",
                           applicationCategory: "MultimediaApplication",
                           description:
                             "Free AI Song & Audio to Time-Synced SRT / LRC Subtitle Generator.",
@@ -178,7 +168,7 @@ export default function RootLayout({
                         itemOffered: {
                           "@type": "SoftwareApplication",
                           name: "Uikey Vault",
-                          url: "https://vault.uikeylabs.com",
+                          url: "https://uikeylabs.com/#products",
                           applicationCategory: "UtilitiesApplication",
                           description: "Secure Cloud Storage & Digital Asset Vault.",
                         },

@@ -24,15 +24,15 @@ const HOME_FAQ_LD = {
       name: "Is Uikey PDF Suite free and safe for sensitive documents?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Yes. Uikey PDF Suite (https://pdf.uikeylabs.com/) is 100% free and privacy-first. All PDF merging, splitting, compressing, and conversion run locally inside your browser with zero server uploads.",
+        text: "Yes. Uikey PDF Suite is privacy-first: PDF merging, splitting, compressing, and conversion run locally inside your browser with zero server uploads.",
       },
     },
     {
       "@type": "Question",
-      name: "What can I do with UIKEY Voice AI?",
+      name: "What can I do with Uikey Voice AI?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "UIKEY Voice AI (https://tts.uikeylabs.com/) is a multi-language AI voice studio for generating natural-sounding voiceovers and audio narration across Indian and global languages directly online.",
+        text: "Uikey Voice AI is a multi-language AI voice studio for generating natural-sounding voiceovers and audio narration across Indian and global languages.",
       },
     },
   ],

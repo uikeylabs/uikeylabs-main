@@ -6,7 +6,7 @@ import { sanitizeString } from "@/lib/security";
 
 const testCheckoutSchema = z.object({
   gateway: z.enum(["razorpay_test", "paypal_sandbox"]),
-  tierKey: z.enum(["kit", "starter", "growth", "pro"]),
+  tierKey: z.enum(["sub-starter", "sub-pro", "sub-business", "kit", "starter", "growth", "pro"]),
   currency: z.enum(["INR", "USD"]),
   businessName: z
     .string()
@@ -16,6 +16,9 @@ const testCheckoutSchema = z.object({
 });
 
 const AMOUNTS: Record<string, { INR: number; USD: number }> = {
+  "sub-starter": { INR: 199, USD: 3 },
+  "sub-pro": { INR: 499, USD: 7 },
+  "sub-business": { INR: 999, USD: 12 },
   kit: { INR: 1999, USD: 49 },
   starter: { INR: 2499, USD: 75 },
   growth: { INR: 4999, USD: 150 },
