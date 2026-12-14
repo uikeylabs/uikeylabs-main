@@ -5,6 +5,14 @@ import { Printer } from "lucide-react";
 import { BUSINESS_INFO } from "@/lib/business-info";
 
 const PACKAGES = {
+  kit: {
+    title: "Digital Starter Kit",
+    price: 1999,
+    advance: 1999,
+    usd: 49,
+    advanceUsd: 49,
+    desc: "Google Business Map Pin + Hosted Mini Digital Card + Printable QR Standee PDF",
+  },
   starter: {
     title: "Starter Website Package",
     price: 4999,
@@ -106,6 +114,9 @@ export default function QuotePage() {
               onChange={(e) => setPkgKey(e.target.value as keyof typeof PACKAGES)}
               className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-3 py-2 text-sm text-[var(--text-primary)]"
             >
+              <option value="kit">
+                Digital Starter Kit — {currency === "inr" ? "₹1,999" : "$49 USD"}
+              </option>
               <option value="starter">
                 Starter — {currency === "inr" ? "₹4,999" : "$149 USD"}
               </option>

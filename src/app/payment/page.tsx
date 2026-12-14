@@ -6,8 +6,15 @@ import { BUSINESS_INFO } from "@/lib/business-info";
 
 const CHECKOUT_ITEMS: Record<
   string,
-  { label: string; total: number; advance: number; usd: string; tierKey: string }
+  { label: string; total: number; advance: number; usd: string; tierKey: "kit" | "starter" | "growth" | "pro" }
 > = {
+  kit: {
+    label: "Digital Starter Kit — ₹1,999 ($49 USD)",
+    total: 1999,
+    advance: 1999,
+    usd: "$49",
+    tierKey: "kit",
+  },
   starter: {
     label: "Starter — ₹4,999 (50% Advance: ₹2,499 / $75 USD)",
     total: 4999,
@@ -41,6 +48,32 @@ function PaymentCheckoutInner() {
   const [honeypot, setHoneypot] = useState("");
   const [loading, setLoading] = useState(false);
   const [status, setStatus] = useState<{ ok: boolean; text: string } | null>(null);
+  const [testGatewayStatus, setTestGatewayStatus] = useState<string | null>(null);
+
+  async function triggerTestCheckout(gateway: "razorpay_test" | "paypal_sandbox") {
+    setTestGatewayStatus("Creating test session...");
+    try {
+      const res = await fetch("/api/checkout/test-session", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          gateway,
+          tierKey: selected.tierKey,
+          currency: gateway === "razorpay_test" ? "INR" : "USD",
+          businessName: businessName || "Test Client Business",
+          contactEmail: contactEmail || BUSINESS_INFO.email,
+        }),
+      });
+      const data = await res.json();
+      setTestGatewayStatus(
+        res.ok
+          ? `${data.message} Session ID: ${data.sessionId}`
+          : data.error || "Test session failed"
+      );
+    } catch {
+      setTestGatewayStatus("Network error creating test session.");
+    }
+  }
 
   useEffect(() => {
     const plan = searchParams.get("plan");
@@ -147,6 +180,28 @@ function PaymentCheckoutInner() {
           >
             Open in UPI App (India)
           </a>
+
+          <div className="mt-4 grid w-full grid-cols-2 gap-2">
+            <button
+              type="button"
+              onClick={() => triggerTestCheckout("razorpay_test")}
+              className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)] py-2 text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--accent-primary)]"
+            >
+              Razorpay (Test Mode)
+            </button>
+            <button
+              type="button"
+              onClick={() => triggerTestCheckout("paypal_sandbox")}
+              className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)] py-2 text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--accent-primary)]"
+            >
+              PayPal (Sandbox)
+            </button>
+          </div>
+          {testGatewayStatus && (
+            <div className="mt-3 w-full rounded-lg border border-blue-500/30 bg-blue-500/10 px-3 py-2 text-left text-[11px] text-blue-600 dark:text-blue-300">
+              {testGatewayStatus}
+            </div>
+          )}
           <p className="mt-3 text-[11px] text-[var(--text-muted)]">
             International Clients ({selected.usd} USD): Pay via PayPal / International Cards — email{" "}
             <a href={BUSINESS_INFO.emailHref} className="font-semibold text-[var(--accent-primary)] hover:underline">

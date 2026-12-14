@@ -102,6 +102,16 @@ export default function RootLayout({
                     "@id": "https://uikeylabs.com/#organization",
                   },
                 },
+                {
+                  "@type": "Service",
+                  "@id": "https://uikeylabs.com/#service",
+                  name: "High-Speed Business Website Engineering & AI Automation",
+                  serviceType: "Web Development & AI SaaS",
+                  provider: {
+                    "@id": "https://uikeylabs.com/#organization",
+                  },
+                  areaServed: ["IN", "Global"],
+                },
               ],
             }),
           }}

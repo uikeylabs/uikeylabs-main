@@ -309,3 +309,12 @@ export const FEATURE_COMPARISON = [
   { feature: "Performance & Lead Reports", starter: "—", growth: "—", pro: "3 Months" },
   { feature: "Staging Revisions", starter: "2 Rounds", growth: "3 Rounds", pro: "Unlimited" },
 ];
+
+export const STARTER_KIT_OFFER = {
+  id: "kit" as const,
+  name: "Digital Starter Kit",
+  inrPrice: "₹1,999",
+  usdPrice: "$49",
+  summary: "Google Business Map Pin + Hosted Mini Digital Card + Printable QR Standee PDF",
+  note: "Synced with leads.uikeylabs.com entry offer • Digital delivery within 48 hours",
+};

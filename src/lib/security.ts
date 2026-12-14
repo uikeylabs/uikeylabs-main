@@ -9,6 +9,7 @@ export function sanitizeString(input: unknown, maxLength = 500): string {
     .replace(/\0/g, "")
     .replace(/<[^>]*>?/gm, "")
     .replace(/[\u0000-\u001F\u007F]/g, " ")
+    .replace(/\s+/g, " ")
     .trim()
     .slice(0, maxLength);
 }
