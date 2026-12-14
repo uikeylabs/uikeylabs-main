@@ -13,7 +13,7 @@ export function Footer() {
             showProducts ? "lg:grid-cols-4" : "lg:grid-cols-3"
           }`}
         >
-          {/* Column 1 — Legal Entity & Registered Office */}
+          {/* Column 1 — Brand & Contact */}
           <div className="space-y-3">
             <Link href="/" className="inline-flex items-center gap-2.5 text-sm font-bold">
               <BrandMark />
@@ -21,11 +21,8 @@ export function Footer() {
                 {BUSINESS_INFO.legalName}
               </span>
             </Link>
-            <p className="text-xs font-semibold text-[var(--text-primary)]">
-              Operated by {BUSINESS_INFO.legalName} | Udyam Reg: {BUSINESS_INFO.udyamNumber}
-            </p>
             <p className="text-xs leading-relaxed text-[var(--text-muted)]">
-              {BUSINESS_INFO.addressFull}
+              AI Software &amp; Web Engineering Lab • High-speed business websites &amp; privacy-first browser utilities.
             </p>
             <div className="space-y-1 pt-1 text-xs text-[var(--text-muted)]">
               <div>
@@ -148,7 +145,7 @@ export function Footer() {
             {BUSINESS_INFO.udyamNumber}
           </div>
           <div>
-            {BUSINESS_INFO.addressFooter} | Phone:{" "}
+            {BUSINESS_INFO.addressFull} | Phone:{" "}
             <a href={BUSINESS_INFO.phoneHref} className="hover:underline">
               {BUSINESS_INFO.phoneDisplay}
             </a>{" "}
