@@ -14,6 +14,7 @@ export default function ContactPage() {
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
+    if (loading) return;
     setLoading(true);
     setStatus(null);
     const waText = `Hello UIKEY LABS!%0AName: ${encodeURIComponent(fullName)}%0APhone: ${encodeURIComponent(phone)}${email ? `%0AEmail: ${encodeURIComponent(email)}` : ""}${message ? `%0AMessage: ${encodeURIComponent(message)}` : ""}`;
@@ -227,6 +228,19 @@ export default function ContactPage() {
           </form>
         </section>
       </div>
+      {status && (
+        <div
+          role="status"
+          aria-live="polite"
+          className={`fixed bottom-5 right-5 z-50 max-w-sm rounded-xl border px-4 py-3 text-xs font-semibold shadow-xl ${
+            status.ok
+              ? "border-emerald-500/40 bg-emerald-950/95 text-emerald-200"
+              : "border-red-500/40 bg-red-950/95 text-red-200"
+          }`}
+        >
+          {status.text}
+        </div>
+      )}
     </main>
   );
 }

@@ -23,6 +23,7 @@ export function ProjectInquiryModal() {
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
+    if (loading) return;
     setLoading(true);
     setStatus(null);
     try {
@@ -229,13 +230,28 @@ export function ProjectInquiryModal() {
             <button
               type="submit"
               disabled={loading}
-              className="rounded-lg bg-[var(--accent-primary)] px-5 py-2 text-xs font-semibold text-white transition-opacity hover:opacity-90 disabled:opacity-50"
+              aria-busy={loading}
+              className="rounded-lg bg-[var(--accent-primary)] px-5 py-2 text-xs font-semibold text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
             >
               {loading ? "Submitting..." : "Submit Request"}
             </button>
           </div>
         </form>
       </div>
+
+      {status && (
+        <div
+          role="status"
+          aria-live="polite"
+          className={`fixed bottom-5 right-5 z-[60] max-w-sm rounded-xl border px-4 py-3 text-xs font-semibold shadow-xl ${
+            status.ok
+              ? "border-emerald-500/40 bg-emerald-950/95 text-emerald-200"
+              : "border-red-500/40 bg-red-950/95 text-red-200"
+          }`}
+        >
+          {status.text}
+        </div>
+      )}
     </div>
   );
 }
