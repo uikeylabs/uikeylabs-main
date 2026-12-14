@@ -202,3 +202,5 @@ REVOKE ALL ON public.labs_clients FROM anon, authenticated;
 REVOKE ALL ON public.labs_inquiries FROM anon, authenticated;
 REVOKE ALL ON public.labs_project_orders FROM anon, authenticated;
 REVOKE ALL ON public.labs_payments FROM anon, authenticated;
+REVOKE ALL ON public.labs_orders FROM anon, authenticated;
+REVOKE ALL ON public.labs_webhook_events FROM anon, authenticated;
