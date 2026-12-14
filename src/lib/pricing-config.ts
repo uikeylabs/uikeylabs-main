@@ -113,7 +113,7 @@ export const PRICING_CONFIG: Record<PaymentTierId, PricingConfigItem> = {
     advanceInr: 199,
     totalUsd: 3,
     advanceUsd: 3,
-    deliveryTimeline: "Instant activation (0–15 mins)",
+    deliveryTimeline: "Within 24 hours (Available on Request)",
     serviceDescriptionInr: "UIKEY LABS SaaS Subscription – Starter Plan (1 Month)",
     serviceDescriptionUsd: "UIKEY LABS SaaS Subscription – Starter Plan (1 Month)",
     features: [
@@ -131,7 +131,7 @@ export const PRICING_CONFIG: Record<PaymentTierId, PricingConfigItem> = {
     advanceInr: 499,
     totalUsd: 7,
     advanceUsd: 7,
-    deliveryTimeline: "Instant activation (0–15 mins)",
+    deliveryTimeline: "Within 24 hours (Available on Request)",
     serviceDescriptionInr: "UIKEY LABS SaaS Subscription – Pro Plan (1 Month)",
     serviceDescriptionUsd: "UIKEY LABS SaaS Subscription – Pro Plan (1 Month)",
     features: [
@@ -149,7 +149,7 @@ export const PRICING_CONFIG: Record<PaymentTierId, PricingConfigItem> = {
     advanceInr: 999,
     totalUsd: 12,
     advanceUsd: 12,
-    deliveryTimeline: "Instant activation (0–15 mins)",
+    deliveryTimeline: "Within 24 hours (Available on Request)",
     serviceDescriptionInr: "UIKEY LABS SaaS Subscription – Business Suite (1 Month)",
     serviceDescriptionUsd: "UIKEY LABS SaaS Subscription – Business Suite (1 Month)",
     features: [

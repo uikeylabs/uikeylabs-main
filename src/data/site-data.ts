@@ -99,7 +99,7 @@ export const SOFTWARE_PLANS: SoftwareSubscriptionPlan[] = [
       "1,000 monthly utility & automation credits",
       "Access to Uikey PDF Suite & QR tools",
       "Standard email support (support@uikeylabs.com)",
-      "Instant digital activation (0–15 mins)",
+      "Onboarding within 24 hours (Available on Request)",
     ],
   },
   {
@@ -108,13 +108,13 @@ export const SOFTWARE_PLANS: SoftwareSubscriptionPlan[] = [
     priceInr: "₹499",
     period: "/mo",
     usdPrice: "$7",
-    summary: "For growing teams using DMFlow, UikeyLeads & Voice AI.",
+    summary: "For growing teams using DMFlow, UikeyLeads & Voice AI (Available on Request).",
     recommended: true,
     features: [
       "5,000 monthly AI & automation credits",
       "DMFlow, UikeyLeads & Uikey Voice AI access",
       "Priority email & phone support",
-      "Instant digital activation (0–15 mins)",
+      "Onboarding within 24 hours (Available on Request)",
     ],
   },
   {
