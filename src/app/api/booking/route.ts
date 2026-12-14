@@ -81,10 +81,18 @@ export async function POST(req: Request) {
       ? rawBody.tier.trim()
       : data.packageTier;
   const resolvedTierId = resolveTier(rawTier);
-  const packageName =
-    (typeof rawBody.packageName === "string" && rawBody.packageName.trim()) ||
-    PRICING_CONFIG[resolvedTierId]?.name ||
-    "Growth Website Package";
+  const PACKAGE_NAME_CANDIDATES: Record<string, string[]> = {
+    starter: ["Starter", "starter", "Starter Website Package"],
+    growth: ["Growth", "growth", "Growth Website Package"],
+    pro: ["Pro + Local SEO", "Pro", "Scale", "pro", "Pro + Local SEO Website Package"],
+    kit: ["Digital Starter Kit", "kit", "Starter"],
+    custom: ["Custom", "custom", "Growth"],
+  };
+  const packageNameCandidates =
+    PACKAGE_NAME_CANDIDATES[data.packageTier] ||
+    PACKAGE_NAME_CANDIDATES[resolvedTierId] || ["Growth", "growth"];
+  let candidateIdx = 0;
+  const packageName = packageNameCandidates[0];
   const encryptedNotes = encryptMetadata({
     notes: data.notes || "",
     contactEmail: data.contactEmail || null,
@@ -144,6 +152,15 @@ export async function POST(req: Request) {
         orderErr.message?.match(/column "([^"]+)" of relation/i);
       if (missingMatch?.[1] && missingMatch[1] in insertPayload) {
         delete insertPayload[missingMatch[1]];
+        continue;
+      }
+
+      if (
+        orderErr.message?.includes("labs_project_orders_package_name_check") &&
+        candidateIdx + 1 < packageNameCandidates.length
+      ) {
+        candidateIdx += 1;
+        insertPayload.package_name = packageNameCandidates[candidateIdx];
         continue;
       }
       break;
