@@ -49,6 +49,7 @@ export const inquirySchema = z.object({
 });
 
 export const bookingSchema = z.object({
+  clientName: sanitizedText(2, 100),
   businessName: sanitizedText(2, 120),
   contactPhone: z
     .string()
@@ -56,7 +57,7 @@ export const bookingSchema = z.object({
     .refine((v) => /^[+]?[0-9]{10,15}$/.test(v), {
       message: "Enter a valid 10-digit mobile number",
     }),
-  contactEmail: z.string().trim().email().max(120).optional().or(z.literal("")),
+  contactEmail: z.string().trim().email("Valid email is required").max(120),
   packageTier: z.enum(["starter", "growth", "pro", "kit", "custom"]),
   milestone: z.enum(["advance_50", "final_50", "full", "kit"]),
   amountInr: z.number().int().min(499).max(500000),

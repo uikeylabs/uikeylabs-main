@@ -379,6 +379,25 @@ function PaymentCheckoutInner() {
 
   async function handleUpiFallbackSubmit(e: React.FormEvent) {
     e.preventDefault();
+    const resolvedName =
+      name.trim() || user?.name?.trim() || (email.trim() ? email.trim().split("@")[0] : "");
+    if (resolvedName.length < 2) {
+      setUpiStatus({ ok: false, text: "Please enter your Full Name above before submitting UTR." });
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+      setUpiStatus({ ok: false, text: "Please enter a valid Email Address above before submitting UTR." });
+      return;
+    }
+    if (!/^[+\d\s()-]{8,20}$/.test(phone.trim())) {
+      setUpiStatus({ ok: false, text: "Please enter a valid Phone / WhatsApp number above before submitting UTR." });
+      return;
+    }
+    if (businessName.trim().length < 2) {
+      setUpiStatus({ ok: false, text: "Please enter your Business Name above before submitting UTR." });
+      return;
+    }
+
     setLoading(true);
     setUpiStatus(null);
     try {
@@ -386,9 +405,10 @@ function PaymentCheckoutInner() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          businessName,
-          contactPhone: phone,
-          contactEmail: email,
+          clientName: resolvedName,
+          businessName: businessName.trim(),
+          contactPhone: phone.trim(),
+          contactEmail: email.trim(),
           packageTier: tier.startsWith("sub-") ? "custom" : tier,
           milestone: tier.startsWith("sub-") ? "full" : tier === "kit" ? "kit" : "advance_50",
           amountInr: PRICING_CONFIG[tier].advanceInr,

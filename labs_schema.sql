@@ -45,6 +45,7 @@ CREATE TABLE IF NOT EXISTS public.labs_project_orders (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   client_id UUID REFERENCES public.labs_clients(id) ON DELETE SET NULL,
   order_code TEXT UNIQUE NOT NULL,
+  client_name TEXT NOT NULL DEFAULT 'Client',
   business_name TEXT NOT NULL,
   contact_phone TEXT NOT NULL,
   contact_email TEXT,
@@ -107,6 +108,7 @@ ALTER TABLE public.labs_inquiries
 ALTER TABLE public.labs_project_orders
   ADD COLUMN IF NOT EXISTS client_id UUID,
   ADD COLUMN IF NOT EXISTS order_code TEXT,
+  ADD COLUMN IF NOT EXISTS client_name TEXT,
   ADD COLUMN IF NOT EXISTS business_name TEXT,
   ADD COLUMN IF NOT EXISTS contact_phone TEXT,
   ADD COLUMN IF NOT EXISTS contact_email TEXT,

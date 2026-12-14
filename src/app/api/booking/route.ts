@@ -25,14 +25,25 @@ export async function POST(req: Request) {
     );
   }
 
-  let rawBody: unknown;
+  let rawBody: Record<string, unknown>;
   try {
-    rawBody = await req.json();
+    rawBody = (await req.json()) as Record<string, unknown>;
   } catch {
     return NextResponse.json({ ok: false, error: "Invalid JSON payload" }, { status: 400 });
   }
 
-  const parsed = bookingSchema.safeParse(rawBody);
+  const normalizedEmail =
+    typeof rawBody.contactEmail === "string" ? rawBody.contactEmail.trim() : "";
+  const rawClientName =
+    (typeof rawBody.clientName === "string" && rawBody.clientName.trim()) ||
+    (typeof rawBody.fullName === "string" && rawBody.fullName.trim()) ||
+    (typeof rawBody.name === "string" && rawBody.name.trim()) ||
+    (normalizedEmail ? normalizedEmail.split("@")[0] : "");
+
+  const parsed = bookingSchema.safeParse({
+    ...rawBody,
+    clientName: rawClientName,
+  });
   if (!parsed.success) {
     return NextResponse.json(
       { ok: false, error: parsed.error.issues[0]?.message || "Validation failed" },
@@ -55,9 +66,10 @@ export async function POST(req: Request) {
       .from("labs_project_orders")
       .insert({
         order_code: orderCode,
+        client_name: data.clientName,
         business_name: data.businessName,
         contact_phone: data.contactPhone,
-        contact_email: data.contactEmail || null,
+        contact_email: data.contactEmail,
         package_tier: data.packageTier,
         total_inr: totalInr,
         advance_inr: data.amountInr,
