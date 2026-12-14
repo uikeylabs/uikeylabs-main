@@ -6,6 +6,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { CheckCircle2, Lock, ShieldCheck } from "lucide-react";
 import { useApp } from "@/context/AppContext";
 import { BUSINESS_INFO } from "@/lib/business-info";
+import { startGoogleOAuth } from "@/lib/supabase-browser";
 import {
   getPayableAmount,
   PaymentCurrency,
@@ -481,10 +482,14 @@ function PaymentCheckoutInner() {
                 </button>
               </div>
             ) : (
-              <a
-                href={`/api/auth/google?next=${encodeURIComponent(
-                  `/payment?tier=${tier}&currency=${currency.toLowerCase()}`
-                )}`}
+              <button
+                type="button"
+                onClick={async () => {
+                  const err = await startGoogleOAuth(
+                    `/payment?tier=${tier}&currency=${currency.toLowerCase()}`
+                  );
+                  if (err) setErrorMsg(err);
+                }}
                 className="inline-flex items-center gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-3 py-1.5 text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--accent-primary)]"
               >
                 <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" aria-hidden="true">
@@ -494,7 +499,7 @@ function PaymentCheckoutInner() {
                   <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z" />
                 </svg>
                 Continue with Google
-              </a>
+              </button>
             )}
           </div>
           {!user && (

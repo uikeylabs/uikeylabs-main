@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { X } from "lucide-react";
 import { useApp } from "@/context/AppContext";
+import { startGoogleOAuth } from "@/lib/supabase-browser";
 
 export function ProjectInquiryModal() {
   const { projectModalOpen, setProjectModalOpen, selectedPackage } = useApp();
@@ -300,8 +301,12 @@ export function AuthModal() {
         </div>
 
         <div className="mt-5">
-          <a
-            href="/api/auth/google?next=/portal"
+          <button
+            type="button"
+            onClick={async () => {
+              const err = await startGoogleOAuth("/portal");
+              if (err) setError(err);
+            }}
             className="flex w-full items-center justify-center gap-2.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] py-2.5 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--accent-primary)]"
           >
             <svg className="h-4 w-4" viewBox="0 0 24 24" aria-hidden="true">
@@ -311,7 +316,7 @@ export function AuthModal() {
               <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z" />
             </svg>
             {mode === "register" ? "Sign up with Google" : "Continue with Google"}
-          </a>
+          </button>
           <div className="my-4 flex items-center gap-3 text-[11px] text-[var(--text-muted)]">
             <div className="h-px flex-1 bg-[var(--border-subtle)]" />
             <span>OR</span>

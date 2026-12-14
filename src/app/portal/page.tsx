@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { FileText } from "lucide-react";
 import { useApp } from "@/context/AppContext";
+import { startGoogleOAuth } from "@/lib/supabase-browser";
 
 interface PortalOrder {
   id: string;
@@ -74,8 +75,12 @@ export default function PortalPage() {
             </div>
           )}
           <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
-            <a
-              href="/api/auth/google?next=/portal"
+            <button
+              type="button"
+              onClick={async () => {
+                const err = await startGoogleOAuth("/portal");
+                if (err) setAuthError(err);
+              }}
               className="inline-flex items-center gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-5 py-2.5 text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--accent-primary)]"
             >
               <svg className="h-4 w-4" viewBox="0 0 24 24" aria-hidden="true">
@@ -85,7 +90,7 @@ export default function PortalPage() {
                 <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z" />
               </svg>
               Continue with Google
-            </a>
+            </button>
             <button
               type="button"
               onClick={() => setAuthModalOpen(true)}
