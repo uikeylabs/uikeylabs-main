@@ -32,15 +32,23 @@ export default function TermsPage() {
 
         <section className="corporate-card rounded-2xl p-6">
           <h2 className="text-base font-bold text-[var(--text-primary)]">
-            2. User Accounts &amp; Subscription Renewals
+            2. Services, Delivery Timeline &amp; Payment Terms (50% Advance)
           </h2>
-          <p className="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">
-            You are responsible for maintaining the confidentiality of your account credentials and all activity under your account. Recurring SaaS subscriptions renew automatically at the end of each billing cycle unless cancelled prior to the renewal date from your account dashboard or by emailing{" "}
-            <a href={BUSINESS_INFO.emailHref} className="font-semibold text-[var(--accent-primary)] hover:underline">
-              {BUSINESS_INFO.email}
-            </a>
-            .
-          </p>
+          <ul className="mt-2 list-disc space-y-2 pl-5 text-sm leading-relaxed text-[var(--text-muted)]">
+            <li>
+              <strong>Service Description:</strong> UIKEY LABS provides custom responsive website engineering, Local SEO setup, digital business utilities, and cloud SaaS automation subscriptions.
+            </li>
+            <li>
+              <strong>Delivery Timeline:</strong> SaaS subscriptions activate within <strong>0–15 minutes</strong>. Digital Starter Kits deliver within <strong>48 hours</strong>. Custom website packages deliver within <strong>3–4 business days</strong> (Starter), <strong>5–7 business days</strong> (Growth), and <strong>7–10 business days</strong> (Pro + Local SEO).
+            </li>
+            <li>
+              <strong>Payment Terms:</strong> Custom website projects require a <strong>50% booking advance</strong> upfront (via Razorpay INR or PayPal USD) and the remaining 50% upon staging preview approval prior to final handover. Monthly SaaS plans are billed 100% upfront and renew until cancelled via{" "}
+              <a href={BUSINESS_INFO.emailHref} className="font-semibold text-[var(--accent-primary)] hover:underline">
+                {BUSINESS_INFO.email}
+              </a>
+              .
+            </li>
+          </ul>
         </section>
 
         <section className="corporate-card rounded-2xl p-6">

@@ -138,7 +138,7 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/refund" className="hover:text-[var(--text-primary)]">
+                <Link href="/refund-policy" className="hover:text-[var(--text-primary)]">
                   Refund Policy
                 </Link>
               </li>
@@ -167,9 +167,23 @@ export function Footer() {
               {BUSINESS_INFO.email}
             </a>
           </div>
-          <div className="flex flex-col justify-between gap-2 pt-2 sm:flex-row sm:items-center">
+          <div className="flex flex-col justify-between gap-3 pt-2 sm:flex-row sm:items-center">
             <span>© 2026 {BUSINESS_INFO.legalName}. All rights reserved.</span>
-            <span>Secure Domestic &amp; International Payments powered by Razorpay &amp; PayPal</span>
+            <div className="flex flex-wrap items-center gap-2">
+              <span>Payments by</span>
+              <span className="inline-flex items-center gap-1 rounded border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-2 py-0.5 text-[11px] font-bold text-[#072654] dark:text-sky-400">
+                <svg className="h-3 w-3" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M14.5 2L6 14h5.5L9.5 22L19 10h-5.5L14.5 2z" />
+                </svg>
+                Razorpay
+              </span>
+              <span className="inline-flex items-center gap-1 rounded border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-2 py-0.5 text-[11px] font-bold text-[#003087] dark:text-blue-400">
+                <svg className="h-3 w-3" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M7.5 21H4.2a.6.6 0 01-.59-.7L6.3 4.2a.8.8 0 01.79-.67h6.1c3.1 0 5.1 1.5 4.5 4.6-.5 2.7-2.5 4.3-5.4 4.3H9.7l-1.1 5.9a.6.6 0 01-.59.47z" />
+                </svg>
+                PayPal
+              </span>
+            </div>
           </div>
         </div>
       </div>

@@ -1,0 +1,154 @@
+export type PaymentTierId =
+  | "starter"
+  | "growth"
+  | "pro"
+  | "kit"
+  | "sub-starter"
+  | "sub-pro"
+  | "sub-business";
+
+export type PaymentCurrency = "INR" | "USD";
+
+export interface PricingConfigItem {
+  id: PaymentTierId;
+  name: string;
+  category: "website" | "kit" | "subscription";
+  billingType: "advance_50" | "full_onetime" | "monthly_subscription";
+  totalInr: number;
+  advanceInr: number;
+  totalUsd: number;
+  advanceUsd: number;
+  deliveryTimeline: string;
+  serviceDescriptionInr: string;
+  serviceDescriptionUsd: string;
+}
+
+/**
+ * Single source of truth for server-side payment amount calculation.
+ * Client-submitted amounts are NEVER trusted.
+ */
+export const PRICING_CONFIG: Record<PaymentTierId, PricingConfigItem> = {
+  starter: {
+    id: "starter",
+    name: "Starter Website Package",
+    category: "website",
+    billingType: "advance_50",
+    totalInr: 4999,
+    advanceInr: 2499,
+    totalUsd: 149,
+    advanceUsd: 75,
+    deliveryTimeline: "3–4 business days",
+    serviceDescriptionInr: "Website Development – Starter Package, 50% advance",
+    serviceDescriptionUsd: "Website Development – Starter Package, 50% advance",
+  },
+  growth: {
+    id: "growth",
+    name: "Growth Website Package",
+    category: "website",
+    billingType: "advance_50",
+    totalInr: 9999,
+    advanceInr: 4999,
+    totalUsd: 299,
+    advanceUsd: 150,
+    deliveryTimeline: "5–7 business days",
+    serviceDescriptionInr: "Website Development – Growth Package, 50% advance",
+    serviceDescriptionUsd: "Website Development – Growth Package, 50% advance",
+  },
+  pro: {
+    id: "pro",
+    name: "Pro + Local SEO Website Package",
+    category: "website",
+    billingType: "advance_50",
+    totalInr: 14999,
+    advanceInr: 7499,
+    totalUsd: 499,
+    advanceUsd: 250,
+    deliveryTimeline: "7–10 business days",
+    serviceDescriptionInr: "Website Development – Pro + Local SEO Package, 50% advance",
+    serviceDescriptionUsd: "Website Development – Pro + Local SEO Package, 50% advance",
+  },
+  kit: {
+    id: "kit",
+    name: "Digital Starter Kit",
+    category: "kit",
+    billingType: "full_onetime",
+    totalInr: 1999,
+    advanceInr: 1999,
+    totalUsd: 49,
+    advanceUsd: 49,
+    deliveryTimeline: "Within 48 hours",
+    serviceDescriptionInr: "Digital Starter Kit – Map Pin, Mini Web Card & QR Standee PDF",
+    serviceDescriptionUsd: "Digital Starter Kit – Map Pin, Mini Web Card & QR Standee PDF",
+  },
+  "sub-starter": {
+    id: "sub-starter",
+    name: "Starter Software Plan (Monthly)",
+    category: "subscription",
+    billingType: "monthly_subscription",
+    totalInr: 199,
+    advanceInr: 199,
+    totalUsd: 3,
+    advanceUsd: 3,
+    deliveryTimeline: "Instant activation (0–15 mins)",
+    serviceDescriptionInr: "UIKEY LABS SaaS Subscription – Starter Plan (1 Month)",
+    serviceDescriptionUsd: "UIKEY LABS SaaS Subscription – Starter Plan (1 Month)",
+  },
+  "sub-pro": {
+    id: "sub-pro",
+    name: "Pro Software Plan (Monthly)",
+    category: "subscription",
+    billingType: "monthly_subscription",
+    totalInr: 499,
+    advanceInr: 499,
+    totalUsd: 7,
+    advanceUsd: 7,
+    deliveryTimeline: "Instant activation (0–15 mins)",
+    serviceDescriptionInr: "UIKEY LABS SaaS Subscription – Pro Plan (1 Month)",
+    serviceDescriptionUsd: "UIKEY LABS SaaS Subscription – Pro Plan (1 Month)",
+  },
+  "sub-business": {
+    id: "sub-business",
+    name: "Business Suite Plan (Monthly)",
+    category: "subscription",
+    billingType: "monthly_subscription",
+    totalInr: 999,
+    advanceInr: 999,
+    totalUsd: 12,
+    advanceUsd: 12,
+    deliveryTimeline: "Instant activation (0–15 mins)",
+    serviceDescriptionInr: "UIKEY LABS SaaS Subscription – Business Suite (1 Month)",
+    serviceDescriptionUsd: "UIKEY LABS SaaS Subscription – Business Suite (1 Month)",
+  },
+};
+
+export function resolveTier(rawTier?: string | null): PaymentTierId {
+  const key = (rawTier || "").toLowerCase().trim() as PaymentTierId;
+  if (key && key in PRICING_CONFIG) {
+    return key;
+  }
+  return "growth";
+}
+
+export function resolveCurrency(rawCurrency?: string | null): PaymentCurrency {
+  return (rawCurrency || "").toUpperCase().trim() === "USD" ? "USD" : "INR";
+}
+
+export function getPayableAmount(tier: PaymentTierId, currency: PaymentCurrency): {
+  amount: number;
+  amountSubunits: number; // paise for INR, cents for USD
+  totalAmount: number;
+  description: string;
+} {
+  const item = PRICING_CONFIG[tier];
+  const amount = currency === "USD" ? item.advanceUsd : item.advanceInr;
+  const totalAmount = currency === "USD" ? item.totalUsd : item.totalInr;
+  const description =
+    currency === "USD" ? item.serviceDescriptionUsd : item.serviceDescriptionInr;
+
+  return {
+    amount,
+    amountSubunits: Math.round(amount * 100),
+    totalAmount,
+    description,
+  };
+}

@@ -44,19 +44,25 @@ export default function RefundPolicyPage() {
 
         <section className="corporate-card rounded-2xl p-6">
           <h2 className="text-base font-bold text-[var(--text-primary)]">
-            3. Refund Eligibility &amp; 5–7 Business Day Timeline
+            3. Advance Refund Eligibility, Non-Refundable Cases &amp; Timeline
           </h2>
-          <p className="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">
-            If a payment is deducted without service activation, or if a valid refund is requested within{" "}
-            <strong>7 days</strong> of initial purchase with minimal or no usage, the full amount will be refunded back to the original payment source (via Razorpay or PayPal) within{" "}
-            <strong>5–7 business days</strong>.
-          </p>
+          <ul className="mt-2 list-disc space-y-2 pl-5 text-sm leading-relaxed text-[var(--text-muted)]">
+            <li>
+              <strong>When Advance is Refundable:</strong> 100% of the booking advance is refundable if (a) a payment is deducted without order activation, (b) UIKEY LABS is unable to initiate your project within 48 hours of kickoff, or (c) you request cancellation within <strong>7 days</strong> of purchase before design/development work or SaaS credit consumption has commenced.
+            </li>
+            <li>
+              <strong>When Advance is Non-Refundable:</strong> Once custom website design, development, domain/hosting provisioning, or staging preview delivery has begun (or SaaS AI credits have been substantially used), the 50% project advance is non-refundable as engineering resources are already allocated.
+            </li>
+            <li>
+              <strong>Refund Timeline &amp; Method:</strong> Approved refunds are processed within <strong>5–7 business days</strong> and credited strictly back to your <strong>original payment method</strong> (via Razorpay for INR UPI/Card/Netbanking or PayPal for USD payments).
+            </li>
+          </ul>
           <p className="mt-3 text-xs text-[var(--text-muted)]">
             To request a refund, email{" "}
             <a href={BUSINESS_INFO.emailHref} className="font-semibold text-[var(--accent-primary)] hover:underline">
               {BUSINESS_INFO.email}
             </a>{" "}
-            with your payment transaction ID or call{" "}
+            with your Order Code and payment ID, or call{" "}
             <a href={BUSINESS_INFO.phoneHref} className="font-semibold text-[var(--accent-primary)] hover:underline">
               {BUSINESS_INFO.phoneDisplay}
             </a>

@@ -149,6 +149,50 @@ ALTER TABLE public.labs_inquiries FORCE ROW LEVEL SECURITY;
 ALTER TABLE public.labs_project_orders FORCE ROW LEVEL SECURITY;
 ALTER TABLE public.labs_payments FORCE ROW LEVEL SECURITY;
 
+-- 5. Gateway Checkout Orders Table (Razorpay INR & PayPal USD)
+CREATE TABLE IF NOT EXISTS public.labs_orders (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  order_code TEXT UNIQUE NOT NULL,
+  tier TEXT NOT NULL,
+  currency TEXT NOT NULL CHECK (currency IN ('INR', 'USD')),
+  amount NUMERIC(12, 2) NOT NULL CHECK (amount > 0),
+  gateway TEXT NOT NULL CHECK (gateway IN ('razorpay', 'paypal', 'upi')),
+  gateway_order_id TEXT,
+  gateway_payment_id TEXT,
+  status TEXT NOT NULL DEFAULT 'created' CHECK (status IN ('created', 'paid', 'failed', 'refunded')),
+  customer_name TEXT NOT NULL,
+  customer_email TEXT NOT NULL,
+  customer_phone TEXT NOT NULL,
+  business_name TEXT NOT NULL,
+  service_description TEXT NOT NULL,
+  encrypted_metadata TEXT,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  paid_at TIMESTAMPTZ
+);
+
+-- 6. Idempotent Webhook Events Log
+CREATE TABLE IF NOT EXISTS public.labs_webhook_events (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  gateway TEXT NOT NULL CHECK (gateway IN ('razorpay', 'paypal')),
+  event_id TEXT NOT NULL,
+  event_type TEXT NOT NULL,
+  gateway_order_id TEXT,
+  gateway_payment_id TEXT,
+  processed_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  UNIQUE (gateway, event_id)
+);
+
+CREATE INDEX IF NOT EXISTS idx_labs_orders_order_code ON public.labs_orders(order_code);
+CREATE INDEX IF NOT EXISTS idx_labs_orders_gateway_order_id ON public.labs_orders(gateway_order_id);
+CREATE INDEX IF NOT EXISTS idx_labs_orders_customer_email ON public.labs_orders(customer_email);
+CREATE INDEX IF NOT EXISTS idx_labs_webhook_events_lookup ON public.labs_webhook_events(gateway, event_id);
+
+ALTER TABLE public.labs_orders ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.labs_webhook_events ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.labs_orders FORCE ROW LEVEL SECURITY;
+ALTER TABLE public.labs_webhook_events FORCE ROW LEVEL SECURITY;
+
 -- Revoke all default privileges from anon and authenticated roles
 REVOKE ALL ON public.labs_clients FROM anon, authenticated;
 REVOKE ALL ON public.labs_inquiries FROM anon, authenticated;

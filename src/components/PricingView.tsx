@@ -19,7 +19,7 @@ export function PricingView() {
           Pricing &amp; Packages ({region === "inr" ? "India INR" : "International USD"})
         </h1>
         <p className="mt-3 text-sm leading-relaxed text-[var(--text-muted)]">
-          All plans under UIKEY LABS are digital services delivered online upon payment confirmation. No physical goods are shipped.
+          All plans under UIKEY LABS are digital services delivered online upon payment confirmation. No physical goods are shipped and there are <strong>no hidden charges</strong> — final total and 50% booking advance are shown upfront.
         </p>
 
         {/* Region / Currency Toggle */}

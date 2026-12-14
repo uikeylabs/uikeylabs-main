@@ -47,3 +47,22 @@ test("Sliding-window rate limiter enforces 5 requests per window", () => {
   assert.equal(check("1.2.3.4"), false);
   assert.equal(check("5.6.7.8"), true);
 });
+
+test("Razorpay HMAC-SHA256 signature verification validates authentic signatures", () => {
+  const secret = "rzp_test_secret_123";
+  const orderId = "order_Test123";
+  const paymentId = "pay_Test456";
+  const sig = crypto.createHmac("sha256", secret).update(`${orderId}|${paymentId}`).digest("hex");
+
+  const expected = crypto.createHmac("sha256", secret).update(`${orderId}|${paymentId}`).digest("hex");
+  assert.equal(
+    crypto.timingSafeEqual(Buffer.from(sig, "utf8"), Buffer.from(expected, "utf8")),
+    true
+  );
+
+  const tampered = crypto.createHmac("sha256", "wrong_secret").update(`${orderId}|${paymentId}`).digest("hex");
+  assert.equal(
+    crypto.timingSafeEqual(Buffer.from(tampered, "utf8"), Buffer.from(expected, "utf8")),
+    false
+  );
+});

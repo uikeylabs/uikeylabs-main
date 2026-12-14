@@ -1,75 +1,324 @@
 "use client";
 
-import React, { Suspense, useEffect, useState } from "react";
-import { useSearchParams } from "next/navigation";
+import React, { Suspense, useEffect, useMemo, useRef, useState } from "react";
+import Link from "next/link";
+import { useRouter, useSearchParams } from "next/navigation";
+import { CheckCircle2, Lock, ShieldCheck } from "lucide-react";
 import { BUSINESS_INFO } from "@/lib/business-info";
+import {
+  getPayableAmount,
+  PaymentCurrency,
+  PaymentTierId,
+  PRICING_CONFIG,
+  resolveCurrency,
+  resolveTier,
+} from "@/lib/pricing-config";
 
-const CHECKOUT_ITEMS: Record<
-  string,
-  { label: string; total: number; advance: number; usd: string; tierKey: "sub-starter" | "sub-pro" | "sub-business" | "kit" | "starter" | "growth" | "pro" }
-> = {
-  "sub-starter": {
-    label: "Starter Plan — ₹199/mo ($3 USD)",
-    total: 199,
-    advance: 199,
-    usd: "$3",
-    tierKey: "sub-starter",
-  },
-  "sub-pro": {
-    label: "Pro Plan — ₹499/mo ($7 USD)",
-    total: 499,
-    advance: 499,
-    usd: "$7",
-    tierKey: "sub-pro",
-  },
-  "sub-business": {
-    label: "Business Suite — ₹999/mo ($12 USD)",
-    total: 999,
-    advance: 999,
-    usd: "$12",
-    tierKey: "sub-business",
-  },
-  kit: {
-    label: "Digital Starter Kit — ₹1,999 ($49 USD)",
-    total: 1999,
-    advance: 1999,
-    usd: "$49",
-    tierKey: "kit",
-  },
-  starter: {
-    label: "Starter — ₹4,999 (50% Advance: ₹2,499 / $75 USD)",
-    total: 4999,
-    advance: 2499,
-    usd: "$75",
-    tierKey: "starter",
-  },
-  growth: {
-    label: "Growth (Recommended) — ₹9,999 (50% Advance: ₹4,999 / $150 USD)",
-    total: 9999,
-    advance: 4999,
-    usd: "$150",
-    tierKey: "growth",
-  },
-  pro: {
-    label: "Pro + Local SEO — ₹14,999 (50% Advance: ₹7,499 / $250 USD)",
-    total: 14999,
-    advance: 7499,
-    usd: "$250",
-    tierKey: "pro",
-  },
-};
+declare global {
+  interface Window {
+    Razorpay?: new (options: Record<string, unknown>) => {
+      open: () => void;
+      on: (event: string, cb: (resp: { error?: { description?: string } }) => void) => void;
+    };
+    paypal?: {
+      Buttons: (options: Record<string, unknown>) => {
+        render: (container: HTMLElement) => Promise<void>;
+      };
+    };
+  }
+}
+
+function loadScript(src: string, id: string): Promise<boolean> {
+  return new Promise((resolve) => {
+    if (document.getElementById(id)) {
+      resolve(true);
+      return;
+    }
+    const script = document.createElement("script");
+    script.id = id;
+    script.src = src;
+    script.async = true;
+    script.onload = () => resolve(true);
+    script.onerror = () => resolve(false);
+    document.body.appendChild(script);
+  });
+}
 
 function PaymentCheckoutInner() {
   const searchParams = useSearchParams();
-  const [selectedKey, setSelectedKey] = useState("growth");
+  const router = useRouter();
+
+  const [tier, setTier] = useState<PaymentTierId>("growth");
+  const [currency, setCurrency] = useState<PaymentCurrency>("INR");
+
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
   const [businessName, setBusinessName] = useState("");
-  const [contactPhone, setContactPhone] = useState("");
-  const [contactEmail, setContactEmail] = useState("");
-  const [utrReference, setUtrReference] = useState("");
+  const [consent, setConsent] = useState(false);
   const [honeypot, setHoneypot] = useState("");
+
   const [loading, setLoading] = useState(false);
-  const [status, setStatus] = useState<{ ok: boolean; text: string } | null>(null);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [gatewayConfig, setGatewayConfig] = useState<{
+    razorpayConfigured: boolean;
+    paypalConfigured: boolean;
+    paypalClientId: string | null;
+    paypalEnv: string;
+  } | null>(null);
+
+  // Optional Direct UPI fallback state
+  const [showUpiFallback, setShowUpiFallback] = useState(false);
+  const [utrReference, setUtrReference] = useState("");
+  const [upiStatus, setUpiStatus] = useState<{ ok: boolean; text: string } | null>(null);
   const [testGatewayStatus, setTestGatewayStatus] = useState<string | null>(null);
+
+  const paypalContainerRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    const rawTier = searchParams.get("tier") || searchParams.get("plan");
+    const rawCurrency = searchParams.get("currency");
+    if (rawTier) setTier(resolveTier(rawTier));
+    if (rawCurrency) setCurrency(resolveCurrency(rawCurrency));
+  }, [searchParams]);
+
+  useEffect(() => {
+    fetch("/api/payments/paypal/config")
+      .then((r) => r.json())
+      .then((data) => {
+        if (data?.ok) {
+          setGatewayConfig({
+            razorpayConfigured: Boolean(data.razorpay?.configured),
+            paypalConfigured: Boolean(data.paypal?.configured),
+            paypalClientId: data.paypal?.clientId || null,
+            paypalEnv: data.paypal?.env || "sandbox",
+          });
+        }
+      })
+      .catch(() => {});
+  }, []);
+
+  const tierInfo = PRICING_CONFIG[tier];
+  const payable = useMemo(() => getPayableAmount(tier, currency), [tier, currency]);
+
+  const isFormValid = useMemo(() => {
+    return (
+      name.trim().length >= 2 &&
+      /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()) &&
+      /^[+\d\s()-]{8,20}$/.test(phone.trim()) &&
+      businessName.trim().length >= 2 &&
+      consent
+    );
+  }, [name, email, phone, businessName, consent]);
+
+  // Render PayPal JS SDK Buttons when USD is selected & clientId is available
+  useEffect(() => {
+    if (currency !== "USD" || !gatewayConfig?.paypalConfigured || !gatewayConfig.paypalClientId) {
+      return;
+    }
+    if (!isFormValid || !paypalContainerRef.current) {
+      if (paypalContainerRef.current) paypalContainerRef.current.innerHTML = "";
+      return;
+    }
+
+    let cancelled = false;
+    const container = paypalContainerRef.current;
+    container.innerHTML = "";
+
+    loadScript(
+      `https://www.paypal.com/sdk/js?client-id=${encodeURIComponent(
+        gatewayConfig.paypalClientId
+      )}&currency=USD&intent=capture`,
+      "paypal-js-sdk"
+    ).then((loaded) => {
+      if (cancelled || !loaded || !window.paypal || !container) return;
+      window.paypal
+        .Buttons({
+          style: { layout: "vertical", color: "blue", shape: "rect", label: "paypal" },
+          createOrder: async () => {
+            setErrorMsg(null);
+            const res = await fetch("/api/payments/paypal/create-order", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                name,
+                email,
+                phone,
+                businessName,
+                tier,
+                consent,
+                companyWebsite: honeypot,
+              }),
+            });
+            const data = await res.json();
+            if (!res.ok || !data.paypalOrderId) {
+              throw new Error(data.error || "Unable to create PayPal order.");
+            }
+            return data.paypalOrderId;
+          },
+          onApprove: async (data: { orderID: string }) => {
+            setLoading(true);
+            try {
+              const res = await fetch("/api/payments/paypal/capture-order", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ paypalOrderId: data.orderID }),
+              });
+              const result = await res.json();
+              if (res.ok && result.redirectUrl) {
+                router.push(result.redirectUrl);
+              } else {
+                router.push(
+                  `/payment/failed?tier=${tier}&currency=usd&reason=${encodeURIComponent(
+                    result.error || "PayPal capture failed"
+                  )}`
+                );
+              }
+            } catch {
+              router.push(`/payment/failed?tier=${tier}&currency=usd&reason=Network+error`);
+            } finally {
+              setLoading(false);
+            }
+          },
+          onError: () => {
+            router.push(
+              `/payment/failed?tier=${tier}&currency=usd&reason=${encodeURIComponent(
+                "PayPal checkout encountered an error."
+              )}`
+            );
+          },
+          onCancel: () => {
+            setErrorMsg("PayPal payment was cancelled. You can retry anytime.");
+          },
+        })
+        .render(container)
+        .catch(() => {});
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [
+    currency,
+    gatewayConfig,
+    isFormValid,
+    name,
+    email,
+    phone,
+    businessName,
+    tier,
+    consent,
+    honeypot,
+    router,
+  ]);
+
+  async function handleRazorpayPay() {
+    if (!isFormValid) {
+      setErrorMsg("Please complete all required fields and accept the policies.");
+      return;
+    }
+    setLoading(true);
+    setErrorMsg(null);
+
+    try {
+      const createRes = await fetch("/api/payments/razorpay/create-order", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name,
+          email,
+          phone,
+          businessName,
+          tier,
+          consent,
+          companyWebsite: honeypot,
+        }),
+      });
+      const createData = await createRes.json();
+
+      if (!createRes.ok) {
+        setErrorMsg(createData.error || "Unable to start Razorpay checkout.");
+        setLoading(false);
+        return;
+      }
+
+      const sdkLoaded = await loadScript(
+        "https://checkout.razorpay.com/v1/checkout.js",
+        "razorpay-checkout-js"
+      );
+      if (!sdkLoaded || !window.Razorpay) {
+        setErrorMsg("Unable to load Razorpay Checkout. Please check your connection and retry.");
+        setLoading(false);
+        return;
+      }
+
+      const rzp = new window.Razorpay({
+        key: createData.keyId,
+        amount: createData.amountPaise,
+        currency: "INR",
+        name: BUSINESS_INFO.legalName,
+        description: createData.description,
+        order_id: createData.orderId,
+        prefill: {
+          name: name.trim(),
+          email: email.trim(),
+          contact: phone.trim(),
+        },
+        notes: {
+          order_code: createData.orderCode,
+          business_name: businessName.trim(),
+        },
+        theme: { color: "#2563EB" },
+        handler: async (response: {
+          razorpay_order_id: string;
+          razorpay_payment_id: string;
+          razorpay_signature: string;
+        }) => {
+          setLoading(true);
+          try {
+            const verifyRes = await fetch("/api/payments/razorpay/verify", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(response),
+            });
+            const verifyData = await verifyRes.json();
+            if (verifyRes.ok && verifyData.redirectUrl) {
+              router.push(verifyData.redirectUrl);
+            } else {
+              router.push(
+                `/payment/failed?tier=${tier}&currency=inr&reason=${encodeURIComponent(
+                  verifyData.error || "Signature verification failed"
+                )}`
+              );
+            }
+          } catch {
+            router.push(`/payment/failed?tier=${tier}&currency=inr&reason=Verification+network+error`);
+          } finally {
+            setLoading(false);
+          }
+        },
+        modal: {
+          ondismiss: () => {
+            setLoading(false);
+            setErrorMsg("Razorpay checkout was closed before completion. You can retry anytime.");
+          },
+        },
+      });
+
+      rzp.on("payment.failed", (resp) => {
+        setLoading(false);
+        const reason = resp?.error?.description || "Payment failed at gateway";
+        router.push(
+          `/payment/failed?tier=${tier}&currency=inr&reason=${encodeURIComponent(reason)}`
+        );
+      });
+
+      rzp.open();
+    } catch {
+      setErrorMsg("Network error starting Razorpay payment. Please try again.");
+      setLoading(false);
+    }
+  }
 
   async function triggerTestCheckout(gateway: "razorpay_test" | "paypal_sandbox") {
     setTestGatewayStatus("Creating test session...");
@@ -79,10 +328,10 @@ function PaymentCheckoutInner() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           gateway,
-          tierKey: selected.tierKey,
+          tierKey: tier,
           currency: gateway === "razorpay_test" ? "INR" : "USD",
           businessName: businessName || "Test Client Business",
-          contactEmail: contactEmail || BUSINESS_INFO.email,
+          contactEmail: email || BUSINESS_INFO.email,
         }),
       });
       const data = await res.json();
@@ -96,235 +345,444 @@ function PaymentCheckoutInner() {
     }
   }
 
-  useEffect(() => {
-    const plan = searchParams.get("plan");
-    const tier = searchParams.get("tier");
-    if (plan && CHECKOUT_ITEMS[plan]) {
-      setSelectedKey(plan);
-    } else if (tier && CHECKOUT_ITEMS[tier]) {
-      setSelectedKey(tier);
-    }
-  }, [searchParams]);
-
-  const selected = CHECKOUT_ITEMS[selectedKey] || CHECKOUT_ITEMS.growth;
-  const upiUri = `upi://pay?pa=${encodeURIComponent(BUSINESS_INFO.upiId)}&pn=${encodeURIComponent(
-    BUSINESS_INFO.legalName
-  )}&am=${selected.advance.toFixed(2)}&cu=INR`;
-  const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(
-    upiUri
-  )}`;
-
-  async function handleSubmit(e: React.FormEvent) {
+  async function handleUpiFallbackSubmit(e: React.FormEvent) {
     e.preventDefault();
     setLoading(true);
-    setStatus(null);
+    setUpiStatus(null);
     try {
       const res = await fetch("/api/booking", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           businessName,
-          contactPhone,
-          contactEmail,
-          packageTier: selected.tierKey.startsWith("sub-") ? "custom" : selected.tierKey,
-          milestone: selected.tierKey.startsWith("sub-")
-            ? "full"
-            : selectedKey === "kit"
-            ? "kit"
-            : "advance_50",
-          amountInr: selected.advance,
+          contactPhone: phone,
+          contactEmail: email,
+          packageTier: tier.startsWith("sub-") ? "custom" : tier,
+          milestone: tier.startsWith("sub-") ? "full" : tier === "kit" ? "kit" : "advance_50",
+          amountInr: PRICING_CONFIG[tier].advanceInr,
           utrReference,
           companyWebsite: honeypot,
         }),
       });
       const data = await res.json();
       if (!res.ok) {
-        setStatus({ ok: false, text: data.error || "Unable to submit UTR." });
+        setUpiStatus({ ok: false, text: data.error || "Unable to submit UTR." });
       } else {
-        setStatus({
+        setUpiStatus({
           ok: true,
           text: `${data.message} Order Code: ${data.orderCode}`,
         });
         setUtrReference("");
       }
     } catch {
-      setStatus({ ok: false, text: "Network error. Please retry." });
+      setUpiStatus({ ok: false, text: "Network error. Please retry." });
     } finally {
       setLoading(false);
     }
   }
 
+  const upiUri = `upi://pay?pa=${encodeURIComponent(BUSINESS_INFO.upiId)}&pn=${encodeURIComponent(
+    BUSINESS_INFO.legalName
+  )}&am=${PRICING_CONFIG[tier].advanceInr.toFixed(2)}&cu=INR`;
+  const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(
+    upiUri
+  )}`;
+
   return (
-    <main className="mx-auto max-w-4xl px-4 py-16 sm:px-6">
-      <div className="inline-flex items-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1 text-xs font-medium text-[var(--text-muted)]">
-        {BUSINESS_INFO.legalName} • {BUSINESS_INFO.udyamNumber}
-      </div>
-      <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-[var(--text-primary)]">
-        Checkout &amp; Payment Verification
-      </h1>
-      <p className="mt-2 text-sm text-[var(--text-muted)]">
-        Digital SaaS subscriptions and web engineering plans delivered online (0–15 mins for SaaS activation). Support:{" "}
-        <a href={BUSINESS_INFO.emailHref} className="font-semibold text-[var(--accent-primary)] hover:underline">
-          {BUSINESS_INFO.email}
-        </a>
-      </p>
-
-      <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
-        <section className="corporate-card flex flex-col items-center rounded-2xl p-6 text-center">
-          <div className="w-full text-left">
-            <label className="mb-1 block text-xs font-medium text-[var(--text-muted)]">
-              Selected Plan / Milestone
-            </label>
-            <select
-              value={selectedKey}
-              onChange={(e) => setSelectedKey(e.target.value)}
-              className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-3 py-2 text-sm text-[var(--text-primary)]"
-            >
-              {Object.entries(CHECKOUT_ITEMS).map(([k, v]) => (
-                <option key={k} value={k}>
-                  {v.label}
-                </option>
-              ))}
-            </select>
+    <main className="mx-auto max-w-5xl px-4 py-14 sm:px-6">
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <div className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1 text-xs font-medium text-[var(--text-muted)]">
+            <Lock className="h-3.5 w-3.5 text-emerald-500" />
+            {BUSINESS_INFO.legalName} • {BUSINESS_INFO.udyamNumber}
           </div>
-
-          <div className="my-6 rounded-xl border border-slate-200 bg-white p-4">
-            <img src={qrUrl} alt="Locked UPI QR" width={200} height={200} />
-          </div>
-
-          <p className="font-mono text-xs font-semibold text-[var(--text-primary)]">
-            Payable: ₹{selected.advance.toLocaleString("en-IN")} ({selected.usd} USD) • UPI: {BUSINESS_INFO.upiId}
+          <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-[var(--text-primary)]">
+            Secure Checkout
+          </h1>
+          <p className="mt-1 text-sm text-[var(--text-muted)]">
+            Pay securely via Razorpay (INR ₹) or PayPal (USD $). Amounts are verified server-side.
           </p>
-          <a
-            href={upiUri}
-            className="mt-4 inline-flex w-full items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)] py-2.5 text-xs font-semibold text-[var(--text-primary)]"
+        </div>
+
+        {/* Currency Toggle */}
+        <div
+          className="inline-flex rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-1"
+          role="group"
+          aria-label="Select Checkout Currency"
+        >
+          <button
+            type="button"
+            onClick={() => {
+              setCurrency("INR");
+              setErrorMsg(null);
+            }}
+            className={`rounded-lg px-4 py-2 text-xs font-semibold transition-colors ${
+              currency === "INR"
+                ? "bg-[var(--accent-primary)] text-white"
+                : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+            }`}
           >
-            Open in UPI App (India)
-          </a>
+            India (INR ₹) • Razorpay
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setCurrency("USD");
+              setErrorMsg(null);
+            }}
+            className={`rounded-lg px-4 py-2 text-xs font-semibold transition-colors ${
+              currency === "USD"
+                ? "bg-[var(--accent-primary)] text-white"
+                : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+            }`}
+          >
+            International (USD $) • PayPal
+          </button>
+        </div>
+      </div>
 
-          <div className="mt-4 grid w-full grid-cols-2 gap-2">
-            <button
-              type="button"
-              onClick={() => triggerTestCheckout("razorpay_test")}
-              className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)] py-2 text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--accent-primary)]"
-            >
-              Razorpay (Test Mode)
-            </button>
-            <button
-              type="button"
-              onClick={() => triggerTestCheckout("paypal_sandbox")}
-              className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)] py-2 text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--accent-primary)]"
-            >
-              PayPal (Sandbox)
-            </button>
-          </div>
-          {testGatewayStatus && (
-            <div className="mt-3 w-full rounded-lg border border-blue-500/30 bg-blue-500/10 px-3 py-2 text-left text-[11px] text-blue-600 dark:text-blue-300">
-              {testGatewayStatus}
-            </div>
-          )}
-          <p className="mt-3 text-[11px] text-[var(--text-muted)]">
-            International Clients ({selected.usd} USD): Pay via PayPal / International Cards — email{" "}
-            <a href={BUSINESS_INFO.emailHref} className="font-semibold text-[var(--accent-primary)] hover:underline">
-              {BUSINESS_INFO.email}
-            </a>{" "}
-            for instant invoice link.
-          </p>
-        </section>
-
-        <section className="corporate-card rounded-2xl p-6">
+      <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-5">
+        {/* Left: Customer & Package Form */}
+        <section className="corporate-card rounded-2xl p-6 lg:col-span-3">
           <h2 className="text-base font-bold text-[var(--text-primary)]">
-            Confirm Order &amp; Payment Reference
+            1. Billing &amp; Project Details
           </h2>
-          <form onSubmit={handleSubmit} className="mt-4 space-y-3.5">
+
+          <div className="mt-4 space-y-4">
             <input
               type="text"
               name="companyWebsite"
               value={honeypot}
               onChange={(e) => setHoneypot(e.target.value)}
+              className="hidden"
               tabIndex={-1}
               autoComplete="off"
-              aria-hidden="true"
-              className="hidden"
             />
+
             <div>
               <label className="mb-1 block text-xs font-medium text-[var(--text-muted)]">
-                Business / Account Name *
+                Select Package / Plan *
               </label>
-              <input
-                type="text"
-                required
-                value={businessName}
-                onChange={(e) => setBusinessName(e.target.value)}
-                className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-3 py-2 text-sm text-[var(--text-primary)]"
-              />
-            </div>
-            <div>
-              <label className="mb-1 block text-xs font-medium text-[var(--text-muted)]">
-                10-Digit Mobile *
-              </label>
-              <input
-                type="tel"
-                required
-                value={contactPhone}
-                onChange={(e) => setContactPhone(e.target.value)}
-                className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-3 py-2 text-sm text-[var(--text-primary)]"
-              />
-            </div>
-            <div>
-              <label className="mb-1 block text-xs font-medium text-[var(--text-muted)]">
-                Email (For Invoice &amp; Activation)
-              </label>
-              <input
-                type="email"
-                value={contactEmail}
-                onChange={(e) => setContactEmail(e.target.value)}
-                className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-3 py-2 text-sm text-[var(--text-primary)]"
-              />
-            </div>
-            <div>
-              <label className="mb-1 block text-xs font-medium text-[var(--text-muted)]">
-                UPI UTR / Transaction Reference *
-              </label>
-              <input
-                type="text"
-                required
-                value={utrReference}
-                onChange={(e) => setUtrReference(e.target.value)}
-                placeholder="e.g. 429812345678"
-                className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-3 py-2 font-mono text-sm text-[var(--text-primary)]"
-              />
+              <select
+                value={tier}
+                onChange={(e) => setTier(resolveTier(e.target.value))}
+                className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-3 py-2.5 text-sm text-[var(--text-primary)]"
+              >
+                {Object.values(PRICING_CONFIG).map((item) => (
+                  <option key={item.id} value={item.id}>
+                    {item.name} —{" "}
+                    {currency === "USD"
+                      ? `$${item.advanceUsd} USD`
+                      : `₹${item.advanceInr.toLocaleString("en-IN")} INR`}
+                    {item.billingType === "advance_50" ? " (50% Advance)" : ""}
+                  </option>
+                ))}
+              </select>
             </div>
 
-            {status && (
-              <div
-                className={`rounded-lg px-3 py-2 text-xs font-medium ${
-                  status.ok
-                    ? "border border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
-                    : "border border-red-500/30 bg-red-500/10 text-red-600 dark:text-red-400"
-                }`}
-              >
-                {status.text}
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div>
+                <label className="mb-1 block text-xs font-medium text-[var(--text-muted)]">
+                  Full Name *
+                </label>
+                <input
+                  type="text"
+                  required
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  placeholder="e.g., Rahul Sharma"
+                  className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-3 py-2 text-sm text-[var(--text-primary)]"
+                />
+              </div>
+              <div>
+                <label className="mb-1 block text-xs font-medium text-[var(--text-muted)]">
+                  Business Name *
+                </label>
+                <input
+                  type="text"
+                  required
+                  value={businessName}
+                  onChange={(e) => setBusinessName(e.target.value)}
+                  placeholder="e.g., Apex Dental Clinic"
+                  className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-3 py-2 text-sm text-[var(--text-primary)]"
+                />
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div>
+                <label className="mb-1 block text-xs font-medium text-[var(--text-muted)]">
+                  Email Address (for Invoice &amp; Portal) *
+                </label>
+                <input
+                  type="email"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="you@company.com"
+                  className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-3 py-2 text-sm text-[var(--text-primary)]"
+                />
+              </div>
+              <div>
+                <label className="mb-1 block text-xs font-medium text-[var(--text-muted)]">
+                  Phone / WhatsApp *
+                </label>
+                <input
+                  type="tel"
+                  required
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                  placeholder="+91 98XXXXXXXX"
+                  className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-3 py-2 text-sm text-[var(--text-primary)]"
+                />
+              </div>
+            </div>
+
+            {/* Mandatory Legal Consent Checkbox */}
+            <label className="flex cursor-pointer items-start gap-2.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)] p-3 text-xs text-[var(--text-muted)]">
+              <input
+                type="checkbox"
+                checked={consent}
+                onChange={(e) => setConsent(e.target.checked)}
+                className="mt-0.5 h-4 w-4 rounded border-[var(--border-subtle)] accent-[var(--accent-primary)]"
+              />
+              <span>
+                I agree to the{" "}
+                <Link href="/terms" className="font-semibold text-[var(--accent-primary)] hover:underline">
+                  Terms &amp; Conditions
+                </Link>
+                ,{" "}
+                <Link href="/privacy" className="font-semibold text-[var(--accent-primary)] hover:underline">
+                  Privacy Policy
+                </Link>
+                , and{" "}
+                <Link
+                  href="/refund-policy"
+                  className="font-semibold text-[var(--accent-primary)] hover:underline"
+                >
+                  Refund Policy
+                </Link>
+                . I understand this is a digital service with no physical shipping.
+              </span>
+            </label>
+
+            {errorMsg && (
+              <div className="rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2.5 text-xs text-red-500">
+                {errorMsg}
               </div>
             )}
+          </div>
+        </section>
 
-            <button
-              type="submit"
-              disabled={loading}
-              className="w-full rounded-lg bg-[var(--accent-primary)] py-2.5 text-xs font-semibold text-white hover:opacity-90 disabled:opacity-50"
-            >
-              {loading ? "Verifying..." : "Submit Payment Reference"}
-            </button>
-          </form>
+        {/* Right: Order Summary & Gateway Buttons */}
+        <section className="corporate-card flex flex-col justify-between rounded-2xl p-6 lg:col-span-2">
+          <div>
+            <h2 className="text-base font-bold text-[var(--text-primary)]">2. Order Summary</h2>
+
+            <div className="mt-4 space-y-2.5 border-b border-[var(--border-subtle)] pb-4 text-xs">
+              <div className="flex justify-between gap-2">
+                <span className="text-[var(--text-muted)]">Package</span>
+                <span className="text-right font-semibold text-[var(--text-primary)]">
+                  {tierInfo.name}
+                </span>
+              </div>
+              <div className="flex justify-between gap-2">
+                <span className="text-[var(--text-muted)]">Total Package Value</span>
+                <span className="font-medium text-[var(--text-primary)]">
+                  {currency === "USD"
+                    ? `$${payable.totalAmount} USD`
+                    : `₹${payable.totalAmount.toLocaleString("en-IN")} INR`}
+                </span>
+              </div>
+              <div className="flex justify-between gap-2">
+                <span className="text-[var(--text-muted)]">Billing Type</span>
+                <span className="font-medium text-[var(--text-primary)]">
+                  {tierInfo.billingType === "advance_50"
+                    ? "50% Booking Advance"
+                    : tierInfo.billingType === "monthly_subscription"
+                    ? "Monthly Subscription"
+                    : "One-Time Full Payment"}
+                </span>
+              </div>
+              <div className="flex justify-between gap-2">
+                <span className="text-[var(--text-muted)]">Delivery</span>
+                <span className="font-medium text-[var(--text-primary)]">
+                  {tierInfo.deliveryTimeline}
+                </span>
+              </div>
+            </div>
+
+            <div className="mt-4 flex items-baseline justify-between">
+              <span className="text-sm font-bold text-[var(--text-primary)]">Payable Now</span>
+              <span className="text-2xl font-extrabold text-[var(--accent-primary)]">
+                {currency === "USD"
+                  ? `$${payable.amount} USD`
+                  : `₹${payable.amount.toLocaleString("en-IN")}`}
+              </span>
+            </div>
+            <p className="mt-1 text-[11px] text-[var(--text-muted)]">
+              Service: {payable.description}
+            </p>
+
+            {/* Primary Gateway Action */}
+            <div className="mt-6 space-y-3">
+              {currency === "INR" ? (
+                <button
+                  type="button"
+                  disabled={!isFormValid || loading}
+                  onClick={handleRazorpayPay}
+                  className="w-full rounded-xl bg-[var(--accent-primary)] px-4 py-3 text-sm font-bold text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+                >
+                  {loading
+                    ? "Opening Razorpay..."
+                    : `Pay ₹${payable.amount.toLocaleString("en-IN")} via Razorpay`}
+                </button>
+              ) : (
+                <div className="space-y-3">
+                  {gatewayConfig?.paypalConfigured ? (
+                    <>
+                      {!isFormValid && (
+                        <div className="rounded-xl border border-dashed border-[var(--border-subtle)] bg-[var(--bg-primary)] px-4 py-3 text-center text-xs text-[var(--text-muted)]">
+                          Fill in your billing details and tick the consent checkbox to unlock PayPal buttons.
+                        </div>
+                      )}
+                      <div ref={paypalContainerRef} className={isFormValid ? "min-h-[48px]" : "hidden"} />
+                    </>
+                  ) : (
+                    <button
+                      type="button"
+                      disabled={!isFormValid || loading}
+                      onClick={() => triggerTestCheckout("paypal_sandbox")}
+                      className="w-full rounded-xl bg-[#0070BA] px-4 py-3 text-sm font-bold text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+                    >
+                      Pay ${payable.amount} USD via PayPal
+                    </button>
+                  )}
+                </div>
+              )}
+
+              <div className="flex items-center justify-center gap-1.5 text-[11px] text-[var(--text-muted)]">
+                <ShieldCheck className="h-3.5 w-3.5 text-emerald-500" />
+                <span>256-bit SSL • Zero card details stored on UIKEY LABS servers</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Sandbox / Test Session Diagnostic */}
+          <div className="mt-6 border-t border-[var(--border-subtle)] pt-4">
+            <div className="text-[11px] font-semibold text-[var(--text-muted)]">
+              Gateway Sandbox / Integration Check
+            </div>
+            <div className="mt-2 flex gap-2">
+              <button
+                type="button"
+                onClick={() => triggerTestCheckout("razorpay_test")}
+                className="flex-1 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-2.5 py-1.5 text-[11px] font-semibold text-[var(--text-primary)] hover:border-[var(--accent-primary)]"
+              >
+                Razorpay (Test Mode)
+              </button>
+              <button
+                type="button"
+                onClick={() => triggerTestCheckout("paypal_sandbox")}
+                className="flex-1 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-2.5 py-1.5 text-[11px] font-semibold text-[var(--text-primary)] hover:border-[var(--accent-primary)]"
+              >
+                PayPal (Sandbox)
+              </button>
+            </div>
+            {testGatewayStatus && (
+              <div className="mt-2 rounded-lg border border-[var(--accent-primary)]/30 bg-[var(--accent-primary)]/10 p-2 text-[11px] text-[var(--text-primary)]">
+                {testGatewayStatus}
+              </div>
+            )}
+          </div>
         </section>
       </div>
+
+      {/* Optional Direct UPI QR Fallback */}
+      {currency === "INR" && (
+        <section className="corporate-card mt-8 rounded-2xl p-6">
+          <button
+            type="button"
+            onClick={() => setShowUpiFallback(!showUpiFallback)}
+            className="flex w-full items-center justify-between text-left text-sm font-bold text-[var(--text-primary)]"
+          >
+            <span>Alternative: Direct UPI QR &amp; UTR Verification Desk</span>
+            <span className="text-xs font-semibold text-[var(--accent-primary)]">
+              {showUpiFallback ? "Hide ▲" : "Show UPI QR ▼"}
+            </span>
+          </button>
+
+          {showUpiFallback && (
+            <div className="mt-5 grid grid-cols-1 gap-6 border-t border-[var(--border-subtle)] pt-5 md:grid-cols-2">
+              <div className="flex flex-col items-center justify-center rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)] p-4 text-center">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={qrUrl}
+                  alt={`UPI QR for ${BUSINESS_INFO.legalName}`}
+                  width={180}
+                  height={180}
+                  className="rounded-lg border border-[var(--border-subtle)] bg-white p-2"
+                />
+                <p className="mt-2 text-xs text-[var(--text-muted)]">
+                  UPI ID: <strong className="text-[var(--text-primary)]">{BUSINESS_INFO.upiId}</strong>
+                </p>
+                <a
+                  href={upiUri}
+                  className="mt-2 inline-flex items-center rounded-lg border border-[var(--border-subtle)] px-3 py-1.5 text-xs font-semibold text-[var(--accent-primary)]"
+                >
+                  Open UPI App
+                </a>
+              </div>
+
+              <form onSubmit={handleUpiFallbackSubmit} className="space-y-3">
+                <p className="text-xs text-[var(--text-muted)]">
+                  Already paid ₹{PRICING_CONFIG[tier].advanceInr.toLocaleString("en-IN")} via UPI? Submit your 12-digit UTR reference below:
+                </p>
+                <input
+                  type="text"
+                  required
+                  value={utrReference}
+                  onChange={(e) => setUtrReference(e.target.value)}
+                  placeholder="12-digit UTR / Transaction ID"
+                  className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-3 py-2 font-mono text-sm text-[var(--text-primary)]"
+                />
+                <button
+                  type="submit"
+                  disabled={loading || !businessName || !phone}
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--accent-primary)] px-4 py-2 text-xs font-semibold text-white disabled:opacity-50"
+                >
+                  <CheckCircle2 className="h-3.5 w-3.5" />
+                  Submit UTR for Verification
+                </button>
+                {upiStatus && (
+                  <div
+                    className={`rounded-lg p-2.5 text-xs ${
+                      upiStatus.ok
+                        ? "bg-emerald-500/10 text-emerald-500"
+                        : "bg-red-500/10 text-red-500"
+                    }`}
+                  >
+                    {upiStatus.text}
+                  </div>
+                )}
+              </form>
+            </div>
+          )}
+        </section>
+      )}
     </main>
   );
 }
 
 export default function PaymentPage() {
   return (
-    <Suspense fallback={<div className="mx-auto max-w-4xl px-4 py-16 text-sm">Loading checkout...</div>}>
+    <Suspense
+      fallback={
+        <div className="mx-auto max-w-4xl px-4 py-16 text-sm text-[var(--text-muted)]">
+          Loading secure checkout...
+        </div>
+      }
+    >
       <PaymentCheckoutInner />
     </Suspense>
   );

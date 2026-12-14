@@ -12,4 +12,10 @@ export const BUSINESS_INFO = {
     "96, Mehkar, P.H. No. 54, Mehkar, Block: Ghodadongri, City: Ghodadongri, District: Betul, Madhya Pradesh - 460443, India",
   addressFooter:
     "96, Mehkar, P.H. No. 54, Mehkar, Block: Ghodadongri, City: Ghodadongri, Betul, MP - 460443, India",
+  gst: {
+    applicable: process.env.GST_APPLICABLE === "true",
+    gstin: process.env.GST_NUMBER || "",
+    ratePercent: Number(process.env.GST_RATE_PERCENT || "18"),
+    note: "GST: Not Applicable (Exempt / Below Threshold / Export of Services under LUT)",
+  },
 } as const;
