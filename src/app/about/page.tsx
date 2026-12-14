@@ -27,7 +27,16 @@ export default function AboutPage() {
             Privacy-First Browser Utilities
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">
-            Tools like Uikey PDF Suite and Shop UPI QR Maker run directly in browser memory—zero server uploads, zero watermarks, and instant execution.
+            Tools like Uikey PDF Suite, Uikey Sync (AI Song &amp; Audio to Time-Synced SRT / LRC Subtitle Generator at{" "}
+            <a
+              href="https://srt.uikeylabs.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-[var(--accent-primary)] hover:underline"
+            >
+              srt.uikeylabs.com
+            </a>
+            ), and Shop UPI QR Maker run directly in browser memory—zero server uploads, zero watermarks, and instant execution.
           </p>
         </article>
         <article className="corporate-card rounded-2xl p-6">
@@ -35,7 +44,7 @@ export default function AboutPage() {
             AI Automation &amp; Web Engineering
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">
-            Operated by UIKEY LABS (UDYAM-MP-08-0052240), we build UikeyLeads, DMFlow, UikeyPulse, Uikey Studio, UIKEY Voice AI, and fast business websites.
+            Operated by UIKEY LABS (UDYAM-MP-08-0052240), we build DMFlow, UikeyLeads, UikeyPulse, Uikey Voice AI, Uikey AI Studio, Uikey Sync, Uikey Vault, and fast business websites.
           </p>
         </article>
       </div>

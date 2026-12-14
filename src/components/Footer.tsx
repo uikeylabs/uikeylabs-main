@@ -86,7 +86,7 @@ export function Footer() {
                   rel="noopener noreferrer"
                   className="hover:text-[var(--text-primary)]"
                 >
-                  Uikey Studio
+                  Uikey AI Studio
                 </a>
               </li>
               <li>
@@ -96,7 +96,7 @@ export function Footer() {
                   rel="noopener noreferrer"
                   className="hover:text-[var(--text-primary)]"
                 >
-                  UIKEY Voice AI
+                  Uikey Voice AI
                 </a>
               </li>
               <li>
@@ -107,6 +107,26 @@ export function Footer() {
                   className="hover:text-[var(--text-primary)]"
                 >
                   Uikey PDF Suite
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://srt.uikeylabs.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-[var(--text-primary)]"
+                >
+                  Uikey Sync
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://vault.uikeylabs.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-[var(--text-primary)]"
+                >
+                  Uikey Vault
                 </a>
               </li>
             </ul>

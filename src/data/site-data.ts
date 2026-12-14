@@ -3,60 +3,76 @@ export interface ProductItem {
   name: string;
   description: string;
   url: string;
-  icon: "users" | "message" | "zap" | "sparkles" | "file" | "mic";
+  icon: "users" | "message" | "zap" | "sparkles" | "file" | "mic" | "music" | "shield";
 }
 
 export const NAVBAR_PRODUCTS = [
-  { name: "UikeyLeads", href: "https://leads.uikeylabs.com", tag: "B2B & Booking" },
   { name: "DMFlow", href: "https://dmflow.uikeylabs.com", tag: "AI DM Engine" },
+  { name: "UikeyLeads", href: "https://leads.uikeylabs.com", tag: "B2B & Booking" },
   { name: "UikeyPulse", href: "https://pulse.uikeylabs.com", tag: "Workflows" },
-  { name: "Uikey Studio", href: "https://studio.uikeylabs.com", tag: "Media AI" },
+  { name: "Uikey Voice AI", href: "https://tts.uikeylabs.com", tag: "Voice Studio" },
   { name: "Uikey PDF Suite", href: "https://pdf.uikeylabs.com", tag: "Browser PDF" },
-  { name: "UIKEY Voice AI", href: "https://tts.uikeylabs.com", tag: "Voice Studio" },
+  { name: "Uikey AI Studio", href: "https://studio.uikeylabs.com", tag: "Media AI" },
+  { name: "Uikey Sync", href: "https://srt.uikeylabs.com", tag: "SRT / LRC" },
+  { name: "Uikey Vault", href: "https://vault.uikeylabs.com", tag: "Cloud Vault" },
 ];
 
 export const ECOSYSTEM_PRODUCTS: ProductItem[] = [
   {
-    id: "uikeyleads",
-    name: "UikeyLeads",
-    description: "B2B & Local Lead Engine + Online Booking",
-    url: "https://leads.uikeylabs.com",
-    icon: "users",
-  },
-  {
     id: "dmflow",
     name: "DMFlow",
-    description: "Multi-Platform AI DM Automation",
+    description: "Multi-platform AI Direct-Message & Comment Automation for Instagram & Facebook.",
     url: "https://dmflow.uikeylabs.com",
     icon: "message",
   },
   {
+    id: "uikeyleads",
+    name: "UikeyLeads",
+    description: "B2B & Local Business Lead Generation Engine with Online Booking.",
+    url: "https://leads.uikeylabs.com",
+    icon: "users",
+  },
+  {
     id: "uikeypulse",
     name: "UikeyPulse",
-    description: "Automated Workflows & Cron Engine",
+    description: "Automated Workflows, Webhook Triggers & Cron Job Scheduling.",
     url: "https://pulse.uikeylabs.com",
     icon: "zap",
   },
   {
-    id: "uikeystudio",
-    name: "Uikey Studio",
-    description: "AI Wedding & Media Studio",
-    url: "https://studio.uikeylabs.com",
-    icon: "sparkles",
+    id: "uikeyvoice",
+    name: "Uikey Voice AI",
+    description: "Multi-Language AI Text-to-Speech & Natural Voice Studio.",
+    url: "https://tts.uikeylabs.com",
+    icon: "mic",
   },
   {
     id: "uikeypdf",
     name: "Uikey PDF Suite",
-    description: "Zero-Upload Browser PDF Utilities",
+    description: "Zero-Upload, Browser-Based Privacy-First PDF Editor & Utilities.",
     url: "https://pdf.uikeylabs.com",
     icon: "file",
   },
   {
-    id: "uikeyvoice",
-    name: "UIKEY Voice AI",
-    description: "Multi-Language AI Voice Studio",
-    url: "https://tts.uikeylabs.com",
-    icon: "mic",
+    id: "uikeystudio",
+    name: "Uikey AI Studio",
+    description: "AI Creative Media, Image & Visual Production Studio.",
+    url: "https://studio.uikeylabs.com",
+    icon: "sparkles",
+  },
+  {
+    id: "uikeysync",
+    name: "Uikey Sync",
+    description: "Free AI Song & Audio to Time-Synced SRT / LRC Subtitle Generator.",
+    url: "https://srt.uikeylabs.com",
+    icon: "music",
+  },
+  {
+    id: "uikeyvault",
+    name: "Uikey Vault",
+    description: "Secure Cloud Storage & Digital Asset Vault.",
+    url: "https://vault.uikeylabs.com",
+    icon: "shield",
   },
 ];
 

@@ -82,6 +82,109 @@ export default function RootLayout({
                   },
                   email: "support@uikeylabs.com",
                   telephone: "+91-8770912734",
+                  sameAs: [
+                    "https://dmflow.uikeylabs.com",
+                    "https://leads.uikeylabs.com",
+                    "https://pulse.uikeylabs.com",
+                    "https://tts.uikeylabs.com",
+                    "https://pdf.uikeylabs.com",
+                    "https://studio.uikeylabs.com",
+                    "https://srt.uikeylabs.com",
+                    "https://vault.uikeylabs.com",
+                  ],
+                  hasOfferCatalog: {
+                    "@type": "OfferCatalog",
+                    name: "UIKEY LABS Software & AI Ecosystem",
+                    itemListElement: [
+                      {
+                        "@type": "Offer",
+                        itemOffered: {
+                          "@type": "SoftwareApplication",
+                          name: "DMFlow",
+                          url: "https://dmflow.uikeylabs.com",
+                          applicationCategory: "BusinessApplication",
+                          description:
+                            "Multi-platform AI Direct-Message & Comment Automation for Instagram & Facebook.",
+                        },
+                      },
+                      {
+                        "@type": "Offer",
+                        itemOffered: {
+                          "@type": "SoftwareApplication",
+                          name: "UikeyLeads",
+                          url: "https://leads.uikeylabs.com",
+                          applicationCategory: "BusinessApplication",
+                          description:
+                            "B2B & Local Business Lead Generation Engine with Online Booking.",
+                        },
+                      },
+                      {
+                        "@type": "Offer",
+                        itemOffered: {
+                          "@type": "SoftwareApplication",
+                          name: "UikeyPulse",
+                          url: "https://pulse.uikeylabs.com",
+                          applicationCategory: "DeveloperApplication",
+                          description:
+                            "Automated Workflows, Webhook Triggers & Cron Job Scheduling.",
+                        },
+                      },
+                      {
+                        "@type": "Offer",
+                        itemOffered: {
+                          "@type": "SoftwareApplication",
+                          name: "Uikey Voice AI",
+                          url: "https://tts.uikeylabs.com",
+                          applicationCategory: "MultimediaApplication",
+                          description:
+                            "Multi-Language AI Text-to-Speech & Natural Voice Studio.",
+                        },
+                      },
+                      {
+                        "@type": "Offer",
+                        itemOffered: {
+                          "@type": "SoftwareApplication",
+                          name: "Uikey PDF Suite",
+                          url: "https://pdf.uikeylabs.com",
+                          applicationCategory: "UtilitiesApplication",
+                          description:
+                            "Zero-Upload, Browser-Based Privacy-First PDF Editor & Utilities.",
+                        },
+                      },
+                      {
+                        "@type": "Offer",
+                        itemOffered: {
+                          "@type": "SoftwareApplication",
+                          name: "Uikey AI Studio",
+                          url: "https://studio.uikeylabs.com",
+                          applicationCategory: "MultimediaApplication",
+                          description:
+                            "AI Creative Media, Image & Visual Production Studio.",
+                        },
+                      },
+                      {
+                        "@type": "Offer",
+                        itemOffered: {
+                          "@type": "SoftwareApplication",
+                          name: "Uikey Sync",
+                          url: "https://srt.uikeylabs.com",
+                          applicationCategory: "MultimediaApplication",
+                          description:
+                            "Free AI Song & Audio to Time-Synced SRT / LRC Subtitle Generator.",
+                        },
+                      },
+                      {
+                        "@type": "Offer",
+                        itemOffered: {
+                          "@type": "SoftwareApplication",
+                          name: "Uikey Vault",
+                          url: "https://vault.uikeylabs.com",
+                          applicationCategory: "UtilitiesApplication",
+                          description: "Secure Cloud Storage & Digital Asset Vault.",
+                        },
+                      },
+                    ],
+                  },
                   address: {
                     "@type": "PostalAddress",
                     streetAddress:

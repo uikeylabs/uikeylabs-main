@@ -9,8 +9,10 @@ import {
   ChevronDown,
   ChevronUp,
   FileText,
+  Lock,
   MessageSquare,
   Mic,
+  Music,
   Sparkles,
   Users,
   Zap,
@@ -43,6 +45,10 @@ function ProductIcon({ kind }: { kind: ProductItem["icon"] }) {
       return <FileText className={cls} />;
     case "mic":
       return <Mic className={cls} />;
+    case "music":
+      return <Music className={cls} />;
+    case "shield":
+      return <Lock className={cls} />;
   }
 }
 
@@ -113,7 +119,7 @@ export function HomeSections() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {ECOSYSTEM_PRODUCTS.map((product) => (
               <a
                 key={product.id}
