@@ -1,7 +1,7 @@
 /** @type {import('next').NextConfig} */
 const cspHeader = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://checkout.razorpay.com https://www.paypal.com https://www.sandbox.paypal.com",
+  "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.tailwindcss.com https://checkout.razorpay.com https://www.paypal.com https://www.sandbox.paypal.com",
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
   "font-src 'self' https://fonts.gstatic.com data:",
   "img-src 'self' data: blob: https://api.qrserver.com https://www.paypalobjects.com https://cdn.razorpay.com",
@@ -58,6 +58,7 @@ const nextConfig = {
   },
   async redirects() {
     return [
+      { source: "/demo/:slug", destination: "/demos/:slug.html", permanent: false },
       { source: "/index.html", destination: "/", permanent: true },
       { source: "/about.html", destination: "/about", permanent: true },
       { source: "/contact.html", destination: "/contact", permanent: true },

@@ -1,0 +1,18 @@
+/* Base design-system & responsive guardrails for UIKEY LABS live demos */
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+  font-family: Inter, system-ui, -apple-system, sans-serif;
+}
+
+header img,
+nav img,
+img[src*="uikeylabs-logo"] {
+  max-height: 48px !important;
+  width: auto;
+  object-fit: contain;
+}
+
+input, select, textarea, button {
+  font-family: inherit;
+}
