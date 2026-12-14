@@ -77,10 +77,10 @@ export function PricingView() {
                 </div>
                 <div className="mt-4 flex items-baseline gap-1.5">
                   <span className="text-3xl font-extrabold text-[var(--text-primary)]">
-                    {region === "inr" ? plan.priceInr : plan.usdPrice}
+                    {region === "inr" ? plan.priceInr : `${plan.usdPrice} USD`}
                   </span>
                   <span className="text-xs font-medium text-[var(--text-muted)]">
-                    {plan.period} ({region === "inr" ? `${plan.usdPrice} USD` : plan.priceInr})
+                    {plan.period}
                   </span>
                 </div>
                 <p className="mt-1 text-xs text-[var(--text-muted)]">{plan.summary}</p>
