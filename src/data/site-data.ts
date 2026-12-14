@@ -1,137 +1,18 @@
-export interface ProductItem {
-  id: string;
-  name: string;
-  description: string;
-  status: "Available on Request" | "Launching Soon";
-  icon: "users" | "message" | "zap" | "sparkles" | "file" | "mic" | "music" | "shield";
-}
+import { READY_PRODUCTS, type ProductConfig } from "@/config/products";
+import { VISIBLE_SOFTWARE_PLANS, type SoftwarePlanConfig } from "@/config/plans";
 
-export const NAVBAR_PRODUCTS = [
-  { name: "DMFlow", href: "/#products", tag: "Available on Request" },
-  { name: "UikeyLeads", href: "/#products", tag: "Available on Request" },
-  { name: "UikeyPulse", href: "/#products", tag: "Available on Request" },
-  { name: "Uikey Voice AI", href: "/#products", tag: "Available on Request" },
-  { name: "Uikey PDF Suite", href: "/#products", tag: "Available on Request" },
-  { name: "Uikey AI Studio", href: "/#products", tag: "Launching Soon" },
-  { name: "Uikey Sync", href: "/#products", tag: "Launching Soon" },
-  { name: "Uikey Vault", href: "/#products", tag: "Launching Soon" },
-];
+export type ProductItem = ProductConfig;
+export type SoftwareSubscriptionPlan = SoftwarePlanConfig;
 
-export const ECOSYSTEM_PRODUCTS: ProductItem[] = [
-  {
-    id: "dmflow",
-    name: "DMFlow",
-    description: "Multi-platform AI Direct-Message & Comment Automation for Instagram & Facebook.",
-    status: "Available on Request",
-    icon: "message",
-  },
-  {
-    id: "uikeyleads",
-    name: "UikeyLeads",
-    description: "B2B & Local Business Lead Generation Engine with Online Booking.",
-    status: "Available on Request",
-    icon: "users",
-  },
-  {
-    id: "uikeypulse",
-    name: "UikeyPulse",
-    description: "Automated Workflows, Webhook Triggers & Cron Job Scheduling.",
-    status: "Available on Request",
-    icon: "zap",
-  },
-  {
-    id: "uikeyvoice",
-    name: "Uikey Voice AI",
-    description: "Multi-Language AI Text-to-Speech & Natural Voice Studio.",
-    status: "Available on Request",
-    icon: "mic",
-  },
-  {
-    id: "uikeypdf",
-    name: "Uikey PDF Suite",
-    description: "Zero-Upload, Browser-Based Privacy-First PDF Editor & Utilities.",
-    status: "Available on Request",
-    icon: "file",
-  },
-  {
-    id: "uikeystudio",
-    name: "Uikey AI Studio",
-    description: "AI Creative Media, Image & Visual Production Studio.",
-    status: "Launching Soon",
-    icon: "sparkles",
-  },
-  {
-    id: "uikeysync",
-    name: "Uikey Sync",
-    description: "AI Song & Audio to Time-Synced SRT / LRC Subtitle Generator.",
-    status: "Launching Soon",
-    icon: "music",
-  },
-  {
-    id: "uikeyvault",
-    name: "Uikey Vault",
-    description: "Secure Cloud Storage & Digital Asset Vault.",
-    status: "Launching Soon",
-    icon: "shield",
-  },
-];
+export const NAVBAR_PRODUCTS = READY_PRODUCTS.map((p) => ({
+  name: p.name,
+  href: p.href,
+  tag: "Live",
+}));
 
-export interface SoftwareSubscriptionPlan {
-  id: "sub-starter" | "sub-pro" | "sub-business";
-  name: string;
-  priceInr: string;
-  period: string;
-  usdPrice: string;
-  summary: string;
-  features: string[];
-  recommended?: boolean;
-}
+export const ECOSYSTEM_PRODUCTS: ProductConfig[] = READY_PRODUCTS;
 
-export const SOFTWARE_PLANS: SoftwareSubscriptionPlan[] = [
-  {
-    id: "sub-starter",
-    name: "Starter Plan",
-    priceInr: "₹199",
-    period: "/mo",
-    usdPrice: "$3",
-    summary: "Essential browser utilities & starter automation credits.",
-    features: [
-      "1,000 monthly utility & automation credits",
-      "Access to Uikey PDF Suite & QR tools",
-      "Standard email support (support@uikeylabs.com)",
-      "Onboarding within 24 hours (Available on Request)",
-    ],
-  },
-  {
-    id: "sub-pro",
-    name: "Pro Plan",
-    priceInr: "₹499",
-    period: "/mo",
-    usdPrice: "$7",
-    summary: "For growing teams using DMFlow, UikeyLeads & Voice AI (Available on Request).",
-    recommended: true,
-    features: [
-      "5,000 monthly AI & automation credits",
-      "DMFlow, UikeyLeads & Uikey Voice AI access",
-      "Priority email & phone support",
-      "Onboarding within 24 hours (Available on Request)",
-    ],
-  },
-  {
-    id: "sub-business",
-    name: "Business Suite",
-    priceInr: "₹999",
-    period: "/mo",
-    usdPrice: "$12",
-    summary: "Full UIKEY LABS software suite for agencies & studios.",
-    features: [
-      "15,000 monthly AI & workflow credits",
-      "All active UIKEY LABS software utilities",
-      "Webhook & scheduled workflow support",
-      "Dedicated onboarding & priority SLA",
-    ],
-  },
-];
+export const SOFTWARE_PLANS: SoftwarePlanConfig[] = VISIBLE_SOFTWARE_PLANS;
 
 export type DemoCategory =
   | "Healthcare"

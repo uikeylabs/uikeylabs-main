@@ -85,11 +85,11 @@ export function HomeSections() {
 
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <a
-              href="#products"
+              href={ECOSYSTEM_PRODUCTS.length > 0 ? "#products" : "#demos"}
               onClick={() => trackEvent("cta_explore_products")}
               className="inline-flex items-center gap-2 rounded-lg bg-[var(--accent-primary)] px-5 py-2.5 text-sm font-semibold text-white transition-opacity hover:opacity-90"
             >
-              <span>Explore Products</span>
+              <span>{ECOSYSTEM_PRODUCTS.length > 0 ? "Explore Products" : "Explore Live Demos"}</span>
               <ArrowRight className="h-4 w-4" />
             </a>
             <Link
@@ -109,56 +109,49 @@ export function HomeSections() {
         </div>
       </section>
 
-      {/* 2. UIKEY LABS PRODUCT ECOSYSTEM (2x3 Clean Grid) */}
-      <section id="products" className="scroll-mt-20 border-t border-[var(--border-subtle)] py-20">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <div className="mb-10 max-w-2xl">
-            <h2 className="text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl">
-              Product Ecosystem
-            </h2>
-            <p className="mt-2 text-sm text-[var(--text-muted)]">
-              Focused SaaS products and zero-upload browser utilities engineered by UIKEY LABS.
-            </p>
-          </div>
+      {/* 2. UIKEY LABS PRODUCT ECOSYSTEM (Rendered only for ready products) */}
+      {ECOSYSTEM_PRODUCTS.length > 0 && (
+        <section id="products" className="scroll-mt-20 border-t border-[var(--border-subtle)] py-20">
+          <div className="mx-auto max-w-6xl px-4 sm:px-6">
+            <div className="mb-10 max-w-2xl">
+              <h2 className="text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl">
+                Product Ecosystem
+              </h2>
+              <p className="mt-2 text-sm text-[var(--text-muted)]">
+                Focused SaaS products and zero-upload browser utilities engineered by UIKEY LABS.
+              </p>
+            </div>
 
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {ECOSYSTEM_PRODUCTS.map((product) => (
-              <article
-                key={product.id}
-                className="corporate-card flex flex-col justify-between rounded-2xl p-6"
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)]">
-                      <ProductIcon kind={product.icon} />
-                    </div>
-                    <span
-                      className={`rounded-full px-2.5 py-0.5 text-[10px] font-semibold ${
-                        product.status === "Available on Request"
-                          ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
-                          : "bg-amber-500/10 text-amber-600 dark:text-amber-400"
-                      }`}
-                    >
-                      {product.status}
-                    </span>
-                  </div>
-                  <h3 className="mt-4 text-base font-bold text-[var(--text-primary)]">
-                    {product.name}
-                  </h3>
-                  <p className="mt-1.5 text-sm text-[var(--text-muted)]">{product.description}</p>
-                </div>
-                <Link
-                  href="/contact"
-                  onClick={() => trackEvent("product_request_access", product.id)}
-                  className="mt-5 inline-flex items-center gap-1 text-xs font-semibold text-[var(--accent-primary)] hover:underline"
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {ECOSYSTEM_PRODUCTS.map((product) => (
+                <article
+                  key={product.id}
+                  className="corporate-card flex flex-col justify-between rounded-2xl p-6"
                 >
-                  Request Access <ArrowRight className="h-3.5 w-3.5" />
-                </Link>
-              </article>
-            ))}
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)]">
+                        <ProductIcon kind={product.icon} />
+                      </div>
+                    </div>
+                    <h3 className="mt-4 text-base font-bold text-[var(--text-primary)]">
+                      {product.name}
+                    </h3>
+                    <p className="mt-1.5 text-sm text-[var(--text-muted)]">{product.description}</p>
+                  </div>
+                  <Link
+                    href={product.href}
+                    onClick={() => trackEvent("product_request_access", product.id)}
+                    className="mt-5 inline-flex items-center gap-1 text-xs font-semibold text-[var(--accent-primary)] hover:underline"
+                  >
+                    View Details <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
+                </article>
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* 3. INTERACTIVE 9 INDUSTRY DEMOS (Tabbed Filter — No Long Scroll) */}
       <section id="demos" className="scroll-mt-20 border-t border-[var(--border-subtle)] py-20">
@@ -285,68 +278,72 @@ export function HomeSections() {
         </div>
       </section>
 
-      {/* 4. SOFTWARE SUBSCRIPTION PLANS & WEBSITE PACKAGES (INR) */}
+      {/* 4. SOFTWARE SUBSCRIPTION PLANS & WEBSITE PACKAGES */}
       <section id="pricing" className="scroll-mt-20 border-t border-[var(--border-subtle)] py-24">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          {SOFTWARE_PLANS.length > 0 && (
+            <div className="mb-20">
+              <div className="mx-auto max-w-2xl text-center">
+                <h2 className="text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl">
+                  Software Subscription Plans ({pricingRegion === "inr" ? "India INR" : "International USD"})
+                </h2>
+                <p className="mt-2 text-sm text-[var(--text-muted)]">
+                  Transparent monthly {pricingRegion === "inr" ? "INR" : "USD"} subscriptions for UIKEY LABS AI &amp; browser software utilities.
+                </p>
+              </div>
+
+              <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-3">
+                {SOFTWARE_PLANS.map((plan) => (
+                  <article
+                    key={plan.id}
+                    className={`corporate-card flex flex-col justify-between rounded-2xl p-6 ${
+                      plan.recommended ? "ring-2 ring-[var(--accent-primary)]" : ""
+                    }`}
+                  >
+                    <div>
+                      <div className="flex items-center justify-between">
+                        <h3 className="text-base font-bold text-[var(--text-primary)]">{plan.name}</h3>
+                        {plan.recommended && (
+                          <span className="rounded-full bg-[var(--accent-primary)]/10 px-2.5 py-0.5 text-[11px] font-semibold text-[var(--accent-primary)]">
+                            Popular
+                          </span>
+                        )}
+                      </div>
+                      <div className="mt-4 flex items-baseline gap-1.5">
+                        <span className="text-3xl font-extrabold text-[var(--text-primary)]">
+                          {pricingRegion === "inr" ? plan.priceInr : `${plan.usdPrice} USD`}
+                        </span>
+                        <span className="text-sm font-medium text-[var(--text-muted)]">
+                          {plan.period}
+                        </span>
+                      </div>
+                      <p className="mt-1 text-xs text-[var(--text-muted)]">{plan.summary}</p>
+                      <ul className="mt-5 space-y-2 border-t border-[var(--border-subtle)] pt-4 text-sm text-[var(--text-muted)]">
+                        {plan.features.map((feat) => (
+                          <li key={feat} className="flex items-start gap-2">
+                            <Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" />
+                            <span>{feat}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                    <Link
+                      href={`/payment?plan=${plan.id}&currency=${pricingRegion}`}
+                      className={`mt-6 inline-flex w-full items-center justify-center rounded-lg py-2.5 text-xs font-semibold transition-opacity hover:opacity-90 ${
+                        plan.recommended
+                          ? "bg-[var(--accent-primary)] text-white"
+                          : "border border-[var(--border-subtle)] bg-[var(--bg-primary)] text-[var(--text-primary)]"
+                      }`}
+                    >
+                      Get Started
+                    </Link>
+                  </article>
+                ))}
+              </div>
+            </div>
+          )}
+
           <div className="mx-auto max-w-2xl text-center">
-            <h2 className="text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl">
-              Software Subscription Plans ({pricingRegion === "inr" ? "India INR" : "International USD"})
-            </h2>
-            <p className="mt-2 text-sm text-[var(--text-muted)]">
-              Transparent monthly {pricingRegion === "inr" ? "INR" : "USD"} subscriptions for UIKEY LABS AI &amp; browser software utilities.
-            </p>
-          </div>
-
-          <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-3">
-            {SOFTWARE_PLANS.map((plan) => (
-              <article
-                key={plan.id}
-                className={`corporate-card flex flex-col justify-between rounded-2xl p-6 ${
-                  plan.recommended ? "ring-2 ring-[var(--accent-primary)]" : ""
-                }`}
-              >
-                <div>
-                  <div className="flex items-center justify-between">
-                    <h3 className="text-base font-bold text-[var(--text-primary)]">{plan.name}</h3>
-                    {plan.recommended && (
-                      <span className="rounded-full bg-[var(--accent-primary)]/10 px-2.5 py-0.5 text-[11px] font-semibold text-[var(--accent-primary)]">
-                        Popular
-                      </span>
-                    )}
-                  </div>
-                  <div className="mt-4 flex items-baseline gap-1.5">
-                    <span className="text-3xl font-extrabold text-[var(--text-primary)]">
-                      {pricingRegion === "inr" ? plan.priceInr : `${plan.usdPrice} USD`}
-                    </span>
-                    <span className="text-sm font-medium text-[var(--text-muted)]">
-                      {plan.period}
-                    </span>
-                  </div>
-                  <p className="mt-1 text-xs text-[var(--text-muted)]">{plan.summary}</p>
-                  <ul className="mt-5 space-y-2 border-t border-[var(--border-subtle)] pt-4 text-sm text-[var(--text-muted)]">
-                    {plan.features.map((feat) => (
-                      <li key={feat} className="flex items-start gap-2">
-                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" />
-                        <span>{feat}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-                <Link
-                  href={`/payment?plan=${plan.id}&currency=${pricingRegion}`}
-                  className={`mt-6 inline-flex w-full items-center justify-center rounded-lg py-2.5 text-xs font-semibold transition-opacity hover:opacity-90 ${
-                    plan.recommended
-                      ? "bg-[var(--accent-primary)] text-white"
-                      : "border border-[var(--border-subtle)] bg-[var(--bg-primary)] text-[var(--text-primary)]"
-                  }`}
-                >
-                  Get Started
-                </Link>
-              </article>
-            ))}
-          </div>
-
-          <div className="mx-auto mt-20 max-w-2xl text-center">
             <h2 className="text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl">
               Transparent Website Packages ({pricingRegion === "inr" ? "India INR" : "International USD"})
             </h2>

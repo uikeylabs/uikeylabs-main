@@ -1,12 +1,18 @@
 import Link from "next/link";
 import { BrandMark } from "./Navbar";
+import { ECOSYSTEM_PRODUCTS } from "@/data/site-data";
 import { BUSINESS_INFO } from "@/lib/business-info";
 
 export function Footer() {
+  const showProducts = ECOSYSTEM_PRODUCTS.length > 0;
   return (
     <footer className="border-t border-[var(--border-subtle)] bg-[var(--bg-surface)]">
       <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
-        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
+        <div
+          className={`grid grid-cols-1 gap-10 sm:grid-cols-2 ${
+            showProducts ? "lg:grid-cols-4" : "lg:grid-cols-3"
+          }`}
+        >
           {/* Column 1 — Legal Entity & Registered Office */}
           <div className="space-y-3">
             <Link href="/" className="inline-flex items-center gap-2.5 text-sm font-bold">
@@ -43,39 +49,23 @@ export function Footer() {
             </div>
           </div>
 
-          {/* Column 2 — Software & AI Offerings (Self-Contained on uikeylabs.com) */}
-          <div>
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-[var(--text-primary)]">
-              Software Offerings
-            </h3>
-            <ul className="mt-4 space-y-2.5 text-xs text-[var(--text-muted)]">
-              <li>
-                <Link href="/#products" className="hover:text-[var(--text-primary)]">
-                  DMFlow &amp; UikeyLeads
-                </Link>
-              </li>
-              <li>
-                <Link href="/#products" className="hover:text-[var(--text-primary)]">
-                  UikeyPulse &amp; Voice AI
-                </Link>
-              </li>
-              <li>
-                <Link href="/#products" className="hover:text-[var(--text-primary)]">
-                  Uikey PDF Suite
-                </Link>
-              </li>
-              <li>
-                <Link href="/#products" className="hover:text-[var(--text-primary)]">
-                  Uikey AI Studio &amp; Sync
-                </Link>
-              </li>
-              <li>
-                <Link href="/#products" className="hover:text-[var(--text-primary)]">
-                  Uikey Vault
-                </Link>
-              </li>
-            </ul>
-          </div>
+          {/* Column 2 — Software & AI Offerings (Rendered only for ready products) */}
+          {showProducts && (
+            <div>
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-[var(--text-primary)]">
+                Software Offerings
+              </h3>
+              <ul className="mt-4 space-y-2.5 text-xs text-[var(--text-muted)]">
+                {ECOSYSTEM_PRODUCTS.map((product) => (
+                  <li key={product.id}>
+                    <Link href={product.href} className="hover:text-[var(--text-primary)]">
+                      {product.name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
 
           {/* Column 3 — Services & Free Tools */}
           <div>

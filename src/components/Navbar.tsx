@@ -44,39 +44,41 @@ export function Navbar() {
           <span className="text-base font-extrabold tracking-tight">UIKEY LABS</span>
         </Link>
 
-        {/* Center: 4 Clean Links */}
+        {/* Center: Clean Links */}
         <nav className="hidden items-center gap-6 lg:flex" aria-label="Primary Navigation">
-          <div
-            className="relative"
-            onMouseEnter={() => setProductsOpen(true)}
-            onMouseLeave={() => setProductsOpen(false)}
-          >
-            <button
-              type="button"
-              onClick={() => setProductsOpen((v) => !v)}
-              aria-expanded={productsOpen}
-              className="inline-flex items-center gap-1 py-2 text-sm font-medium text-[var(--text-muted)] transition-colors hover:text-[var(--text-primary)]"
+          {NAVBAR_PRODUCTS.length > 0 && (
+            <div
+              className="relative"
+              onMouseEnter={() => setProductsOpen(true)}
+              onMouseLeave={() => setProductsOpen(false)}
             >
-              <span>Products</span>
-              <ChevronDown className="h-3.5 w-3.5" />
-            </button>
+              <button
+                type="button"
+                onClick={() => setProductsOpen((v) => !v)}
+                aria-expanded={productsOpen}
+                className="inline-flex items-center gap-1 py-2 text-sm font-medium text-[var(--text-muted)] transition-colors hover:text-[var(--text-primary)]"
+              >
+                <span>Products</span>
+                <ChevronDown className="h-3.5 w-3.5" />
+              </button>
 
-            {productsOpen && (
-              <div className="absolute left-0 top-full w-72 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)] p-2 shadow-xl">
-                {NAVBAR_PRODUCTS.map((item) => (
-                  <Link
-                    key={item.name}
-                    href={item.href}
-                    onClick={() => setProductsOpen(false)}
-                    className="flex items-center justify-between rounded-lg px-3 py-2 text-sm font-medium text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-surface)]"
-                  >
-                    <span>{item.name}</span>
-                    <span className="text-[11px] text-[var(--text-muted)]">{item.tag}</span>
-                  </Link>
-                ))}
-              </div>
-            )}
-          </div>
+              {productsOpen && (
+                <div className="absolute left-0 top-full w-72 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)] p-2 shadow-xl">
+                  {NAVBAR_PRODUCTS.map((item) => (
+                    <Link
+                      key={item.name}
+                      href={item.href}
+                      onClick={() => setProductsOpen(false)}
+                      className="flex items-center justify-between rounded-lg px-3 py-2 text-sm font-medium text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-surface)]"
+                    >
+                      <span>{item.name}</span>
+                      <span className="text-[11px] text-[var(--text-muted)]">{item.tag}</span>
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
 
           <Link
             href="/#demos"
@@ -180,21 +182,25 @@ export function Navbar() {
       {mobileOpen && (
         <div className="border-b border-[var(--border-subtle)] bg-[var(--bg-primary)] px-4 py-4 shadow-xl lg:hidden">
           <div className="flex flex-col gap-3">
-            <div className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
-              Products
-            </div>
-            <div className="grid grid-cols-2 gap-2">
-              {NAVBAR_PRODUCTS.map((item) => (
-                <Link
-                  key={item.name}
-                  href={item.href}
-                  onClick={() => setMobileOpen(false)}
-                  className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-2 text-xs font-semibold text-[var(--text-primary)]"
-                >
-                  {item.name}
-                </Link>
-              ))}
-            </div>
+            {NAVBAR_PRODUCTS.length > 0 && (
+              <>
+                <div className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+                  Products
+                </div>
+                <div className="grid grid-cols-2 gap-2">
+                  {NAVBAR_PRODUCTS.map((item) => (
+                    <Link
+                      key={item.name}
+                      href={item.href}
+                      onClick={() => setMobileOpen(false)}
+                      className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-2 text-xs font-semibold text-[var(--text-primary)]"
+                    >
+                      {item.name}
+                    </Link>
+                  ))}
+                </div>
+              </>
+            )}
             <div className="mt-1 flex flex-col gap-2 border-t border-[var(--border-subtle)] pt-3 text-sm font-medium">
               <Link href="/#demos" onClick={() => setMobileOpen(false)}>
                 Websites &amp; Demos

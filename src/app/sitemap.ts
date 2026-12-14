@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { READY_PRODUCTS } from "@/config/products";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = "https://uikeylabs.com";
@@ -6,6 +7,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const routes = [
     "",
     "/pricing",
+    ...READY_PRODUCTS.map((p) => p.href),
     "/about",
     "/contact",
     "/privacy",
