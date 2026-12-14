@@ -18,6 +18,7 @@ import {
   Zap,
 } from "lucide-react";
 import { useApp } from "@/context/AppContext";
+import { PRICING_CONFIG } from "@/lib/pricing-config";
 import { trackEvent } from "@/lib/analytics";
 import {
   DEMO_CATEGORIES,
@@ -171,31 +172,67 @@ export function HomeSections() {
                 Select a sector to preview live responsive architectures tailored for local conversion.
               </p>
             </div>
-            <div className="flex flex-wrap gap-2" role="tablist" aria-label="Industry Categories">
-              {DEMO_CATEGORIES.map((category) => {
-                const active = activeCategory === category;
-                return (
-                  <button
-                    key={category}
-                    type="button"
-                    role="tab"
-                    aria-selected={active}
-                    onClick={() => setActiveCategory(category)}
-                    className={`rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors ${
-                      active
-                        ? "bg-[var(--accent-primary)] text-white"
-                        : "border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-muted)] hover:text-[var(--text-primary)]"
-                    }`}
-                  >
-                    {category}
-                  </button>
-                );
-              })}
+            <div className="flex flex-wrap items-center gap-3">
+              <div
+                className="inline-flex rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-1"
+                role="group"
+                aria-label="Select Demo Currency"
+              >
+                <button
+                  type="button"
+                  onClick={() => setPricingRegion("inr")}
+                  className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
+                    pricingRegion === "inr"
+                      ? "bg-[var(--accent-primary)] text-white"
+                      : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+                  }`}
+                >
+                  India (INR ₹)
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setPricingRegion("usd")}
+                  className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
+                    pricingRegion === "usd"
+                      ? "bg-[var(--accent-primary)] text-white"
+                      : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+                  }`}
+                >
+                  International (USD $)
+                </button>
+              </div>
+              <div className="flex flex-wrap gap-2" role="tablist" aria-label="Industry Categories">
+                {DEMO_CATEGORIES.map((category) => {
+                  const active = activeCategory === category;
+                  return (
+                    <button
+                      key={category}
+                      type="button"
+                      role="tab"
+                      aria-selected={active}
+                      onClick={() => setActiveCategory(category)}
+                      className={`rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors ${
+                        active
+                          ? "bg-[var(--accent-primary)] text-white"
+                          : "border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+                      }`}
+                    >
+                      {category}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
           </div>
 
           <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
-            {visibleDemos.map((demo) => (
+            {visibleDemos.map((demo) => {
+              const tierCfg = PRICING_CONFIG[demo.packageHint];
+              const displayPrice =
+                pricingRegion === "inr"
+                  ? `₹${tierCfg.totalInr.toLocaleString("en-IN")}`
+                  : `$${tierCfg.totalUsd} USD`;
+              return (
               <article
                 key={demo.id}
                 className="corporate-card flex flex-col justify-between overflow-hidden rounded-2xl"
@@ -210,9 +247,14 @@ export function HomeSections() {
                     />
                   </div>
                   <div className="p-5">
-                    <span className="text-[11px] font-semibold uppercase tracking-wider text-[var(--accent-primary)]">
-                      {demo.category}
-                    </span>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-[11px] font-semibold uppercase tracking-wider text-[var(--accent-primary)]">
+                        {demo.category}
+                      </span>
+                      <span className="rounded-md bg-[var(--bg-surface)] px-2 py-0.5 text-xs font-bold text-[var(--text-primary)]">
+                        {displayPrice}
+                      </span>
+                    </div>
                     <h3 className="mt-1 text-base font-bold text-[var(--text-primary)]">
                       {demo.title}
                     </h3>
@@ -229,16 +271,16 @@ export function HomeSections() {
                     <span>Live Demo</span>
                     <ArrowUpRight className="h-3.5 w-3.5" />
                   </a>
-                  <button
-                    type="button"
-                    onClick={() => openProjectModal(demo.packageHint)}
+                  <Link
+                    href={`/payment?tier=${demo.packageHint}&currency=${pricingRegion}`}
                     className="inline-flex flex-1 items-center justify-center rounded-lg bg-[var(--accent-primary)] px-3 py-2 text-xs font-semibold text-white hover:opacity-90"
                   >
-                    Request This Site
-                  </button>
+                    Book ({displayPrice})
+                  </Link>
                 </div>
               </article>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
@@ -248,10 +290,10 @@ export function HomeSections() {
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="mx-auto max-w-2xl text-center">
             <h2 className="text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl">
-              Software Subscription Plans (INR)
+              Software Subscription Plans ({pricingRegion === "inr" ? "India INR" : "International USD"})
             </h2>
             <p className="mt-2 text-sm text-[var(--text-muted)]">
-              Transparent monthly INR subscriptions for UIKEY LABS AI &amp; browser software utilities.
+              Transparent monthly {pricingRegion === "inr" ? "INR" : "USD"} subscriptions for UIKEY LABS AI &amp; browser software utilities.
             </p>
           </div>
 
@@ -274,10 +316,10 @@ export function HomeSections() {
                   </div>
                   <div className="mt-4 flex items-baseline gap-1.5">
                     <span className="text-3xl font-extrabold text-[var(--text-primary)]">
-                      {plan.priceInr}
+                      {pricingRegion === "inr" ? plan.priceInr : `${plan.usdPrice} USD`}
                     </span>
                     <span className="text-sm font-medium text-[var(--text-muted)]">
-                      {plan.period} ({plan.usdPrice} USD)
+                      {plan.period}
                     </span>
                   </div>
                   <p className="mt-1 text-xs text-[var(--text-muted)]">{plan.summary}</p>
