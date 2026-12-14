@@ -66,6 +66,7 @@ export async function POST(req: Request) {
       customerPhone: data.phone,
       businessName: data.businessName,
       serviceDescription: pricing.description,
+      note: data.note,
     });
 
     return NextResponse.json({

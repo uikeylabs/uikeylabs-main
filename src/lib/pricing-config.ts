@@ -21,6 +21,7 @@ export interface PricingConfigItem {
   deliveryTimeline: string;
   serviceDescriptionInr: string;
   serviceDescriptionUsd: string;
+  features: string[];
 }
 
 /**
@@ -40,6 +41,12 @@ export const PRICING_CONFIG: Record<PaymentTierId, PricingConfigItem> = {
     deliveryTimeline: "3–4 business days",
     serviceDescriptionInr: "Website Development – Starter Package, 50% advance",
     serviceDescriptionUsd: "Website Development – Starter Package, 50% advance",
+    features: [
+      "1-Page mobile-first business website",
+      "Direct WhatsApp inquiry & click-to-call",
+      "Google Map location embed & SSL",
+      "1-Year high-speed global hosting",
+    ],
   },
   growth: {
     id: "growth",
@@ -53,6 +60,12 @@ export const PRICING_CONFIG: Record<PaymentTierId, PricingConfigItem> = {
     deliveryTimeline: "5–7 business days",
     serviceDescriptionInr: "Website Development – Growth Package, 50% advance",
     serviceDescriptionUsd: "Website Development – Growth Package, 50% advance",
+    features: [
+      "5-Page custom industry website & gallery",
+      "Automated WhatsApp booking / order funnel",
+      "Google Business Profile ('Near Me') setup",
+      "Digital QR Standee PDF & web card",
+    ],
   },
   pro: {
     id: "pro",
@@ -66,6 +79,12 @@ export const PRICING_CONFIG: Record<PaymentTierId, PricingConfigItem> = {
     deliveryTimeline: "7–10 business days",
     serviceDescriptionInr: "Website Development – Pro + Local SEO Package, 50% advance",
     serviceDescriptionUsd: "Website Development – Pro + Local SEO Package, 50% advance",
+    features: [
+      "5–8 custom pages + everything in Growth",
+      "Advanced city Local SEO + JSON-LD schema",
+      "Google Search Console & Analytics setup",
+      "3-Month performance reports + 90-day SLA",
+    ],
   },
   kit: {
     id: "kit",
@@ -79,6 +98,11 @@ export const PRICING_CONFIG: Record<PaymentTierId, PricingConfigItem> = {
     deliveryTimeline: "Within 48 hours",
     serviceDescriptionInr: "Digital Starter Kit – Map Pin, Mini Web Card & QR Standee PDF",
     serviceDescriptionUsd: "Digital Starter Kit – Map Pin, Mini Web Card & QR Standee PDF",
+    features: [
+      "Google Business Map Pin setup",
+      "Hosted Mini Digital Business Card",
+      "Printable Shop UPI QR Standee PDF",
+    ],
   },
   "sub-starter": {
     id: "sub-starter",
@@ -92,6 +116,11 @@ export const PRICING_CONFIG: Record<PaymentTierId, PricingConfigItem> = {
     deliveryTimeline: "Instant activation (0–15 mins)",
     serviceDescriptionInr: "UIKEY LABS SaaS Subscription – Starter Plan (1 Month)",
     serviceDescriptionUsd: "UIKEY LABS SaaS Subscription – Starter Plan (1 Month)",
+    features: [
+      "1,000 monthly AI & automation credits",
+      "Access to Uikey PDF Suite & QR tools",
+      "Standard email support",
+    ],
   },
   "sub-pro": {
     id: "sub-pro",
@@ -105,6 +134,11 @@ export const PRICING_CONFIG: Record<PaymentTierId, PricingConfigItem> = {
     deliveryTimeline: "Instant activation (0–15 mins)",
     serviceDescriptionInr: "UIKEY LABS SaaS Subscription – Pro Plan (1 Month)",
     serviceDescriptionUsd: "UIKEY LABS SaaS Subscription – Pro Plan (1 Month)",
+    features: [
+      "5,000 monthly AI & automation credits",
+      "DMFlow, UikeyLeads & Uikey Voice AI access",
+      "Priority email & phone support",
+    ],
   },
   "sub-business": {
     id: "sub-business",
@@ -118,6 +152,11 @@ export const PRICING_CONFIG: Record<PaymentTierId, PricingConfigItem> = {
     deliveryTimeline: "Instant activation (0–15 mins)",
     serviceDescriptionInr: "UIKEY LABS SaaS Subscription – Business Suite (1 Month)",
     serviceDescriptionUsd: "UIKEY LABS SaaS Subscription – Business Suite (1 Month)",
+    features: [
+      "15,000 monthly AI & workflow credits",
+      "All active UIKEY LABS software utilities",
+      "Dedicated onboarding & priority SLA",
+    ],
   },
 };
 

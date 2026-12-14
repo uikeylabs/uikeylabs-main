@@ -55,6 +55,7 @@ function PaymentCheckoutInner() {
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [businessName, setBusinessName] = useState("");
+  const [note, setNote] = useState("");
   const [consent, setConsent] = useState(false);
   const [honeypot, setHoneypot] = useState("");
 
@@ -140,12 +141,13 @@ function PaymentCheckoutInner() {
             const res = await fetch("/api/payments/paypal/create-order", {
               method: "POST",
               headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({
+                body: JSON.stringify({
                 name,
                 email,
                 phone,
                 businessName,
                 tier,
+                note,
                 consent,
                 companyWebsite: honeypot,
               }),
@@ -159,7 +161,7 @@ function PaymentCheckoutInner() {
           onApprove: async (data: { orderID: string }) => {
             setLoading(true);
             try {
-              const res = await fetch("/api/payments/paypal/capture-order", {
+              const res = await fetch("/api/payments/paypal/capture", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({ paypalOrderId: data.orderID }),
@@ -207,6 +209,7 @@ function PaymentCheckoutInner() {
     phone,
     businessName,
     tier,
+    note,
     consent,
     honeypot,
     router,
@@ -230,6 +233,7 @@ function PaymentCheckoutInner() {
           phone,
           businessName,
           tier,
+          note,
           consent,
           companyWebsite: honeypot,
         }),
@@ -415,6 +419,7 @@ function PaymentCheckoutInner() {
             onClick={() => {
               setCurrency("INR");
               setErrorMsg(null);
+              router.replace(`/payment?tier=${tier}&currency=inr`, { scroll: false });
             }}
             className={`rounded-lg px-4 py-2 text-xs font-semibold transition-colors ${
               currency === "INR"
@@ -429,6 +434,7 @@ function PaymentCheckoutInner() {
             onClick={() => {
               setCurrency("USD");
               setErrorMsg(null);
+              router.replace(`/payment?tier=${tier}&currency=usd`, { scroll: false });
             }}
             className={`rounded-lg px-4 py-2 text-xs font-semibold transition-colors ${
               currency === "USD"
@@ -465,7 +471,13 @@ function PaymentCheckoutInner() {
               </label>
               <select
                 value={tier}
-                onChange={(e) => setTier(resolveTier(e.target.value))}
+                onChange={(e) => {
+                  const nextTier = resolveTier(e.target.value);
+                  setTier(nextTier);
+                  router.replace(`/payment?tier=${nextTier}&currency=${currency.toLowerCase()}`, {
+                    scroll: false,
+                  });
+                }}
                 className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-3 py-2.5 text-sm text-[var(--text-primary)]"
               >
                 {Object.values(PRICING_CONFIG).map((item) => (
@@ -538,6 +550,19 @@ function PaymentCheckoutInner() {
               </div>
             </div>
 
+            <div>
+              <label className="mb-1 block text-xs font-medium text-[var(--text-muted)]">
+                Optional Project Note
+              </label>
+              <textarea
+                rows={2}
+                value={note}
+                onChange={(e) => setNote(e.target.value)}
+                placeholder="Any specific requirements, domain name, or preferred launch date..."
+                className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-3 py-2 text-sm text-[var(--text-primary)]"
+              />
+            </div>
+
             {/* Mandatory Legal Consent Checkbox */}
             <label className="flex cursor-pointer items-start gap-2.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)] p-3 text-xs text-[var(--text-muted)]">
               <input
@@ -554,15 +579,15 @@ function PaymentCheckoutInner() {
                 ,{" "}
                 <Link href="/privacy" className="font-semibold text-[var(--accent-primary)] hover:underline">
                   Privacy Policy
-                </Link>
-                , and{" "}
+                </Link>{" "}
+                and{" "}
                 <Link
                   href="/refund-policy"
                   className="font-semibold text-[var(--accent-primary)] hover:underline"
                 >
-                  Refund Policy
+                  Refund &amp; Cancellation Policy
                 </Link>
-                . I understand this is a digital service with no physical shipping.
+                .
               </span>
             </label>
 
@@ -587,7 +612,7 @@ function PaymentCheckoutInner() {
                 </span>
               </div>
               <div className="flex justify-between gap-2">
-                <span className="text-[var(--text-muted)]">Total Package Value</span>
+                <span className="text-[var(--text-muted)]">Full Price</span>
                 <span className="font-medium text-[var(--text-primary)]">
                   {currency === "USD"
                     ? `$${payable.totalAmount} USD`
@@ -595,21 +620,41 @@ function PaymentCheckoutInner() {
                 </span>
               </div>
               <div className="flex justify-between gap-2">
-                <span className="text-[var(--text-muted)]">Billing Type</span>
-                <span className="font-medium text-[var(--text-primary)]">
-                  {tierInfo.billingType === "advance_50"
-                    ? "50% Booking Advance"
-                    : tierInfo.billingType === "monthly_subscription"
-                    ? "Monthly Subscription"
-                    : "One-Time Full Payment"}
+                <span className="text-[var(--text-muted)]">Advance Due Now</span>
+                <span className="font-semibold text-[var(--text-primary)]">
+                  {currency === "USD"
+                    ? `$${payable.amount} USD`
+                    : `₹${payable.amount.toLocaleString("en-IN")} INR`}
                 </span>
               </div>
               <div className="flex justify-between gap-2">
-                <span className="text-[var(--text-muted)]">Delivery</span>
+                <span className="text-[var(--text-muted)]">Remaining Before Handover</span>
+                <span className="font-medium text-[var(--text-primary)]">
+                  {currency === "USD"
+                    ? `$${Math.max(0, payable.totalAmount - payable.amount)} USD`
+                    : `₹${Math.max(0, payable.totalAmount - payable.amount).toLocaleString("en-IN")} INR`}
+                </span>
+              </div>
+              <div className="flex justify-between gap-2">
+                <span className="text-[var(--text-muted)]">Delivery Timeline</span>
                 <span className="font-medium text-[var(--text-primary)]">
                   {tierInfo.deliveryTimeline}
                 </span>
               </div>
+            </div>
+
+            <div className="mt-4 border-b border-[var(--border-subtle)] pb-4">
+              <div className="text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+                What is Included
+              </div>
+              <ul className="mt-2 space-y-1.5 text-xs text-[var(--text-muted)]">
+                {tierInfo.features.map((feat) => (
+                  <li key={feat} className="flex items-start gap-1.5">
+                    <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-500" />
+                    <span>{feat}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
 
             <div className="mt-4 flex items-baseline justify-between">
@@ -661,9 +706,17 @@ function PaymentCheckoutInner() {
                 </div>
               )}
 
-              <div className="flex items-center justify-center gap-1.5 text-[11px] text-[var(--text-muted)]">
-                <ShieldCheck className="h-3.5 w-3.5 text-emerald-500" />
-                <span>256-bit SSL • Zero card details stored on UIKEY LABS servers</span>
+              <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
+                <span className="inline-flex items-center gap-1 rounded border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-2 py-0.5 text-[11px] font-bold text-[#072654] dark:text-sky-400">
+                  Razorpay
+                </span>
+                <span className="inline-flex items-center gap-1 rounded border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-2 py-0.5 text-[11px] font-bold text-[#003087] dark:text-blue-400">
+                  PayPal
+                </span>
+              </div>
+              <div className="flex items-center justify-center gap-1.5 text-center text-[11px] text-[var(--text-muted)]">
+                <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-emerald-500" />
+                <span>Payments are processed securely by Razorpay and PayPal. We never store your card details.</span>
               </div>
             </div>
           </div>

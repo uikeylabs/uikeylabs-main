@@ -3,6 +3,7 @@ import Link from "next/link";
 import { CheckCircle2, FileText } from "lucide-react";
 import { BUSINESS_INFO } from "@/lib/business-info";
 import { getOrderByCode } from "@/lib/orders";
+import { PaymentTierId, PRICING_CONFIG } from "@/lib/pricing-config";
 
 export const metadata: Metadata = {
   title: "Payment Successful",
@@ -19,6 +20,8 @@ export default async function PaymentSuccessPage({
   const order = orderCode ? await getOrderByCode(orderCode) : null;
 
   const symbol = order?.currency === "USD" ? "$" : "₹";
+  const tierConfig = order?.tier ? PRICING_CONFIG[order.tier as PaymentTierId] : null;
+  const deliveryTimeline = tierConfig?.deliveryTimeline || "3–7 business days";
 
   return (
     <main className="mx-auto max-w-2xl px-4 py-16 sm:px-6 sm:py-20">
@@ -36,7 +39,7 @@ export default async function PaymentSuccessPage({
         {order ? (
           <div className="mt-6 space-y-2.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)] p-5 text-left text-xs">
             <div className="flex justify-between">
-              <span className="text-[var(--text-muted)]">Order Code</span>
+              <span className="text-[var(--text-muted)]">Order ID</span>
               <span className="font-mono font-bold text-[var(--text-primary)]">
                 {order.order_code}
               </span>
@@ -55,6 +58,12 @@ export default async function PaymentSuccessPage({
               </span>
             </div>
             <div className="flex justify-between">
+              <span className="text-[var(--text-muted)]">Delivery Timeline</span>
+              <span className="font-semibold text-[var(--text-primary)]">
+                {deliveryTimeline}
+              </span>
+            </div>
+            <div className="flex justify-between">
               <span className="text-[var(--text-muted)]">Gateway &amp; Payment ID</span>
               <span className="font-mono text-[var(--text-primary)]">
                 {order.gateway.toUpperCase()} • {order.gateway_payment_id || "Verified"}
@@ -63,9 +72,21 @@ export default async function PaymentSuccessPage({
           </div>
         ) : (
           <div className="mt-6 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)] p-4 text-xs text-[var(--text-muted)]">
-            Order Reference: <strong className="text-[var(--text-primary)]">{orderCode || "Confirmed"}</strong>
+            Order Reference:{" "}
+            <strong className="text-[var(--text-primary)]">{orderCode || "Confirmed"}</strong>
           </div>
         )}
+
+        <div className="mt-6 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)] p-5 text-left">
+          <h2 className="text-xs font-bold uppercase tracking-wider text-[var(--text-primary)]">
+            What Happens Next
+          </h2>
+          <ol className="mt-2.5 list-decimal space-y-1.5 pl-4 text-xs text-[var(--text-muted)]">
+            <li>Our team will contact you within 24 hours via email/WhatsApp to collect your logo, text, and business details.</li>
+            <li>Delivery timeline ({deliveryTimeline}) starts once your advance and required content are received.</li>
+            <li>You will review the live staging link before final handover and remaining balance settlement.</li>
+          </ol>
+        </div>
 
         <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
           {orderCode && (

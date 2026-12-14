@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { BUSINESS_INFO } from "@/lib/business-info";
 
 export const metadata: Metadata = {
-  title: "Refund, Cancellation & Delivery Policy",
+  title: "Refund & Cancellation Policy",
   description:
-    "Digital delivery timeline, subscription cancellation rules, and 5–7 business day refund processing policy for UIKEY LABS.",
+    "Refund & Cancellation Policy for UIKEY LABS covering 50% advance terms, cancellations, failed payments, and 5–7 business day refund processing.",
   alternates: { canonical: "https://uikeylabs.com/refund-policy" },
 };
 
@@ -12,61 +12,93 @@ export default function RefundPolicyPage() {
   return (
     <main className="mx-auto max-w-3xl px-4 py-16 sm:px-6 sm:py-20">
       <h1 className="text-3xl font-extrabold tracking-tight text-[var(--text-primary)]">
-        Refund, Cancellation &amp; Delivery Policy
+        Refund &amp; Cancellation Policy
       </h1>
       <p className="mt-2 text-xs text-[var(--text-muted)]">
-        Last Updated: December 9, 2026 • {BUSINESS_INFO.legalName} ({BUSINESS_INFO.udyamNumber})
+        Last updated: December 2026 • {BUSINESS_INFO.legalName} ({BUSINESS_INFO.entityType}, Udyam Reg: {BUSINESS_INFO.udyamNumber})
+      </p>
+      <p className="mt-4 text-sm leading-relaxed text-[var(--text-muted)]">
+        {BUSINESS_INFO.legalName} ({BUSINESS_INFO.entityType}, Udyam Reg: {BUSINESS_INFO.udyamNumber}) provides website development and digital services. This policy explains how cancellations and refunds work for payments made on uikeylabs.com.
       </p>
 
       <div className="mt-8 space-y-5">
         <section className="corporate-card rounded-2xl p-6">
           <h2 className="text-base font-bold text-[var(--text-primary)]">
-            1. Digital Delivery Policy
+            1. Payment structure
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">
-            All SaaS subscriptions, AI credits, and digital utilities offered by UIKEY LABS are delivered online. Access and credits are provisioned instantaneously (within{" "}
-            <strong>0–15 minutes</strong>) upon successful payment confirmation. No physical shipping applies.
+            Projects start with a 50% advance paid through Razorpay (INR) or PayPal (USD). The remaining 50% is due before final handover or go-live.
           </p>
         </section>
 
         <section className="corporate-card rounded-2xl p-6">
           <h2 className="text-base font-bold text-[var(--text-primary)]">
-            2. Subscription Cancellation Policy
+            2. Cancellation before work starts
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">
-            Users may cancel recurring subscriptions anytime from their account dashboard or by emailing{" "}
-            <a href={BUSINESS_INFO.emailHref} className="font-semibold text-[var(--accent-primary)] hover:underline">
-              {BUSINESS_INFO.email}
-            </a>{" "}
-            before the next billing cycle. Upon cancellation, your plan remains active until the end of the current paid period and will not auto-renew.
+            If you cancel within 24 hours of payment and work has not started, you get a full refund of the advance.
           </p>
         </section>
 
         <section className="corporate-card rounded-2xl p-6">
           <h2 className="text-base font-bold text-[var(--text-primary)]">
-            3. Advance Refund Eligibility, Non-Refundable Cases &amp; Timeline
+            3. Cancellation after work starts
           </h2>
-          <ul className="mt-2 list-disc space-y-2 pl-5 text-sm leading-relaxed text-[var(--text-muted)]">
-            <li>
-              <strong>When Advance is Refundable:</strong> 100% of the booking advance is refundable if (a) a payment is deducted without order activation, (b) UIKEY LABS is unable to initiate your project within 48 hours of kickoff, or (c) you request cancellation within <strong>7 days</strong> of purchase before design/development work or SaaS credit consumption has commenced.
-            </li>
-            <li>
-              <strong>When Advance is Non-Refundable:</strong> Once custom website design, development, domain/hosting provisioning, or staging preview delivery has begun (or SaaS AI credits have been substantially used), the 50% project advance is non-refundable as engineering resources are already allocated.
-            </li>
-            <li>
-              <strong>Refund Timeline &amp; Method:</strong> Approved refunds are processed within <strong>5–7 business days</strong> and credited strictly back to your <strong>original payment method</strong> (via Razorpay for INR UPI/Card/Netbanking or PayPal for USD payments).
-            </li>
-          </ul>
-          <p className="mt-3 text-xs text-[var(--text-muted)]">
-            To request a refund, email{" "}
+          <p className="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">
+            Once design or development has begun, the advance is non-refundable, because it covers time, planning and resources already spent. If work done is less than the advance, the unused balance is refunded.
+          </p>
+        </section>
+
+        <section className="corporate-card rounded-2xl p-6">
+          <h2 className="text-base font-bold text-[var(--text-primary)]">
+            4. Refund after delivery
+          </h2>
+          <p className="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">
+            Delivered digital work (websites, files, designs) is not refundable once handed over. We offer revisions as listed in your package to fix issues.
+          </p>
+        </section>
+
+        <section className="corporate-card rounded-2xl p-6">
+          <h2 className="text-base font-bold text-[var(--text-primary)]">
+            5. When we cancel or fail to deliver
+          </h2>
+          <p className="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">
+            If UIKEY LABS cannot deliver the agreed service for reasons on our side, you receive a full refund of the amount paid for the undelivered part.
+          </p>
+        </section>
+
+        <section className="corporate-card rounded-2xl p-6">
+          <h2 className="text-base font-bold text-[var(--text-primary)]">
+            6. Duplicate or failed payments
+          </h2>
+          <p className="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">
+            If you are charged twice or the payment is debited but the order fails, the extra or failed amount is refunded in full.
+          </p>
+        </section>
+
+        <section className="corporate-card rounded-2xl p-6">
+          <h2 className="text-base font-bold text-[var(--text-primary)]">
+            7. How refunds are processed
+          </h2>
+          <p className="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">
+            Approved refunds go back to the original payment method (Razorpay or PayPal). Please allow 5–7 business days after approval for the amount to reach your account; bank timelines may vary.
+          </p>
+        </section>
+
+        <section className="corporate-card rounded-2xl p-6">
+          <h2 className="text-base font-bold text-[var(--text-primary)]">
+            8. How to request a refund
+          </h2>
+          <p className="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">
+            Email{" "}
             <a href={BUSINESS_INFO.emailHref} className="font-semibold text-[var(--accent-primary)] hover:underline">
               {BUSINESS_INFO.email}
             </a>{" "}
-            with your Order Code and payment ID, or call{" "}
+            or call{" "}
             <a href={BUSINESS_INFO.phoneHref} className="font-semibold text-[var(--accent-primary)] hover:underline">
               {BUSINESS_INFO.phoneDisplay}
-            </a>
-            .
+            </a>{" "}
+            with your name, payment ID and reason. We reply within 2 business days.
           </p>
         </section>
       </div>

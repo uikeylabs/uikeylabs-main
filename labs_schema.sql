@@ -165,11 +165,14 @@ CREATE TABLE IF NOT EXISTS public.labs_orders (
   customer_phone TEXT NOT NULL,
   business_name TEXT NOT NULL,
   service_description TEXT NOT NULL,
+  note TEXT,
   encrypted_metadata TEXT,
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   paid_at TIMESTAMPTZ
 );
+
+ALTER TABLE public.labs_orders ADD COLUMN IF NOT EXISTS note TEXT;
 
 -- 6. Idempotent Webhook Events Log
 CREATE TABLE IF NOT EXISTS public.labs_webhook_events (
@@ -185,6 +188,7 @@ CREATE TABLE IF NOT EXISTS public.labs_webhook_events (
 
 CREATE INDEX IF NOT EXISTS idx_labs_orders_order_code ON public.labs_orders(order_code);
 CREATE INDEX IF NOT EXISTS idx_labs_orders_gateway_order_id ON public.labs_orders(gateway_order_id);
+CREATE UNIQUE INDEX IF NOT EXISTS idx_labs_orders_gateway_payment_id ON public.labs_orders(gateway_payment_id) WHERE gateway_payment_id IS NOT NULL;
 CREATE INDEX IF NOT EXISTS idx_labs_orders_customer_email ON public.labs_orders(customer_email);
 CREATE INDEX IF NOT EXISTS idx_labs_webhook_events_lookup ON public.labs_webhook_events(gateway, event_id);
 

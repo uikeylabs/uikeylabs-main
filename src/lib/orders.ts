@@ -23,6 +23,7 @@ export interface OrderRecord {
   customer_phone: string;
   business_name: string;
   service_description: string;
+  note?: string | null;
   created_at: string;
   updated_at: string;
   paid_at: string | null;
@@ -52,6 +53,7 @@ export async function createOrderRecord(input: {
   customerPhone: string;
   businessName: string;
   serviceDescription: string;
+  note?: string;
 }): Promise<OrderRecord> {
   const now = new Date().toISOString();
   const encryptedMeta = encryptMetadata({
@@ -78,10 +80,11 @@ export async function createOrderRecord(input: {
         customer_phone: input.customerPhone,
         business_name: input.businessName,
         service_description: input.serviceDescription,
+        note: input.note || null,
         encrypted_metadata: encryptedMeta,
       })
       .select(
-        "id, order_code, tier, currency, amount, gateway, gateway_order_id, gateway_payment_id, status, customer_name, customer_email, customer_phone, business_name, service_description, created_at, updated_at, paid_at"
+        "id, order_code, tier, currency, amount, gateway, gateway_order_id, gateway_payment_id, status, customer_name, customer_email, customer_phone, business_name, service_description, note, created_at, updated_at, paid_at"
       )
       .single();
 
@@ -111,6 +114,7 @@ export async function createOrderRecord(input: {
     customer_phone: input.customerPhone,
     business_name: input.businessName,
     service_description: input.serviceDescription,
+    note: input.note || null,
     created_at: now,
     updated_at: now,
     paid_at: null,
