@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { ChevronDown, Menu, Moon, Sun, X } from "lucide-react";
 import { useApp } from "@/context/AppContext";
@@ -19,11 +19,17 @@ export function BrandMark() {
 }
 
 export function Navbar() {
-  const { theme, toggleTheme, lang, toggleLang, user, setAuthModalOpen, openProjectModal } =
+  const { theme, toggleTheme, user, authModalOpen, setAuthModalOpen, openProjectModal } =
     useApp();
   const [productsOpen, setProductsOpen] = useState(false);
   const [toolsOpen, setToolsOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  useEffect(() => {
+    if (authModalOpen) {
+      setMobileOpen(false);
+    }
+  }, [authModalOpen]);
 
   return (
     <header className="sticky top-0 z-50 h-16 border-b border-[var(--border-subtle)] bg-white/95 backdrop-blur-md dark:bg-[#090D16]/95">
@@ -131,15 +137,6 @@ export function Navbar() {
             className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)] transition-colors hover:border-[var(--accent-primary)]"
           >
             {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
-          </button>
-
-          <button
-            type="button"
-            onClick={toggleLang}
-            aria-label="Toggle Language"
-            className="inline-flex h-9 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--accent-primary)]"
-          >
-            {lang === "en" ? "EN / हिं" : "हिं / EN"}
           </button>
 
           {user ? (

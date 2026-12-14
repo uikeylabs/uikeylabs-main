@@ -110,10 +110,10 @@ export default function ContactPage() {
             </div>
             <div>
               <dt className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
-                Registered Address
+                Location
               </dt>
               <dd className="mt-1 leading-relaxed text-[var(--text-muted)]">
-                {BUSINESS_INFO.addressFull}
+                Betul, Madhya Pradesh, India (Full registered address in footer)
               </dd>
             </div>
           </dl>
