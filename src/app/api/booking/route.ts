@@ -33,16 +33,37 @@ export async function POST(req: Request) {
   }
 
   const normalizedEmail =
-    typeof rawBody.contactEmail === "string" ? rawBody.contactEmail.trim() : "";
+    (typeof rawBody.contactEmail === "string" && rawBody.contactEmail.trim()) ||
+    (typeof rawBody.email === "string" && rawBody.email.trim()) ||
+    "";
+  const rawPhone =
+    (typeof rawBody.contactPhone === "string" && rawBody.contactPhone.trim()) ||
+    (typeof rawBody.phone === "string" && rawBody.phone.trim()) ||
+    "";
   const rawClientName =
     (typeof rawBody.clientName === "string" && rawBody.clientName.trim()) ||
     (typeof rawBody.fullName === "string" && rawBody.fullName.trim()) ||
     (typeof rawBody.name === "string" && rawBody.name.trim()) ||
-    (normalizedEmail ? normalizedEmail.split("@")[0] : "");
+    (normalizedEmail ? normalizedEmail.split("@")[0] : "") ||
+    "Client";
+  const rawUtr =
+    (typeof rawBody.utrReference === "string" && rawBody.utrReference.trim()) ||
+    (typeof rawBody.utr === "string" && rawBody.utr.trim()) ||
+    "";
+  const rawNotes =
+    (typeof rawBody.notes === "string" && rawBody.notes.trim()) ||
+    (typeof rawBody.projectNote === "string" && rawBody.projectNote.trim()) ||
+    "";
 
   const parsed = bookingSchema.safeParse({
     ...rawBody,
     clientName: rawClientName,
+    businessName:
+      (typeof rawBody.businessName === "string" && rawBody.businessName.trim()) || "Individual",
+    contactPhone: rawPhone,
+    contactEmail: normalizedEmail,
+    utrReference: rawUtr,
+    notes: rawNotes,
   });
   if (!parsed.success) {
     return NextResponse.json(
@@ -62,22 +83,44 @@ export async function POST(req: Request) {
 
   const supabase = getSupabaseAdmin();
   if (supabase) {
-    const { data: orderRow, error: orderErr } = await supabase
-      .from("labs_project_orders")
-      .insert({
-        order_code: orderCode,
-        client_name: data.clientName,
-        business_name: data.businessName,
-        contact_phone: data.contactPhone,
-        contact_email: data.contactEmail,
-        package_tier: data.packageTier,
-        total_inr: totalInr,
-        advance_inr: data.amountInr,
-        status: "pending_advance",
-        encrypted_notes: encryptedNotes,
-      })
-      .select("id")
-      .single();
+    const insertPayload: Record<string, unknown> = {
+      order_code: orderCode,
+      client_name: data.clientName || "Client",
+      client_email: data.contactEmail || "",
+      client_phone: data.contactPhone || "Not Provided",
+      business_name: data.businessName || "Individual",
+      contact_phone: data.contactPhone || "Not Provided",
+      contact_email: data.contactEmail || "",
+      package_tier: data.packageTier,
+      total_inr: totalInr,
+      advance_inr: data.amountInr,
+      status: "pending_advance",
+      notes: data.notes || "",
+      encrypted_notes: encryptedNotes,
+    };
+
+    let orderRow: { id: string } | null = null;
+    let orderErr: { code?: string; message?: string } | null = null;
+
+    for (let attempt = 0; attempt < 5; attempt++) {
+      const res = await supabase
+        .from("labs_project_orders")
+        .insert(insertPayload)
+        .select("id")
+        .single();
+      orderRow = res.data;
+      orderErr = res.error;
+      if (!orderErr) break;
+
+      const missingMatch =
+        orderErr.message?.match(/Could not find the '([^']+)' column/i) ||
+        orderErr.message?.match(/column "([^"]+)" of relation/i);
+      if (missingMatch?.[1] && missingMatch[1] in insertPayload) {
+        delete insertPayload[missingMatch[1]];
+        continue;
+      }
+      break;
+    }
 
     if (orderErr || !orderRow) {
       console.error("[api/booking] Supabase labs_project_orders insert error:", orderErr);
