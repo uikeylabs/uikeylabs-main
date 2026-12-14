@@ -254,7 +254,14 @@ function PaymentCheckoutInner() {
       const createData = await createRes.json();
 
       if (!createRes.ok) {
-        setErrorMsg(createData.error || "Unable to start Razorpay checkout.");
+        if (createData.code === "GATEWAY_NOT_CONFIGURED") {
+          setShowUpiFallback(true);
+          setErrorMsg(
+            "Online card/UPI gateway checkout is currently undergoing final activation. Please use the Direct UPI QR option below or email support@uikeylabs.com for an instant payment link."
+          );
+        } else {
+          setErrorMsg(createData.error || "Unable to start Razorpay checkout.");
+        }
         setLoading(false);
         return;
       }

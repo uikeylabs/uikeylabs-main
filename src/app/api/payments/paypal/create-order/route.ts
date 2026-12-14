@@ -38,7 +38,8 @@ export async function POST(req: Request) {
       {
         ok: false,
         code: "GATEWAY_NOT_CONFIGURED",
-        error: "PayPal is not configured yet on this environment. Please add PAYPAL_CLIENT_ID and PAYPAL_CLIENT_SECRET.",
+        error:
+          "Online PayPal checkout is currently undergoing final activation. Please email support@uikeylabs.com for an instant international payment link.",
       },
       { status: 503 }
     );

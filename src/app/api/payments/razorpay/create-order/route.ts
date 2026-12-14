@@ -38,7 +38,8 @@ export async function POST(req: Request) {
       {
         ok: false,
         code: "GATEWAY_NOT_CONFIGURED",
-        error: "Razorpay is not configured yet on this environment. Please add RAZORPAY_KEY_ID and RAZORPAY_KEY_SECRET.",
+        error:
+          "Online card/UPI gateway checkout is currently undergoing final activation. Please use the Direct UPI QR option below or email support@uikeylabs.com for an instant payment link.",
       },
       { status: 503 }
     );
