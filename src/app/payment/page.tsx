@@ -414,6 +414,7 @@ function PaymentCheckoutInner() {
           businessName: businessName.trim() || "Individual",
           projectNote: note.trim(),
           notes: note.trim(),
+          packageName: PRICING_CONFIG[tier].name,
           tier,
           currency: "INR",
           amount: PRICING_CONFIG[tier].advanceInr,

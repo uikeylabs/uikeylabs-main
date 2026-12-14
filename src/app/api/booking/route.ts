@@ -4,6 +4,7 @@ import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 import { encryptMetadata } from "@/lib/security";
 import { getSupabaseAdmin } from "@/lib/supabase-admin";
 import { sendTelegramAlert } from "@/lib/telegram";
+import { PRICING_CONFIG, resolveTier } from "@/lib/pricing-config";
 import { bookingSchema } from "@/lib/validators";
 
 const TIER_TOTALS: Record<string, number> = {
@@ -75,6 +76,15 @@ export async function POST(req: Request) {
   const data = parsed.data;
   const orderCode = `UL-${crypto.randomBytes(3).toString("hex").toUpperCase()}`;
   const totalInr = TIER_TOTALS[data.packageTier] ?? data.amountInr;
+  const rawTier =
+    typeof rawBody.tier === "string" && rawBody.tier.trim()
+      ? rawBody.tier.trim()
+      : data.packageTier;
+  const resolvedTierId = resolveTier(rawTier);
+  const packageName =
+    (typeof rawBody.packageName === "string" && rawBody.packageName.trim()) ||
+    PRICING_CONFIG[resolvedTierId]?.name ||
+    "Growth Website Package";
   const encryptedNotes = encryptMetadata({
     notes: data.notes || "",
     contactEmail: data.contactEmail || null,
@@ -86,23 +96,36 @@ export async function POST(req: Request) {
     const insertPayload: Record<string, unknown> = {
       order_code: orderCode,
       client_name: data.clientName || "Client",
-      client_email: data.contactEmail || "",
+      client_email: data.contactEmail || "client@uikeylabs.com",
       client_phone: data.contactPhone || "Not Provided",
       business_name: data.businessName || "Individual",
       contact_phone: data.contactPhone || "Not Provided",
-      contact_email: data.contactEmail || "",
+      contact_email: data.contactEmail || "client@uikeylabs.com",
+      package_name: packageName,
       package_tier: data.packageTier,
+      tier: rawTier,
+      currency: "INR",
+      amount: Number(data.amountInr) || 4999,
+      total_amount: Number(totalInr) || 9999,
+      advance_amount: Number(data.amountInr) || 4999,
       total_inr: totalInr,
       advance_inr: data.amountInr,
+      utr: data.utrReference || "",
+      utr_number: data.utrReference || "",
+      payment_reference: data.utrReference || "",
+      payment_method: "UPI_DIRECT",
+      gateway: "UPI_DIRECT",
       status: "pending_advance",
+      payment_status: "pending_verification",
       notes: data.notes || "",
+      project_note: data.notes || "",
       encrypted_notes: encryptedNotes,
     };
 
     let orderRow: { id: string } | null = null;
     let orderErr: { code?: string; message?: string } | null = null;
 
-    for (let attempt = 0; attempt < 5; attempt++) {
+    for (let attempt = 0; attempt < 25; attempt++) {
       const res = await supabase
         .from("labs_project_orders")
         .insert(insertPayload)
