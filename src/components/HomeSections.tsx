@@ -57,11 +57,14 @@ function ProductIcon({ kind }: { kind: ProductItem["icon"] }) {
 
 export function HomeSections() {
   const { lang, openProjectModal } = useApp();
-  const [activeCategory, setActiveCategory] = useState<DemoCategory>("Healthcare");
+  const [activeCategory, setActiveCategory] = useState<"All" | DemoCategory>("All");
   const [compareOpen, setCompareOpen] = useState(false);
   const [pricingRegion, setPricingRegion] = useState<"inr" | "usd">("inr");
 
-  const visibleDemos = INDUSTRY_DEMOS.filter((d) => d.category === activeCategory).slice(0, 3);
+  const visibleDemos =
+    activeCategory === "All"
+      ? INDUSTRY_DEMOS
+      : INDUSTRY_DEMOS.filter((d) => d.category === activeCategory);
 
   return (
     <main>
@@ -166,57 +169,56 @@ export function HomeSections() {
                 Select a sector to preview live responsive architectures tailored for local conversion.
               </p>
             </div>
-            <div className="flex flex-wrap items-center gap-3">
-              <div
-                className="inline-flex rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-1"
-                role="group"
-                aria-label="Select Demo Currency"
+            <div
+              className="inline-flex self-start rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-1 sm:self-auto"
+              role="group"
+              aria-label="Select Demo Currency"
+            >
+              <button
+                type="button"
+                onClick={() => setPricingRegion("inr")}
+                className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
+                  pricingRegion === "inr"
+                    ? "bg-[var(--accent-primary)] text-white"
+                    : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+                }`}
               >
-                <button
-                  type="button"
-                  onClick={() => setPricingRegion("inr")}
-                  className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
-                    pricingRegion === "inr"
-                      ? "bg-[var(--accent-primary)] text-white"
-                      : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
-                  }`}
-                >
-                  India (INR ₹)
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setPricingRegion("usd")}
-                  className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
-                    pricingRegion === "usd"
-                      ? "bg-[var(--accent-primary)] text-white"
-                      : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
-                  }`}
-                >
-                  International (USD $)
-                </button>
-              </div>
-              <div className="flex flex-wrap gap-2" role="tablist" aria-label="Industry Categories">
-                {DEMO_CATEGORIES.map((category) => {
-                  const active = activeCategory === category;
-                  return (
-                    <button
-                      key={category}
-                      type="button"
-                      role="tab"
-                      aria-selected={active}
-                      onClick={() => setActiveCategory(category)}
-                      className={`rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors ${
-                        active
-                          ? "bg-[var(--accent-primary)] text-white"
-                          : "border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-muted)] hover:text-[var(--text-primary)]"
-                      }`}
-                    >
-                      {category}
-                    </button>
-                  );
-                })}
-              </div>
+                India (INR ₹)
+              </button>
+              <button
+                type="button"
+                onClick={() => setPricingRegion("usd")}
+                className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
+                  pricingRegion === "usd"
+                    ? "bg-[var(--accent-primary)] text-white"
+                    : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+                }`}
+              >
+                International (USD $)
+              </button>
             </div>
+          </div>
+
+          <div className="mt-6 flex flex-wrap gap-2" role="tablist" aria-label="Industry Categories">
+            {(["All", ...DEMO_CATEGORIES] as const).map((category) => {
+              const active = activeCategory === category;
+              return (
+                <button
+                  key={category}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => setActiveCategory(category)}
+                  className={`rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors ${
+                    active
+                      ? "bg-[var(--accent-primary)] text-white"
+                      : "border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+                  }`}
+                >
+                  {category === "All" ? `All (${INDUSTRY_DEMOS.length})` : category}
+                </button>
+              );
+            })}
           </div>
 
           <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
