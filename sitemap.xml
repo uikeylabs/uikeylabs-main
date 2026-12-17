@@ -19,32 +19,32 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://uikeylabs.com/privacy-policy</loc>
-    <lastmod>2026-11-30</lastmod>
+    <loc>https://uikeylabs.com/pricing</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://uikeylabs.com/privacy</loc>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://uikeylabs.com/terms</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://uikeylabs.com/refund</loc>
-    <lastmod>2026-11-30</lastmod>
+    <loc>https://uikeylabs.com/refund-policy</loc>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://uikeylabs.com/shipping</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://uikeylabs.com/legal</loc>
-    <lastmod>2026-11-30</lastmod>
+    <loc>https://uikeylabs.com/security</loc>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>

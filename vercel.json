@@ -1,4 +1,24 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "framework": "nextjs"
+  "framework": "nextjs",
+  "cleanUrls": true,
+  "redirects": [
+    { "source": "/index.html", "destination": "/", "statusCode": 301 },
+    { "source": "/about.html", "destination": "/about", "statusCode": 301 },
+    { "source": "/contact.html", "destination": "/contact", "statusCode": 301 },
+    { "source": "/pricing.html", "destination": "/pricing", "statusCode": 301 },
+    { "source": "/privacy.html", "destination": "/privacy", "statusCode": 301 },
+    { "source": "/privacy-policy", "destination": "/privacy", "statusCode": 301 },
+    { "source": "/privacy-policy.html", "destination": "/privacy", "statusCode": 301 },
+    { "source": "/terms.html", "destination": "/terms", "statusCode": 301 },
+    { "source": "/refund.html", "destination": "/refund-policy", "statusCode": 301 },
+    { "source": "/refund-policy.html", "destination": "/refund-policy", "statusCode": 301 },
+    { "source": "/shipping.html", "destination": "/refund-policy", "statusCode": 301 },
+    { "source": "/legal.html", "destination": "/security", "statusCode": 301 },
+    { "source": "/merchant-qr.html", "destination": "/merchant-qr", "statusCode": 301 },
+    { "source": "/quote.html", "destination": "/quote", "statusCode": 301 },
+    { "source": "/payment.html", "destination": "/payment", "statusCode": 301 },
+    { "source": "/dashboard.html", "destination": "/portal", "statusCode": 301 },
+    { "source": "/login.html", "destination": "/login", "statusCode": 301 }
+  ]
 }
