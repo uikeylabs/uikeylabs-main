@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -10,6 +10,7 @@ import {
   ChevronUp,
   FileText,
   Lock,
+  MessageCircle,
   MessageSquare,
   Mic,
   Music,
@@ -63,6 +64,48 @@ export function HomeSections() {
   const [compareOpen, setCompareOpen] = useState(false);
   const [pricingRegion, setPricingRegion] = useState<"inr" | "usd">("inr");
 
+  // Quick Home Enquiry Form state
+  const enquiryStartedAtRef = useRef<number>(Date.now());
+  const [inqName, setInqName] = useState("");
+  const [inqPhone, setInqPhone] = useState("");
+  const [inqPackage, setInqPackage] = useState("Growth (₹9,999 / $299)");
+  const [inqNote, setInqNote] = useState("");
+  const [inqSubmitting, setInqSubmitting] = useState(false);
+  const [inqStatus, setInqStatus] = useState<{ type: "ok" | "err"; text: string } | null>(null);
+
+  async function handleQuickEnquiry(e: React.FormEvent) {
+    e.preventDefault();
+    if (inqSubmitting) return;
+    setInqSubmitting(true);
+    setInqStatus(null);
+    try {
+      const res = await fetch("/api/inquiry", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          fullName: inqName.trim(),
+          phone: inqPhone.trim(),
+          packageInterest: inqPackage,
+          message: inqNote.trim(),
+          formStartedAt: enquiryStartedAtRef.current,
+        }),
+      });
+      const json = (await res.json()) as { ok?: boolean; error?: string };
+      if (!res.ok || !json.ok) {
+        setInqStatus({ type: "err", text: json.error || "Enquiry submit nahi ho paayi. Dobara try karein." });
+      } else {
+        setInqStatus({ type: "ok", text: "Shukriya! Aapki enquiry mil gayi hai — hum jald WhatsApp/Call par contact karenge." });
+        setInqName("");
+        setInqPhone("");
+        setInqNote("");
+      }
+    } catch {
+      setInqStatus({ type: "err", text: "Network error. Aap seedha WhatsApp button se bhi message kar sakte hain." });
+    } finally {
+      setInqSubmitting(false);
+    }
+  }
+
   const visibleDemos =
     activeCategory === "All"
       ? INDUSTRY_DEMOS
@@ -101,6 +144,16 @@ export function HomeSections() {
             >
               {t.heroViewPackages}
             </Link>
+            <a
+              href="https://wa.me/918770912734?text=Hello%20UIKEY%20LABS!%20Mujhe%20apne%20business%20ke%20liye%20website%20banwani%20hai."
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => trackEvent("cta_whatsapp_hero")}
+              className="inline-flex items-center gap-2 rounded-lg bg-emerald-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-emerald-700"
+            >
+              <MessageCircle className="h-4 w-4" />
+              <span>Chat on WhatsApp</span>
+            </a>
           </div>
 
           <div className="mt-10 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 border-t border-[var(--border-subtle)] pt-8 text-xs font-medium text-[var(--text-muted)]">
@@ -643,6 +696,116 @@ export function HomeSections() {
                   </Link>
                 </div>
               </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 5B. QUICK ENQUIRY FORM & DIRECT WHATSAPP */}
+      <section id="quick-enquiry" className="scroll-mt-20 border-t border-[var(--border-subtle)] py-16">
+        <div className="mx-auto max-w-4xl px-4 sm:px-6">
+          <div className="corporate-card rounded-2xl p-6 sm:p-8">
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-12 md:items-center">
+              <div className="md:col-span-5 space-y-3">
+                <span className="inline-flex items-center rounded-full bg-emerald-500/10 px-3 py-1 text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">
+                  Fast Callback • 15 Min Response
+                </span>
+                <h2 className="text-2xl font-bold tracking-tight text-[var(--text-primary)]">
+                  Quick Website Enquiry
+                </h2>
+                <p className="text-xs sm:text-sm leading-relaxed text-[var(--text-muted)]">
+                  Apna naam aur WhatsApp number chhodein — hum aapke business ke hisaab se demo link aur exact estimate bhej denge.
+                </p>
+                <a
+                  href="https://wa.me/918770912734?text=Hello%20UIKEY%20LABS!%20Mujhe%20website%20banwani%20hai.%20Kripya%20details%20share%20karein."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-lg bg-emerald-600 px-4 py-2.5 text-xs font-semibold text-white hover:bg-emerald-700 transition-colors"
+                >
+                  <MessageCircle className="h-4 w-4" />
+                  <span>Direct WhatsApp Chat (+91 8770912734)</span>
+                </a>
+              </div>
+
+              <form onSubmit={handleQuickEnquiry} className="md:col-span-7 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <div>
+                  <label htmlFor="homeInqName" className="mb-1 block text-xs font-semibold text-[var(--text-primary)]">
+                    Aapka Naam *
+                  </label>
+                  <input
+                    id="homeInqName"
+                    type="text"
+                    required
+                    minLength={3}
+                    value={inqName}
+                    onChange={(e) => setInqName(e.target.value)}
+                    placeholder="e.g. Rahul Sharma"
+                    className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-3 py-2 text-sm text-[var(--text-primary)] focus:border-[var(--accent-primary)] focus:outline-none"
+                  />
+                </div>
+                <div>
+                  <label htmlFor="homeInqPhone" className="mb-1 block text-xs font-semibold text-[var(--text-primary)]">
+                    Mobile / WhatsApp *
+                  </label>
+                  <input
+                    id="homeInqPhone"
+                    type="tel"
+                    required
+                    value={inqPhone}
+                    onChange={(e) => setInqPhone(e.target.value)}
+                    placeholder="10-digit mobile number"
+                    className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-3 py-2 text-sm text-[var(--text-primary)] focus:border-[var(--accent-primary)] focus:outline-none"
+                  />
+                </div>
+                <div>
+                  <label htmlFor="homeInqPkg" className="mb-1 block text-xs font-semibold text-[var(--text-primary)]">
+                    Website Package
+                  </label>
+                  <select
+                    id="homeInqPkg"
+                    value={inqPackage}
+                    onChange={(e) => setInqPackage(e.target.value)}
+                    className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-3 py-2 text-sm text-[var(--text-primary)] focus:border-[var(--accent-primary)] focus:outline-none"
+                  >
+                    <option value="Starter (₹4,999 / $149)">Starter (₹4,999 / $149)</option>
+                    <option value="Growth (₹9,999 / $299)">Growth (₹9,999 / $299)</option>
+                    <option value="Pro + Local SEO (₹14,999 / $499)">Pro + Local SEO (₹14,999 / $499)</option>
+                  </select>
+                </div>
+                <div>
+                  <label htmlFor="homeInqNote" className="mb-1 block text-xs font-semibold text-[var(--text-primary)]">
+                    Business / City (Optional)
+                  </label>
+                  <input
+                    id="homeInqNote"
+                    type="text"
+                    value={inqNote}
+                    onChange={(e) => setInqNote(e.target.value)}
+                    placeholder="e.g. Clinic in Bhopal"
+                    className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-3 py-2 text-sm text-[var(--text-primary)] focus:border-[var(--accent-primary)] focus:outline-none"
+                  />
+                </div>
+                <div className="sm:col-span-2 pt-1">
+                  <button
+                    type="submit"
+                    disabled={inqSubmitting}
+                    className="w-full rounded-lg bg-[var(--accent-primary)] py-2.5 text-xs sm:text-sm font-semibold text-white transition-opacity hover:opacity-90 disabled:opacity-60"
+                  >
+                    {inqSubmitting ? "Submitting..." : "Send Quick Enquiry →"}
+                  </button>
+                  {inqStatus && (
+                    <p
+                      className={`mt-2 text-xs font-medium ${
+                        inqStatus.type === "ok"
+                          ? "text-emerald-600 dark:text-emerald-400"
+                          : "text-rose-600 dark:text-rose-400"
+                      }`}
+                    >
+                      {inqStatus.text}
+                    </p>
+                  )}
+                </div>
+              </form>
             </div>
           </div>
         </div>

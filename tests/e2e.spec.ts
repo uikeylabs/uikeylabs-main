@@ -21,6 +21,8 @@ for (const vp of VIEWPORTS) {
       await page.goto("/");
       await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
       await expect(page.locator("#about")).toBeVisible();
+      await expect(page.locator("#quick-enquiry")).toBeVisible();
+      await expect(page.getByRole("link", { name: /Chat on WhatsApp/i })).toBeVisible();
       await expect(page.locator('img[src="/tool-merchant-qr.png"]')).toBeVisible();
       await expect(page.locator('img[src="/tool-quote.png"]')).toBeVisible();
       await expect(page.locator("footer")).toContainText("UDYAM-MP-08-0052240");
@@ -93,13 +95,13 @@ for (const vp of VIEWPORTS) {
       await expect(rzpBtn).toBeDisabled();
     });
 
-    test("Demos have fictional-data banner, ROI disclaimer, and no copied K-12 text on law/salon/wedding", async ({
+    test("Demos have Sample demo badge, WhatsApp booking, and no copied K-12 text on law/salon/wedding", async ({
       page,
     }) => {
       for (const demoPath of ["/demos/law.html", "/demos/salon.html", "/demos/wedding.html"]) {
         await page.goto(demoPath);
-        await expect(page.locator("body")).toContainText("Sample demo with fictional data");
-        await expect(page.locator("body")).toContainText("Sirf andaza, guarantee nahi");
+        await expect(page.locator("body")).toContainText("Sample demo");
+        await expect(page.locator("body")).toContainText("Aisi website chahiye?");
         await expect(page.locator("body")).not.toContainText("K–12");
       }
     });
