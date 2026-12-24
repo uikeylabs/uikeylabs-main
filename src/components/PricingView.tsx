@@ -3,11 +3,16 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { Check } from "lucide-react";
+import { useApp } from "@/context/AppContext";
 import { SHOW_STARTER_KIT } from "@/config/plans";
 import { PRICING_TIERS, SOFTWARE_PLANS, STARTER_KIT_OFFER } from "@/data/site-data";
 import { BUSINESS_INFO } from "@/lib/business-info";
+import { TRANSLATIONS } from "@/lib/i18n";
+import { PRICING_CONFIG } from "@/lib/pricing-config";
 
 export function PricingView() {
+  const { lang } = useApp();
+  const t = TRANSLATIONS[lang];
   const [region, setRegion] = useState<"inr" | "usd">("inr");
 
   return (
@@ -117,7 +122,11 @@ export function PricingView() {
           Website Engineering Packages
         </h2>
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-          {PRICING_TIERS.map((tier) => (
+          {PRICING_TIERS.map((tier) => {
+            const cfg = PRICING_CONFIG[tier.id];
+            const balanceInr = cfg.totalInr - cfg.advanceInr;
+            const balanceUsd = cfg.totalUsd - cfg.advanceUsd;
+            return (
             <article
               key={tier.id}
               className={`corporate-card flex flex-col justify-between rounded-2xl p-6 ${
@@ -140,8 +149,31 @@ export function PricingView() {
                   </span>
                 </div>
                 <p className="mt-1 text-xs text-[var(--text-muted)]">
-                  {tier.summary} • {region === "inr" ? tier.advanceInr : tier.advanceUsd} booking advance
+                  {tier.summary}
                 </p>
+
+                <div className="mt-4 space-y-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)] p-3 text-xs">
+                  <div className="flex justify-between gap-2">
+                    <span className="text-[var(--text-muted)]">{t.payNowLabel}</span>
+                    <span className="font-bold text-[var(--accent-primary)]">
+                      {region === "inr" ? tier.advanceInr : `${tier.advanceUsd} USD`}
+                    </span>
+                  </div>
+                  <div className="flex justify-between gap-2">
+                    <span className="text-[var(--text-muted)]">{t.balanceLabel}</span>
+                    <span className="font-semibold text-[var(--text-primary)]">
+                      {region === "inr"
+                        ? `₹${balanceInr.toLocaleString("en-IN")}`
+                        : `$${balanceUsd} USD`}
+                    </span>
+                  </div>
+                  <div className="flex justify-between gap-2 border-t border-[var(--border-subtle)] pt-1.5">
+                    <span className="text-[var(--text-muted)]">{t.deliveryLabel}</span>
+                    <span className="font-medium text-[var(--text-primary)]">
+                      {cfg.deliveryTimeline}
+                    </span>
+                  </div>
+                </div>
 
                 <ul className="mt-5 space-y-2.5 border-t border-[var(--border-subtle)] pt-4 text-sm text-[var(--text-muted)]">
                   {tier.features.map((feat) => (
@@ -164,7 +196,8 @@ export function PricingView() {
                 Buy Now / Proceed to Checkout
               </Link>
             </article>
-          ))}
+            );
+          })}
         </div>
       </section>
 

@@ -1,9 +1,10 @@
 "use client";
 
 import React, { createContext, useContext, useEffect, useState } from "react";
+import type { SupportedLang } from "@/lib/i18n";
 
 export type ThemeMode = "light" | "dark";
-export type Language = "en" | "hi";
+export type Language = SupportedLang;
 
 export interface AuthUser {
   id: string;
@@ -16,6 +17,7 @@ interface AppContextValue {
   theme: ThemeMode;
   toggleTheme: () => void;
   lang: Language;
+  setLang: (next: Language) => void;
   toggleLang: () => void;
   user: AuthUser | null;
   setUser: (u: AuthUser | null) => void;
@@ -29,9 +31,15 @@ interface AppContextValue {
 
 const AppContext = createContext<AppContextValue | undefined>(undefined);
 
+function applyDocumentLang(lang: Language) {
+  if (typeof document === "undefined") return;
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+}
+
 export function AppProvider({ children }: { children: React.ReactNode }) {
   const [theme, setTheme] = useState<ThemeMode>("light");
-  const [lang, setLang] = useState<Language>("en");
+  const [lang, setLangState] = useState<Language>("en");
   const [user, setUser] = useState<AuthUser | null>(null);
   const [authModalOpen, setAuthModalOpen] = useState(false);
   const [projectModalOpen, setProjectModalOpen] = useState(false);
@@ -53,9 +61,16 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     document.documentElement.classList.toggle("dark", initialTheme === "dark");
 
     const savedLang = localStorage.getItem("uikey_lang") as Language | null;
-    if (savedLang === "hi" || savedLang === "en") {
-      setLang(savedLang);
+    let resolvedLang: Language = "en";
+    if (savedLang === "hi" || savedLang === "en" || savedLang === "ar") {
+      resolvedLang = savedLang;
+    } else if (typeof navigator !== "undefined" && navigator.language) {
+      const browserLang = navigator.language.toLowerCase();
+      if (browserLang.startsWith("hi")) resolvedLang = "hi";
+      else if (browserLang.startsWith("ar")) resolvedLang = "ar";
     }
+    setLangState(resolvedLang);
+    applyDocumentLang(resolvedLang);
 
     fetch("/api/auth", { method: "GET" })
       .then((res) => (res.ok ? res.json() : null))
@@ -76,12 +91,16 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     });
   };
 
+  const setLang = (next: Language) => {
+    setLangState(next);
+    localStorage.setItem("uikey_lang", next);
+    applyDocumentLang(next);
+  };
+
   const toggleLang = () => {
-    setLang((prev) => {
-      const next: Language = prev === "en" ? "hi" : "en";
-      localStorage.setItem("uikey_lang", next);
-      return next;
-    });
+    const order: Language[] = ["en", "hi", "ar"];
+    const next = order[(order.indexOf(lang) + 1) % order.length];
+    setLang(next);
   };
 
   const openProjectModal = (pkg = "growth") => {
@@ -95,6 +114,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         theme,
         toggleTheme,
         lang,
+        setLang,
         toggleLang,
         user,
         setUser,

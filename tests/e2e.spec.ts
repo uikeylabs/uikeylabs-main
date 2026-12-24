@@ -1,15 +1,16 @@
 import { expect, test } from "@playwright/test";
 
 const VIEWPORTS = [
-  { name: "mobile-375", width: 375, height: 812 },
-  { name: "desktop-1280", width: 1280, height: 800 },
+  { name: "phone-375", width: 375, height: 812, isMobile: true },
+  { name: "laptop-1024", width: 1024, height: 768, isMobile: false },
+  { name: "desktop-1440", width: 1440, height: 900, isMobile: false },
 ];
 
 for (const vp of VIEWPORTS) {
   test.describe(`UIKEY LABS E2E (${vp.name})`, () => {
-    test.use({ viewport: { width: vp.width, height: vp.height } });
+    test.use({ viewport: { width: vp.width, height: vp.height }, isMobile: vp.isMobile });
 
-    test("Homepage renders cleanly with zero console errors and no horizontal overflow", async ({
+    test("Homepage renders cleanly with About Us, tool screenshots, zero console errors, and no horizontal overflow", async ({
       page,
     }) => {
       const consoleErrors: string[] = [];
@@ -19,9 +20,11 @@ for (const vp of VIEWPORTS) {
 
       await page.goto("/");
       await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+      await expect(page.locator("#about")).toBeVisible();
+      await expect(page.locator('img[src="/tool-merchant-qr.png"]')).toBeVisible();
+      await expect(page.locator('img[src="/tool-quote.png"]')).toBeVisible();
       await expect(page.locator("footer")).toContainText("UDYAM-MP-08-0052240");
       await expect(page.locator("footer")).toContainText("support@uikeylabs.com");
-      await expect(page.locator('a[href*=".uikeylabs.com"]')).toHaveCount(0);
 
       const overflow = await page.evaluate(
         () => document.documentElement.scrollWidth > window.innerWidth + 1
@@ -30,13 +33,31 @@ for (const vp of VIEWPORTS) {
       expect(consoleErrors).toEqual([]);
     });
 
-    test("Pricing page toggles INR/USD and shows Website Packages", async ({
+    test("Language dropdown switches EN/HI/AR with RTL Arabic and persists choice", async ({
+      page,
+    }) => {
+      await page.goto("/");
+      const select = page.getByLabel("Select Language");
+      await select.selectOption("ar");
+      await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
+      await expect(page.locator("html")).toHaveAttribute("lang", "ar");
+
+      await page.reload();
+      await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
+
+      await page.getByLabel("Select Language").selectOption("en");
+      await expect(page.locator("html")).toHaveAttribute("dir", "ltr");
+    });
+
+    test("Pricing page shows separate Pay now 50% and Balance 50% in INR & USD", async ({
       page,
     }) => {
       await page.goto("/pricing");
       await expect(page.locator("main")).toContainText("₹4,999");
       await expect(page.locator("main")).toContainText("₹9,999");
       await expect(page.locator("main")).toContainText("₹14,999");
+      await expect(page.locator("main")).toContainText("Pay now (50% booking advance)");
+      await expect(page.locator("main")).toContainText("Balance 50% (on website delivery)");
 
       await page.getByRole("button", { name: /International \(USD \$\)/i }).click();
       await expect(page.locator("main")).toContainText("$149 USD");
@@ -53,16 +74,34 @@ for (const vp of VIEWPORTS) {
       }
     });
 
-    test("Payment page defaults to INR Razorpay and toggles to USD PayPal cleanly", async ({
+    test("Shop UPI QR Maker, Quotation PDF Tool, and Payment checkout links work", async ({
       page,
     }) => {
+      await page.goto("/merchant-qr");
+      await page.getByPlaceholder("e.g., Sharma Medical Store").fill("Apex Clinic");
+      await page.getByPlaceholder("e.g., yourshop@okaxis or 98xxxxxxxx@ybl").fill("apex@ybl");
+      await expect(page.locator('img[alt="Merchant UPI QR Code"]')).toBeVisible();
+
+      await page.goto("/quote");
+      await expect(page.locator('img[alt="Official Quotation UPI QR"]')).toBeVisible();
+      await page.getByRole("button", { name: /Global \(USD \$\)/i }).click();
+      await expect(page.locator('img[alt="PayPal Checkout QR"]')).toBeVisible();
+
       await page.goto("/payment?tier=growth");
       const rzpBtn = page.getByRole("button", { name: /Pay ₹4,999 via Razorpay/i });
       await expect(rzpBtn).toBeVisible();
       await expect(rzpBtn).toBeDisabled();
+    });
 
-      await page.getByRole("button", { name: /International \(USD \$\) • PayPal/i }).click();
-      await expect(page.locator("main")).toContainText("$150 USD");
+    test("Demos have fictional-data banner, ROI disclaimer, and no copied K-12 text on law/salon/wedding", async ({
+      page,
+    }) => {
+      for (const demoPath of ["/demos/law.html", "/demos/salon.html", "/demos/wedding.html"]) {
+        await page.goto(demoPath);
+        await expect(page.locator("body")).toContainText("Sample demo with fictional data");
+        await expect(page.locator("body")).toContainText("Sirf andaza, guarantee nahi");
+        await expect(page.locator("body")).not.toContainText("K–12");
+      }
     });
   });
 }

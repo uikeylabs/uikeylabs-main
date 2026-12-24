@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 import { useApp } from "@/context/AppContext";
 import { SHOW_STARTER_KIT } from "@/config/plans";
+import { TRANSLATIONS } from "@/lib/i18n";
 import { PRICING_CONFIG } from "@/lib/pricing-config";
 import { trackEvent } from "@/lib/analytics";
 import {
@@ -57,6 +58,7 @@ function ProductIcon({ kind }: { kind: ProductItem["icon"] }) {
 
 export function HomeSections() {
   const { lang, openProjectModal } = useApp();
+  const t = TRANSLATIONS[lang];
   const [activeCategory, setActiveCategory] = useState<"All" | DemoCategory>("All");
   const [compareOpen, setCompareOpen] = useState(false);
   const [pricingRegion, setPricingRegion] = useState<"inr" | "usd">("inr");
@@ -72,19 +74,15 @@ export function HomeSections() {
       <section className="py-20 sm:py-24">
         <div className="mx-auto max-w-4xl px-4 text-center sm:px-6">
           <div className="inline-flex items-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-1 text-xs font-medium text-[var(--text-muted)]">
-            AI Software &amp; Web Engineering Lab • India
+            {t.heroBadge}
           </div>
 
           <h1 className="mt-6 text-4xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-5xl lg:text-6xl">
-            {lang === "hi"
-              ? "तेज़ बिज़नेस वेबसाइट्स और AI ऑटोमेशन टूल्स।"
-              : "High-Speed Business Websites & AI Automation Tools."}
+            {t.heroTitle}
           </h1>
 
           <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-[var(--text-muted)] sm:text-lg">
-            {lang === "hi"
-              ? "UIKEY LABS स्थानीय बिज़नेस और आधुनिक टीमों के लिए सब-सेकंड वेबसाइट्स, प्राइवेसी-फर्स्ट ब्राउज़र यूटिलिटीज़ और AI वर्कफ़्लो इंजीनियर करता है।"
-              : "UIKEY LABS engineers sub-second business websites, privacy-first browser utilities, and AI automation systems built for reliability and growth."}
+            {t.heroSubtitle}
           </p>
 
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
@@ -93,7 +91,7 @@ export function HomeSections() {
               onClick={() => trackEvent("cta_explore_products")}
               className="inline-flex items-center gap-2 rounded-lg bg-[var(--accent-primary)] px-5 py-2.5 text-sm font-semibold text-white transition-opacity hover:opacity-90"
             >
-              <span>{ECOSYSTEM_PRODUCTS.length > 0 ? "Explore Products" : "Explore Live Demos"}</span>
+              <span>{ECOSYSTEM_PRODUCTS.length > 0 ? "Explore Products" : t.heroExploreDemos}</span>
               <ArrowRight className="h-4 w-4" />
             </a>
             <Link
@@ -101,14 +99,14 @@ export function HomeSections() {
               onClick={() => trackEvent("cta_view_packages")}
               className="inline-flex items-center gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-5 py-2.5 text-sm font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--accent-primary)]"
             >
-              View Website Packages
+              {t.heroViewPackages}
             </Link>
           </div>
 
           <div className="mt-10 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 border-t border-[var(--border-subtle)] pt-8 text-xs font-medium text-[var(--text-muted)]">
-            <span>Sub-1s Mobile Load</span>
-            <span>Privacy-First Browser Tools</span>
-            <span>50% Launch Advance</span>
+            <span>{t.trust1}</span>
+            <span>{t.trust2}</span>
+            <span>{t.trust3}</span>
           </div>
         </div>
       </section>
@@ -163,10 +161,10 @@ export function HomeSections() {
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
               <h2 className="text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl">
-                9 Industry Website Demos
+                {t.demosHeading}
               </h2>
               <p className="mt-2 text-sm text-[var(--text-muted)]">
-                Select a sector to preview live responsive architectures tailored for local conversion.
+                {t.demosSubheading}
               </p>
             </div>
             <div
@@ -384,7 +382,11 @@ export function HomeSections() {
           </div>
 
           <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-3">
-            {PRICING_TIERS.map((tier) => (
+            {PRICING_TIERS.map((tier) => {
+              const cfg = PRICING_CONFIG[tier.id];
+              const balanceInr = cfg.totalInr - cfg.advanceInr;
+              const balanceUsd = cfg.totalUsd - cfg.advanceUsd;
+              return (
               <article
                 key={tier.id}
                 className={`corporate-card flex flex-col justify-between rounded-2xl p-6 ${
@@ -409,10 +411,34 @@ export function HomeSections() {
                     </span>
                   </div>
                   <p className="mt-1 text-xs font-medium text-[var(--text-muted)]">
-                    {tier.summary} • {pricingRegion === "inr" ? tier.advanceInr : tier.advanceUsd} advance
+                    {tier.summary}
                   </p>
 
-                  <ul className="mt-6 space-y-2.5 border-t border-[var(--border-subtle)] pt-5 text-sm text-[var(--text-muted)]">
+                  {/* Separate Payment Breakdown */}
+                  <div className="mt-4 space-y-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)] p-3 text-xs">
+                    <div className="flex justify-between gap-2">
+                      <span className="text-[var(--text-muted)]">{t.payNowLabel}</span>
+                      <span className="font-bold text-[var(--accent-primary)]">
+                        {pricingRegion === "inr" ? tier.advanceInr : `${tier.advanceUsd} USD`}
+                      </span>
+                    </div>
+                    <div className="flex justify-between gap-2">
+                      <span className="text-[var(--text-muted)]">{t.balanceLabel}</span>
+                      <span className="font-semibold text-[var(--text-primary)]">
+                        {pricingRegion === "inr"
+                          ? `₹${balanceInr.toLocaleString("en-IN")}`
+                          : `$${balanceUsd} USD`}
+                      </span>
+                    </div>
+                    <div className="flex justify-between gap-2 border-t border-[var(--border-subtle)] pt-1.5">
+                      <span className="text-[var(--text-muted)]">{t.deliveryLabel}</span>
+                      <span className="font-medium text-[var(--text-primary)]">
+                        {cfg.deliveryTimeline}
+                      </span>
+                    </div>
+                  </div>
+
+                  <ul className="mt-5 space-y-2.5 border-t border-[var(--border-subtle)] pt-5 text-sm text-[var(--text-muted)]">
                     {tier.features.map((feat) => (
                       <li key={feat} className="flex items-start gap-2">
                         <Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" />
@@ -442,7 +468,8 @@ export function HomeSections() {
                   </Link>
                 </div>
               </article>
-            ))}
+              );
+            })}
           </div>
 
           {/* Collapsible Feature Comparison Table */}
@@ -521,7 +548,97 @@ export function HomeSections() {
         </div>
       </section>
 
-      {/* 5. FREQUENTLY ASKED QUESTIONS (Matches Homepage FAQPage JSON-LD) */}
+      {/* 5. ABOUT US & REAL BROWSER TOOLS SCREENSHOTS */}
+      <section id="about" className="scroll-mt-20 border-t border-[var(--border-subtle)] py-20">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <div className="mx-auto max-w-2xl text-center">
+            <h2 className="text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl">
+              {t.aboutHeading}
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-[var(--text-muted)]">
+              {t.aboutSubheading}
+            </p>
+            <div className="mt-5 flex flex-wrap justify-center gap-3">
+              <Link
+                href="/about"
+                className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-2 text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--accent-primary)]"
+              >
+                Read About Us →
+              </Link>
+              <Link
+                href="/contact"
+                className="rounded-lg bg-[var(--accent-primary)] px-4 py-2 text-xs font-semibold text-white hover:opacity-90"
+              >
+                Contact Support Desk
+              </Link>
+            </div>
+          </div>
+
+          <div className="mt-14">
+            <div className="mb-8 text-center">
+              <h3 className="text-xl font-bold text-[var(--text-primary)]">{t.toolsHeading}</h3>
+              <p className="mt-1.5 text-xs text-[var(--text-muted)]">{t.toolsSubheading}</p>
+            </div>
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+              <article className="corporate-card overflow-hidden rounded-2xl">
+                <div className="aspect-[16/10] w-full overflow-hidden border-b border-[var(--border-subtle)] bg-slate-950">
+                  <img
+                    src="/tool-merchant-qr.png"
+                    alt="Shop UPI QR Standee Maker screenshot"
+                    loading="lazy"
+                    className="h-full w-full object-cover object-top"
+                  />
+                </div>
+                <div className="flex items-center justify-between gap-4 p-5">
+                  <div>
+                    <h4 className="text-base font-bold text-[var(--text-primary)]">
+                      Shop UPI QR Standee Maker
+                    </h4>
+                    <p className="mt-1 text-xs text-[var(--text-muted)]">
+                      Free browser-based printable UPI QR counter standee generator.
+                    </p>
+                  </div>
+                  <Link
+                    href="/merchant-qr"
+                    className="shrink-0 rounded-lg bg-[var(--accent-primary)] px-3.5 py-2 text-xs font-semibold text-white hover:opacity-90"
+                  >
+                    Open Tool →
+                  </Link>
+                </div>
+              </article>
+
+              <article className="corporate-card overflow-hidden rounded-2xl">
+                <div className="aspect-[16/10] w-full overflow-hidden border-b border-[var(--border-subtle)] bg-slate-950">
+                  <img
+                    src="/tool-quote.png"
+                    alt="Official Quotation PDF Tool screenshot"
+                    loading="lazy"
+                    className="h-full w-full object-cover object-top"
+                  />
+                </div>
+                <div className="flex items-center justify-between gap-4 p-5">
+                  <div>
+                    <h4 className="text-base font-bold text-[var(--text-primary)]">
+                      Official Quotation PDF Tool
+                    </h4>
+                    <p className="mt-1 text-xs text-[var(--text-muted)]">
+                      Generate printable A4 project quotes with INR UPI QR or USD PayPal links.
+                    </p>
+                  </div>
+                  <Link
+                    href="/quote"
+                    className="shrink-0 rounded-lg bg-[var(--accent-primary)] px-3.5 py-2 text-xs font-semibold text-white hover:opacity-90"
+                  >
+                    Open Tool →
+                  </Link>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 6. FREQUENTLY ASKED QUESTIONS (Matches Homepage FAQPage JSON-LD) */}
       <section id="faq" className="border-t border-[var(--border-subtle)] py-16">
         <div className="mx-auto max-w-4xl px-4 sm:px-6">
           <h2 className="text-center text-2xl font-bold tracking-tight text-[var(--text-primary)]">

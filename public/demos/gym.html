@@ -33,7 +33,6 @@
   <link rel="stylesheet" href="/demos/demo-base.css" />
 </head>
 <body class="bg-[#050811] text-slate-100 antialiased selection:bg-amber-400 selection:text-[#050811]">
-  <div class="bg-amber-500/15 border-b border-amber-400/40 text-amber-200 text-center text-xs font-semibold py-2 px-4">Sample demo with fictional data • Interactive WhatsApp lead funnel preview by UIKEY LABS</div>
   <!-- UIKEY LABS Sleek Portfolio Demo Bar -->
   <div id="uikey-portfolio-demo-bar" style="background:#0F172A;color:#F8FAFC;border-bottom:1px solid rgba(255,255,255,0.12);padding:8px 16px;font-family:Inter,system-ui,sans-serif;font-size:12px;">
     <div style="max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
@@ -49,52 +48,25 @@
   </div>
 
 
-  <!-- TOP UIKEY LABS LIVE DEMO SWITCHER + CLIENT HUNTING PERSONALIZER -->
-  <div class="sticky top-0 z-50 bg-[#050811]/95 backdrop-blur-xl border-b border-amber-400/40 shadow-2xl">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2">
-      <div class="flex items-center gap-2.5">
-        <a href="/#demos" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-cyan-400/50 text-cyan-300 text-xs font-bold transition-all">
-          ← UIKEY LABS Home
+    <!-- CLEAN TOP DEMO BAR (MATCHES UIKEYLABS.COM) -->
+  <div class="sticky top-0 z-50 border-b border-slate-800 bg-[#090D16]/95 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <a href="/#demos" class="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-white hover:text-blue-400 whitespace-nowrap">
+          <img src="/uikeylabs-logo.jpg" alt="UIKEY LABS" class="h-8 w-8 rounded-lg border border-slate-700 object-cover" />
+          <span>← UIKEY LABS</span>
         </a>
-        <div class="hidden md:flex items-center gap-2">
-          <img src="/uikeylabs-logo.jpg" alt="UIKEY LABS" class="w-6 h-6 rounded-md border border-amber-400/60 object-cover" />
-          <span class="text-[11px] font-mono text-slate-300">TERRITORY SLOT: <strong class="text-rose-400 animate-pulse">● ONLY 1 BUSINESS PER AREA</strong></span>
-        </div>
+        <span class="hidden md:inline-flex items-center rounded-full border border-amber-400/40 bg-amber-500/10 px-2.5 py-0.5 text-[11px] font-medium text-amber-300">
+          Sample demo with fictional data
+        </span>
       </div>
-
-      <!-- LIVE CLIENT BRAND PERSONALIZER (1-CLICK MAGIC FOR CLIENT HUNTING) -->
-      <div class="flex flex-wrap items-center gap-1.5 bg-[#0E1730] px-2.5 py-1.5 rounded-xl border border-amber-400/50">
-        <span class="text-[10px] font-mono font-extrabold uppercase text-amber-300 hidden sm:inline">🎯 Test Your Brand Name:</span>
-        <input id="customBizInput" type="text" placeholder="Type Your Business Name..." class="px-2.5 py-1 rounded-lg bg-[#050811] border border-slate-700 text-white text-xs w-40 sm:w-48 focus:border-amber-400 focus:outline-none" />
-        <input id="customCityInput" type="text" placeholder="City (e.g. Bhopal)" class="px-2.5 py-1 rounded-lg bg-[#050811] border border-slate-700 text-white text-xs w-24 sm:w-28 focus:border-amber-400 focus:outline-none" />
-        <button type="button" onclick="applyClientPersonalization()" class="px-2.5 py-1 rounded-lg bg-amber-400 hover:bg-amber-300 text-[#050811] font-black text-xs transition-all">
-          ✨ Preview My Name
-        </button>
-        <button type="button" onclick="copyPersonalizedClientLink()" id="copyLinkBtn" title="Copy personalized link to send to client on WhatsApp" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-cyan-400 text-cyan-300 hover:text-[#050811] border border-cyan-400/40 font-mono text-[10px] font-bold transition-all">
-          📋 Copy Client Link
-        </button>
-      </div>
-
-      <div class="flex items-center gap-2">
-        <a href="https://wa.me/918770912734?text=Hi%20UIKEY%20LABS!%20I%20just%20saw%20the%20live%20demo%20(/demos/gym)%20and%20want%20to%20LOCK%20this%20website%20for%20my%20area%20at%20FLAT%2050%25%20OFF!" id="topClaimWaBtn" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-400 hover:from-amber-300 hover:to-yellow-300 text-[#050811] font-black text-xs shadow-lg transition-all">
-          🔥 Lock This Website (50% OFF) →
+      <div class="flex items-center gap-2.5 shrink-0">
+        <select aria-label="Switch Industry Demo" onchange="if(this.value)window.location.href=this.value" class="hidden sm:block rounded-lg border border-slate-700 bg-[#111827] px-3 py-1.5 text-xs font-medium text-slate-200 focus:border-blue-500 focus:outline-none">
+          <option value="doctor/index.html">Doctor Clinic & Hospital</option><option value="school/index.html">School & Coaching</option><option value="realestate/index.html">Real Estate & Property</option><option value="cafe/index.html">Cafe & Restaurant</option><option value="gym/index.html" selected>Gym & Fitness Club</option><option value="salon/index.html">Salon & Bridal Studio</option><option value="retail/index.html">Retail & Supermarket</option><option value="law/index.html">Law Firm & CA Office</option><option value="wedding/index.html">Wedding & Event Studio</option>
+        </select>
+        <a href="/payment?tier=growth&currency=inr" class="rounded-lg bg-blue-600 hover:bg-blue-500 px-3.5 py-2 text-xs font-semibold text-white whitespace-nowrap transition-colors">
+          Request This Site
         </a>
-      </div>
-    </div>
-
-    <!-- Horizontal All-9 Demos Switcher Bar -->
-    <div class="bg-[#080D1C] border-t border-slate-800/80 py-1.5 px-4 overflow-x-auto">
-      <div class="max-w-7xl mx-auto flex items-center gap-2">
-        <span class="text-[10px] font-mono uppercase text-slate-400 whitespace-nowrap mr-1">Switch Industry:</span>
-        <a href="doctor/index.html" class="px-3 py-1.5 rounded-lg text-xs font-mono whitespace-nowrap transition-all border bg-[#0A1022] text-slate-300 border-slate-700 hover:border-cyan-400 hover:text-cyan-300">🏥 /demos/doctor</a>
-          <a href="school/index.html" class="px-3 py-1.5 rounded-lg text-xs font-mono whitespace-nowrap transition-all border bg-[#0A1022] text-slate-300 border-slate-700 hover:border-cyan-400 hover:text-cyan-300">🎓 /demos/school</a>
-          <a href="realestate/index.html" class="px-3 py-1.5 rounded-lg text-xs font-mono whitespace-nowrap transition-all border bg-[#0A1022] text-slate-300 border-slate-700 hover:border-cyan-400 hover:text-cyan-300">🏢 /demos/realestate</a>
-          <a href="cafe/index.html" class="px-3 py-1.5 rounded-lg text-xs font-mono whitespace-nowrap transition-all border bg-[#0A1022] text-slate-300 border-slate-700 hover:border-cyan-400 hover:text-cyan-300">☕ /demos/cafe</a>
-          <a href="gym/index.html" class="px-3 py-1.5 rounded-lg text-xs font-mono whitespace-nowrap transition-all border bg-amber-400 text-[#050811] font-black border-amber-400 shadow-[0_0_15px_rgba(251,191,36,0.4)]">💪 /demos/gym</a>
-          <a href="salon/index.html" class="px-3 py-1.5 rounded-lg text-xs font-mono whitespace-nowrap transition-all border bg-[#0A1022] text-slate-300 border-slate-700 hover:border-cyan-400 hover:text-cyan-300">💇 /demos/salon</a>
-          <a href="retail/index.html" class="px-3 py-1.5 rounded-lg text-xs font-mono whitespace-nowrap transition-all border bg-[#0A1022] text-slate-300 border-slate-700 hover:border-cyan-400 hover:text-cyan-300">🛒 /demos/retail</a>
-          <a href="law/index.html" class="px-3 py-1.5 rounded-lg text-xs font-mono whitespace-nowrap transition-all border bg-[#0A1022] text-slate-300 border-slate-700 hover:border-cyan-400 hover:text-cyan-300">⚖️ /demos/law</a>
-          <a href="wedding/index.html" class="px-3 py-1.5 rounded-lg text-xs font-mono whitespace-nowrap transition-all border bg-[#0A1022] text-slate-300 border-slate-700 hover:border-cyan-400 hover:text-cyan-300">📸 /demos/wedding</a>
       </div>
     </div>
   </div>
@@ -104,7 +76,7 @@
     <p class="text-xs sm:text-sm font-bold text-white">
       👑 <span class="text-amber-300">SPECIAL LIVE PREVIEW PREPARED FOR:</span>
       <span id="bannerBizName" class="underline decoration-amber-400 font-black text-white mx-1"></span>
-      <span class="text-emerald-300 font-mono text-xs">— Exclusive 50% OFF Territory Slot Open!</span>
+      <span class="text-emerald-300 font-mono text-xs">— Sample Live Preview</span>
     </p>
   </div>
 
@@ -121,9 +93,6 @@
         </div>
       </div>
       <div class="flex items-center gap-2.5">
-        <a href="#roi-calculator" class="hidden sm:inline-flex px-3.5 py-2 rounded-xl bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 font-mono text-xs font-bold">
-          💰 Check Your Monthly Extra Profit
-        </a>
         <a href="#booking-simulator" class="px-4 py-2.5 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-[#050811] font-black text-xs sm:text-sm transition-all">
           🎟️ Claim Free 3-Day Trial Pass
         </a>
@@ -180,15 +149,15 @@
 
       <div class="lg:col-span-5">
         <div class="relative rounded-3xl overflow-hidden border-2 border-cyan-400/40 shadow-[0_0_50px_rgba(34,211,238,0.15)] bg-[#0A1022]">
-          <img src="../gym-demo.jpg" alt="Titan Pro CrossFit, Strength & Transformation Club" class="w-full h-80 sm:h-96 object-cover" />
+          <img src="/gym-demo.jpg" alt="Titan Pro CrossFit, Strength & Transformation Club" class="w-full h-80 sm:h-96 object-cover" />
           <div class="p-5 bg-gradient-to-t from-[#050811] via-[#050811]/95 to-transparent">
             <div class="flex items-center justify-between gap-2">
               <div>
-                <p class="text-xs font-mono text-emerald-400 font-bold">● READY IN 48 HOURS FOR YOUR BRAND</p>
+                <p class="text-xs font-mono text-emerald-400 font-bold">● 5–7 BUSINESS DAYS DELIVERY</p>
                 <p id="cardOverlayBrand" class="text-sm font-bold text-white mt-0.5">Titan Pro CrossFit, Strength & Transformation Club</p>
               </div>
-              <a href="../index.html#payment" class="px-3 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-[#050811] font-mono text-xs font-black shrink-0">
-                CLAIM 50% OFF
+              <a href="/payment?tier=growth&currency=inr" class="px-3 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-[#050811] font-mono text-xs font-black shrink-0">
+                Get This Site
               </a>
             </div>
           </div>
@@ -235,13 +204,13 @@
             <div class="py-2 px-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-xs text-emerald-300 font-bold">
               📈 Yearly Extra Business: <span id="roiYearlyAmount" class="font-mono underline">₹540,000 / year</span>
             </div>
+            <p class="text-[11px] font-medium text-amber-300">Sirf andaza, guarantee nahi — actual results aapke business aur local demand par depend karte hain.</p>
             <div class="text-xs text-amber-300 font-mono">
-              ⚡ Website One-Time Cost: <strong class="text-white">Just ₹9,999</strong> (50% OFF)<br/>
-              ✅ <span class="underline">Pura Paisa Sirf 3 se 5 Din Me Vasool!</span>
+              ⚡ Website One-Time Cost: <strong class="text-white">Just ₹9,999</strong> <br/>
+              ✅ <span class="underline">Sirf andaza, guarantee nahi • 5–7 business days delivery</span>
             </div>
             <a id="roiLockBtn" href="https://wa.me/918770912734?text=Hi%20UIKEY%20LABS!%20I%20calculated%20my%20ROI%20on%20/demos/gym%20and%20want%20to%20book%20this%20website%20at%2050%25%20OFF!" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-400 hover:from-amber-300 hover:to-yellow-300 text-[#050811] font-black text-xs sm:text-sm block shadow-lg transition-all">
-              🚀 Lock This System for My Business (50% OFF) →
-            </a>
+              🚀 Request This Website on WhatsApp →</a>
           </div>
         </div>
       </div>
@@ -253,7 +222,7 @@
     <div class="text-center max-w-3xl mx-auto mb-10 space-y-2">
       <span class="text-xs font-mono uppercase tracking-widest text-cyan-300">INTERACTIVE CUSTOMER FUNNEL</span>
       <h2 class="text-2xl sm:text-4xl font-black text-white">High-Impact Membership Plans & Personal Training</h2>
-      <p class="text-slate-400 text-xs sm:text-sm">Clear pricing, body transformation guarantees, and 1-click trial pass registration.</p>
+      <p class="text-slate-400 text-xs sm:text-sm">Clear pricing, structured fitness programss, and 1-click trial pass registration.</p>
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -429,34 +398,7 @@
     </div>
   </section>
 
-  <!-- WEAPON #5: TERRITORY EXCLUSIVITY FOMO + IRRESISTIBLE CLOSING OFFER -->
-  <section class="max-w-7xl mx-auto px-4 sm:px-6 pb-20">
-    <div class="rounded-3xl bg-gradient-to-r from-[#1f1206] via-[#0A1022] to-[#0c1e2c] border-2 border-amber-400 p-6 sm:p-10 shadow-[0_0_60px_rgba(251,191,36,0.22)] relative overflow-hidden">
-      <div class="flex flex-col lg:flex-row items-center justify-between gap-8">
-        <div class="space-y-3 max-w-2xl">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-500/20 border border-rose-400 text-rose-300 font-mono text-xs font-black">
-            🚨 STRICT TERRITORY POLICY: 1 AREA = ONLY 1 GYM, CROSSFIT CLUB, YOGA & FITNESS STUDIO
-          </div>
-          <h3 class="text-2xl sm:text-3xl font-black text-white leading-tight">
-            Apne Competitor Se Pehle Apne Area Ka <span class="text-amber-400">Exclusive Slot Lock Karein!</span>
-          </h3>
-          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-            Hum ek locality/area me ek industry ke <strong class="text-white">sirf 1 hi business</strong> ke liye ye high-converting system banate hain taki aapko 100% Google &amp; WhatsApp monopoly mile.
-            <strong class="text-amber-300">Sirf ₹2,000 Booking Advance</strong> ya <strong class="text-emerald-300">₹9,999 (FLAT 50% OFF)</strong> se aaj hi apna 48-Hour Delivery Slot lock karein!
-          </p>
-        </div>
-
-        <div class="flex flex-col sm:flex-row lg:flex-col gap-3 w-full lg:w-auto shrink-0">
-          <a href="../index.html#payment" class="px-7 py-4 rounded-2xl bg-gradient-to-r from-amber-400 to-yellow-400 hover:from-amber-300 hover:to-yellow-300 text-[#050811] font-black text-sm text-center shadow-xl transition-all">
-            ⚡ Lock My Area Slot via UPI QR (50% OFF) →
-          </a>
-          <a id="bottomClaimWaBtn" href="https://wa.me/918770912734?text=Hi%20UIKEY%20LABS!%20I%20want%20to%20LOCK%20the%20Exclusive%20/demos/gym%20Website%20for%20my%20area%20at%2050%25%20OFF%20before%20my%20competitor!" target="_blank" rel="noopener noreferrer" class="px-7 py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-[#050811] font-black text-xs sm:text-sm text-center shadow-lg transition-all">
-            💬 WhatsApp: "LOCK MY AREA DEMO" (+91 87709 12734)
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
+  
 
   
 
@@ -490,7 +432,7 @@
       prefixEl.innerText = '✨ Welcome to ' + fullTitle;
       prefixEl.classList.remove('hidden');
       if (city) {
-        document.getElementById('heroCityBadge').innerText = '#1 Trusted in ' + city;
+        document.getElementById('heroCityBadge').innerText = 'Trusted in ' + city;
       }
       var banner = document.getElementById('personalizedBanner');
       document.getElementById('bannerBizName').innerText = fullTitle;
@@ -512,7 +454,7 @@
       var pitchText = "Namaste *" + biz + " (" + city + ")* Team! 👋\n\n"
         + "Maine aapke business ke liye ek ultra-fast (<0.4s) *Live Demo Website* taiyar ki hai jisme aapka naam, rates aur direct WhatsApp Booking/Order system laga hai.\n\n"
         + "👉 *Yahan click karke apna Live Preview dekhiye:*\n" + shareUrl + "\n\n"
-        + "🔥 First 10 Businesses ke liye *FLAT 50% OFF* (Starts ₹9,999) + 1 Area Exclusivity Lock hai. Bataiye ise aapke official domain par kab live karein? — *UIKEY LABS (+91 87709 12734)*";
+        + "🔥 First 10 Businesses ke liye *Transparent Pricing* (Starts ₹9,999) + 1 Area Exclusivity Lock hai. Bataiye ise aapke official domain par kab live karein? — *UIKEY LABS (+91 87709 12734)*";
 
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(pitchText).then(function() {

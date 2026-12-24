@@ -2,9 +2,10 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { ChevronDown, Menu, Moon, Sun, X } from "lucide-react";
-import { useApp } from "@/context/AppContext";
+import { ChevronDown, Globe, Menu, Moon, Sun, X } from "lucide-react";
+import { useApp, type Language } from "@/context/AppContext";
 import { NAVBAR_PRODUCTS } from "@/data/site-data";
+import { LANGUAGE_LABELS, TRANSLATIONS } from "@/lib/i18n";
 
 export function BrandMark() {
   return (
@@ -19,8 +20,9 @@ export function BrandMark() {
 }
 
 export function Navbar() {
-  const { theme, toggleTheme, user, authModalOpen, setAuthModalOpen, openProjectModal } =
+  const { theme, toggleTheme, lang, setLang, user, authModalOpen, setAuthModalOpen, openProjectModal } =
     useApp();
+  const t = TRANSLATIONS[lang];
   const [productsOpen, setProductsOpen] = useState(false);
   const [toolsOpen, setToolsOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -84,7 +86,7 @@ export function Navbar() {
             href="/#demos"
             className="py-2 text-sm font-medium text-[var(--text-muted)] transition-colors hover:text-[var(--text-primary)]"
           >
-            Websites &amp; Demos
+            {t.navDemos}
           </Link>
 
           <div
@@ -98,7 +100,7 @@ export function Navbar() {
               aria-expanded={toolsOpen}
               className="inline-flex items-center gap-1 py-2 text-sm font-medium text-[var(--text-muted)] transition-colors hover:text-[var(--text-primary)]"
             >
-              <span>Free Tools</span>
+              <span>{t.navTools}</span>
               <ChevronDown className="h-3.5 w-3.5" />
             </button>
 
@@ -126,12 +128,28 @@ export function Navbar() {
             href="/pricing"
             className="py-2 text-sm font-medium text-[var(--text-muted)] transition-colors hover:text-[var(--text-primary)]"
           >
-            Pricing
+            {t.navPricing}
           </Link>
         </nav>
 
-        {/* Right: 3 Clean Controls */}
+        {/* Right: Language Dropdown, Theme Toggle & Actions */}
         <div className="flex items-center gap-2">
+          <label className="relative inline-flex h-9 items-center">
+            <Globe className="pointer-events-none absolute start-2.5 h-3.5 w-3.5 text-[var(--text-muted)]" />
+            <select
+              aria-label="Select Language"
+              value={lang}
+              onChange={(e) => setLang(e.target.value as Language)}
+              className="h-9 cursor-pointer rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] pe-2 ps-7 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--accent-primary)] focus:outline-none"
+            >
+              {(Object.keys(LANGUAGE_LABELS) as Language[]).map((code) => (
+                <option key={code} value={code}>
+                  {LANGUAGE_LABELS[code]}
+                </option>
+              ))}
+            </select>
+          </label>
+
           <button
             type="button"
             onClick={toggleTheme}
@@ -146,7 +164,7 @@ export function Navbar() {
               href="/portal"
               className="hidden h-9 items-center rounded-lg border border-[var(--border-subtle)] px-3 text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--accent-primary)] sm:inline-flex"
             >
-              Portal
+              {t.navPortal}
             </Link>
           ) : (
             <button
@@ -154,7 +172,7 @@ export function Navbar() {
               onClick={() => setAuthModalOpen(true)}
               className="hidden h-9 items-center rounded-lg border border-[var(--border-subtle)] px-3 text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--accent-primary)] sm:inline-flex"
             >
-              Sign In
+              {t.navSignIn}
             </button>
           )}
 
@@ -163,7 +181,7 @@ export function Navbar() {
             onClick={() => openProjectModal("growth")}
             className="hidden h-9 items-center rounded-lg bg-[var(--accent-primary)] px-3.5 text-xs font-semibold text-white transition-opacity hover:opacity-90 sm:inline-flex"
           >
-            Start a Project
+            {t.navStartProject}
           </button>
 
           <button
