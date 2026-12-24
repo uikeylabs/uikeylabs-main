@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { ChevronDown, Globe, Menu, Moon, Sun, X } from "lucide-react";
-import { useApp, type Language } from "@/context/AppContext";
+import { useApp, type CurrencyRegion, type Language } from "@/context/AppContext";
 import { NAVBAR_PRODUCTS } from "@/data/site-data";
 import { LANGUAGE_LABELS, TRANSLATIONS } from "@/lib/i18n";
 
@@ -20,8 +20,18 @@ export function BrandMark() {
 }
 
 export function Navbar() {
-  const { theme, toggleTheme, lang, setLang, user, authModalOpen, setAuthModalOpen, openProjectModal } =
-    useApp();
+  const {
+    theme,
+    toggleTheme,
+    lang,
+    setLang,
+    currency,
+    setCurrency,
+    user,
+    authModalOpen,
+    setAuthModalOpen,
+    openProjectModal,
+  } = useApp();
   const t = TRANSLATIONS[lang];
   const [productsOpen, setProductsOpen] = useState(false);
   const [toolsOpen, setToolsOpen] = useState(false);
@@ -132,8 +142,18 @@ export function Navbar() {
           </Link>
         </nav>
 
-        {/* Right: Language Dropdown, Theme Toggle & Actions */}
+        {/* Right: Currency, Language Dropdown, Theme Toggle & Actions */}
         <div className="flex items-center gap-2">
+          <select
+            aria-label="Select Currency"
+            value={currency}
+            onChange={(e) => setCurrency(e.target.value as CurrencyRegion)}
+            className="h-9 cursor-pointer rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--accent-primary)] focus:outline-none"
+          >
+            <option value="inr">🇮🇳 ₹ INR</option>
+            <option value="usd">🌎 $ USD</option>
+          </select>
+
           <label className="relative inline-flex h-9 items-center">
             <Globe className="pointer-events-none absolute start-2.5 h-3.5 w-3.5 text-[var(--text-muted)]" />
             <select

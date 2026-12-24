@@ -9,7 +9,7 @@ import { startGoogleOAuth } from "@/lib/supabase-browser";
 import { TurnstileWidget } from "@/components/TurnstileWidget";
 
 export function ProjectInquiryModal() {
-  const { projectModalOpen, setProjectModalOpen, selectedPackage } = useApp();
+  const { projectModalOpen, setProjectModalOpen, selectedPackage, currency } = useApp();
   const [fullName, setFullName] = useState("");
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
@@ -159,17 +159,29 @@ export function ProjectInquiryModal() {
               >
                 {SHOW_STARTER_KIT && (
                   <option value="kit">
-                    {PRICING_CONFIG.kit.name} — ₹{PRICING_CONFIG.kit.totalInr.toLocaleString("en-IN")} / ${PRICING_CONFIG.kit.totalUsd} USD
+                    {PRICING_CONFIG.kit.name} —{" "}
+                    {currency === "inr"
+                      ? `₹${PRICING_CONFIG.kit.totalInr.toLocaleString("en-IN")}`
+                      : `$${PRICING_CONFIG.kit.totalUsd} USD`}
                   </option>
                 )}
                 <option value="starter">
-                  Starter — ₹{PRICING_CONFIG.starter.totalInr.toLocaleString("en-IN")} / ${PRICING_CONFIG.starter.totalUsd} USD
+                  Starter —{" "}
+                  {currency === "inr"
+                    ? `₹${PRICING_CONFIG.starter.totalInr.toLocaleString("en-IN")}`
+                    : `$${PRICING_CONFIG.starter.totalUsd} USD`}
                 </option>
                 <option value="growth">
-                  Growth (Recommended) — ₹{PRICING_CONFIG.growth.totalInr.toLocaleString("en-IN")} / ${PRICING_CONFIG.growth.totalUsd} USD
+                  Growth (Recommended) —{" "}
+                  {currency === "inr"
+                    ? `₹${PRICING_CONFIG.growth.totalInr.toLocaleString("en-IN")}`
+                    : `$${PRICING_CONFIG.growth.totalUsd} USD`}
                 </option>
                 <option value="pro">
-                  Pro + Local SEO — ₹{PRICING_CONFIG.pro.totalInr.toLocaleString("en-IN")} / ${PRICING_CONFIG.pro.totalUsd} USD
+                  Pro + Local SEO —{" "}
+                  {currency === "inr"
+                    ? `₹${PRICING_CONFIG.pro.totalInr.toLocaleString("en-IN")}`
+                    : `$${PRICING_CONFIG.pro.totalUsd} USD`}
                 </option>
               </select>
             </div>

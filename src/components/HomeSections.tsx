@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -58,20 +58,30 @@ function ProductIcon({ kind }: { kind: ProductItem["icon"] }) {
 }
 
 export function HomeSections() {
-  const { lang, openProjectModal } = useApp();
+  const { lang, currency: pricingRegion, setCurrency: setPricingRegion, openProjectModal } = useApp();
   const t = TRANSLATIONS[lang];
   const [activeCategory, setActiveCategory] = useState<"All" | DemoCategory>("All");
   const [compareOpen, setCompareOpen] = useState(false);
-  const [pricingRegion, setPricingRegion] = useState<"inr" | "usd">("inr");
 
   // Quick Home Enquiry Form state
   const enquiryStartedAtRef = useRef<number>(Date.now());
   const [inqName, setInqName] = useState("");
   const [inqPhone, setInqPhone] = useState("");
-  const [inqPackage, setInqPackage] = useState("Growth (₹9,999 / $299)");
+  const [inqTier, setInqTier] = useState<"starter" | "growth" | "pro">("growth");
   const [inqNote, setInqNote] = useState("");
   const [inqSubmitting, setInqSubmitting] = useState(false);
   const [inqStatus, setInqStatus] = useState<{ type: "ok" | "err"; text: string } | null>(null);
+
+  const selectedTierPriceLabel =
+    pricingRegion === "inr"
+      ? `₹${PRICING_CONFIG[inqTier].totalInr.toLocaleString("en-IN")}`
+      : `$${PRICING_CONFIG[inqTier].totalUsd} USD`;
+
+  const quickInqPkgText = `${PRICING_CONFIG[inqTier].name} (${selectedTierPriceLabel})`;
+
+  useEffect(() => {
+    setInqStatus(null);
+  }, [pricingRegion]);
 
   async function handleQuickEnquiry(e: React.FormEvent) {
     e.preventDefault();
@@ -85,7 +95,7 @@ export function HomeSections() {
         body: JSON.stringify({
           fullName: inqName.trim(),
           phone: inqPhone.trim(),
-          packageInterest: inqPackage,
+          packageInterest: quickInqPkgText,
           message: inqNote.trim(),
           formStartedAt: enquiryStartedAtRef.current,
         }),
@@ -145,7 +155,11 @@ export function HomeSections() {
               {t.heroViewPackages}
             </Link>
             <a
-              href="https://wa.me/918770912734?text=Hello%20UIKEY%20LABS!%20Mujhe%20apne%20business%20ke%20liye%20website%20banwani%20hai."
+              href={`https://wa.me/918770912734?text=${encodeURIComponent(
+                pricingRegion === "inr"
+                  ? "Hello UIKEY LABS! Mujhe apne business ke liye website banwani hai (India INR)."
+                  : "Hello UIKEY LABS! I would like to get a website built for my business (International USD)."
+              )}`}
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => trackEvent("cta_whatsapp_hero")}
@@ -685,7 +699,9 @@ export function HomeSections() {
                       Official Quotation PDF Tool
                     </h4>
                     <p className="mt-1 text-xs text-[var(--text-muted)]">
-                      Generate printable A4 project quotes with INR UPI QR or USD PayPal links.
+                      {pricingRegion === "inr"
+                        ? "Generate printable A4 project quotes with INR UPI booking QR."
+                        : "Generate printable A4 project quotes with USD PayPal checkout QR."}
                     </p>
                   </div>
                   <Link
@@ -717,7 +733,11 @@ export function HomeSections() {
                   Apna naam aur WhatsApp number chhodein — hum aapke business ke hisaab se demo link aur exact estimate bhej denge.
                 </p>
                 <a
-                  href="https://wa.me/918770912734?text=Hello%20UIKEY%20LABS!%20Mujhe%20website%20banwani%20hai.%20Kripya%20details%20share%20karein."
+                  href={`https://wa.me/918770912734?text=${encodeURIComponent(
+                    pricingRegion === "inr"
+                      ? `Hello UIKEY LABS! Mujhe ${quickInqPkgText} website package ki details chahiye.`
+                      : `Hello UIKEY LABS! I would like details for the ${quickInqPkgText} package.`
+                  )}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 rounded-lg bg-emerald-600 px-4 py-2.5 text-xs font-semibold text-white hover:bg-emerald-700 transition-colors"
@@ -763,13 +783,31 @@ export function HomeSections() {
                   </label>
                   <select
                     id="homeInqPkg"
-                    value={inqPackage}
-                    onChange={(e) => setInqPackage(e.target.value)}
+                    value={inqTier}
+                    onChange={(e) => setInqTier(e.target.value as "starter" | "growth" | "pro")}
                     className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-3 py-2 text-sm text-[var(--text-primary)] focus:border-[var(--accent-primary)] focus:outline-none"
                   >
-                    <option value="Starter (₹4,999 / $149)">Starter (₹4,999 / $149)</option>
-                    <option value="Growth (₹9,999 / $299)">Growth (₹9,999 / $299)</option>
-                    <option value="Pro + Local SEO (₹14,999 / $499)">Pro + Local SEO (₹14,999 / $499)</option>
+                    <option value="starter">
+                      Starter (
+                      {pricingRegion === "inr"
+                        ? `₹${PRICING_CONFIG.starter.totalInr.toLocaleString("en-IN")}`
+                        : `$${PRICING_CONFIG.starter.totalUsd} USD`}
+                      )
+                    </option>
+                    <option value="growth">
+                      Growth (
+                      {pricingRegion === "inr"
+                        ? `₹${PRICING_CONFIG.growth.totalInr.toLocaleString("en-IN")}`
+                        : `$${PRICING_CONFIG.growth.totalUsd} USD`}
+                      )
+                    </option>
+                    <option value="pro">
+                      Pro + Local SEO (
+                      {pricingRegion === "inr"
+                        ? `₹${PRICING_CONFIG.pro.totalInr.toLocaleString("en-IN")}`
+                        : `$${PRICING_CONFIG.pro.totalUsd} USD`}
+                      )
+                    </option>
                   </select>
                 </div>
                 <div>

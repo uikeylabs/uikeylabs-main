@@ -11,9 +11,8 @@ import { TRANSLATIONS } from "@/lib/i18n";
 import { PRICING_CONFIG } from "@/lib/pricing-config";
 
 export function PricingView() {
-  const { lang } = useApp();
+  const { lang, currency: region, setCurrency: setRegion } = useApp();
   const t = TRANSLATIONS[lang];
-  const [region, setRegion] = useState<"inr" | "usd">("inr");
 
   return (
     <main className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">

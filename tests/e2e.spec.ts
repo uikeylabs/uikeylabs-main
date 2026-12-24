@@ -89,10 +89,51 @@ for (const vp of VIEWPORTS) {
       await page.getByRole("button", { name: /Global \(USD \$\)/i }).click();
       await expect(page.locator('img[alt="PayPal Checkout QR"]')).toBeVisible();
 
-      await page.goto("/payment?tier=growth");
+      await page.goto("/payment?tier=growth&currency=inr");
       const rzpBtn = page.getByRole("button", { name: /Pay ₹4,999 via Razorpay/i });
       await expect(rzpBtn).toBeVisible();
       await expect(rzpBtn).toBeDisabled();
+    });
+
+    test("Currency isolation: India shows only ₹, International shows only $ + PayPal, and preference persists", async ({
+      page,
+    }) => {
+      await page.goto("/");
+      // Default India (INR): ₹ visible, $ not in demo cards, pricing cards, or quick enquiry
+      const currencySelect = page.getByLabel("Select Currency");
+      await expect(currencySelect).toHaveValue("inr");
+      await expect(page.locator("#demos article").first()).toContainText("₹9,999");
+      await expect(page.locator("#demos article").first()).not.toContainText("$");
+      await expect(page.locator("#pricing article").first()).toContainText("₹4,999");
+      await expect(page.locator("#pricing article").first()).not.toContainText("$");
+      await expect(page.locator("#quick-enquiry")).toContainText("₹9,999");
+      await expect(page.locator("#quick-enquiry")).not.toContainText("$");
+
+      // Switch to International (USD)
+      await currencySelect.selectOption("usd");
+      await expect(page.locator("#demos article").first()).toContainText("$299 USD");
+      await expect(page.locator("#demos article").first()).not.toContainText("₹");
+      await expect(page.locator("#pricing article").first()).toContainText("$149 USD");
+      await expect(page.locator("#pricing article").first()).not.toContainText("₹");
+      await expect(page.locator("#quick-enquiry")).toContainText("$299 USD");
+      await expect(page.locator("#quick-enquiry")).not.toContainText("₹");
+
+      // Preference persists across /quote and /payment
+      await page.goto("/quote");
+      const quoteCard = page.locator("main section").nth(1);
+      await expect(quoteCard).toContainText("$299 USD");
+      await expect(quoteCard).toContainText("PayPal Checkout");
+      await expect(quoteCard).not.toContainText("₹");
+
+      await page.goto("/payment?tier=growth");
+      await expect(page.locator("main")).toContainText("$150 USD");
+      await expect(page.locator("main")).toContainText("PayPal");
+      await expect(page.locator("main")).not.toContainText("Direct UPI QR");
+
+      // Switch back to India (INR)
+      await page.getByRole("button", { name: /India \(INR ₹\)/i }).click();
+      await expect(page.locator("main")).toContainText("₹4,999");
+      await expect(page.locator("main")).toContainText("Direct UPI QR");
     });
 
     test("Demos have Sample demo badge, WhatsApp booking, and no copied K-12 text on law/salon/wedding", async ({

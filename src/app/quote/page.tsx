@@ -2,6 +2,7 @@
 
 import React, { useMemo, useState } from "react";
 import { Printer } from "lucide-react";
+import { useApp } from "@/context/AppContext";
 import { SHOW_STARTER_KIT } from "@/config/plans";
 import { BUSINESS_INFO } from "@/lib/business-info";
 import { PaymentTierId, PRICING_CONFIG } from "@/lib/pricing-config";
@@ -11,9 +12,9 @@ const QUOTE_TIERS: PaymentTierId[] = SHOW_STARTER_KIT
   : ["starter", "growth", "pro"];
 
 export default function QuotePage() {
+  const { currency, setCurrency } = useApp();
   const [clientName, setClientName] = useState("Valued Business Partner");
   const [pkgKey, setPkgKey] = useState<PaymentTierId>("growth");
-  const [currency, setCurrency] = useState<"inr" | "usd">("inr");
   const [notes, setNotes] = useState("");
 
   const pkg = PRICING_CONFIG[pkgKey];

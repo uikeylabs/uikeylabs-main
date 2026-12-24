@@ -5,6 +5,7 @@ import type { SupportedLang } from "@/lib/i18n";
 
 export type ThemeMode = "light" | "dark";
 export type Language = SupportedLang;
+export type CurrencyRegion = "inr" | "usd";
 
 export interface AuthUser {
   id: string;
@@ -19,6 +20,8 @@ interface AppContextValue {
   lang: Language;
   setLang: (next: Language) => void;
   toggleLang: () => void;
+  currency: CurrencyRegion;
+  setCurrency: (next: CurrencyRegion) => void;
   user: AuthUser | null;
   setUser: (u: AuthUser | null) => void;
   authModalOpen: boolean;
@@ -40,6 +43,7 @@ function applyDocumentLang(lang: Language) {
 export function AppProvider({ children }: { children: React.ReactNode }) {
   const [theme, setTheme] = useState<ThemeMode>("light");
   const [lang, setLangState] = useState<Language>("en");
+  const [currency, setCurrencyState] = useState<CurrencyRegion>("inr");
   const [user, setUser] = useState<AuthUser | null>(null);
   const [authModalOpen, setAuthModalOpen] = useState(false);
   const [projectModalOpen, setProjectModalOpen] = useState(false);
@@ -72,6 +76,11 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     setLangState(resolvedLang);
     applyDocumentLang(resolvedLang);
 
+    const savedCurrency = localStorage.getItem("uikey_currency");
+    if (savedCurrency === "usd" || savedCurrency === "inr") {
+      setCurrencyState(savedCurrency);
+    }
+
     fetch("/api/auth", { method: "GET" })
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
@@ -103,6 +112,13 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     setLang(next);
   };
 
+  const setCurrency = (next: CurrencyRegion) => {
+    setCurrencyState(next);
+    if (typeof window !== "undefined") {
+      localStorage.setItem("uikey_currency", next);
+    }
+  };
+
   const openProjectModal = (pkg = "growth") => {
     setSelectedPackage(pkg);
     setProjectModalOpen(true);
@@ -116,6 +132,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         lang,
         setLang,
         toggleLang,
+        currency,
+        setCurrency,
         user,
         setUser,
         authModalOpen,

@@ -53,10 +53,10 @@ function loadScript(src: string, id: string): Promise<boolean> {
 function PaymentCheckoutInner() {
   const searchParams = useSearchParams();
   const router = useRouter();
-  const { user, setUser } = useApp();
+  const { user, setUser, currency: appCurrency, setCurrency: setAppCurrency } = useApp();
 
   const [tier, setTier] = useState<PaymentTierId>("growth");
-  const [currency, setCurrency] = useState<PaymentCurrency>("INR");
+  const [currency, setCurrency] = useState<PaymentCurrency>(appCurrency === "usd" ? "USD" : "INR");
 
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -89,9 +89,15 @@ function PaymentCheckoutInner() {
     const rawCurrency = searchParams.get("currency");
     const authErr = searchParams.get("auth_error");
     if (rawTier) setTier(resolveTier(rawTier));
-    if (rawCurrency) setCurrency(resolveCurrency(rawCurrency));
+    if (rawCurrency) {
+      const resolved = resolveCurrency(rawCurrency);
+      setCurrency(resolved);
+      setAppCurrency(resolved === "USD" ? "usd" : "inr");
+    } else {
+      setCurrency(appCurrency === "usd" ? "USD" : "INR");
+    }
     if (authErr) setErrorMsg(authErr);
-  }, [searchParams]);
+  }, [searchParams, appCurrency, setAppCurrency]);
 
   // Autofill name and email when signed in (guest checkout remains available)
   useEffect(() => {
@@ -479,7 +485,9 @@ function PaymentCheckoutInner() {
             Secure Checkout
           </h1>
           <p className="mt-1 text-sm text-[var(--text-muted)]">
-            Pay securely via Razorpay (INR ₹) or PayPal (USD $). Amounts are verified server-side.
+            {currency === "INR"
+              ? "Pay securely in INR (₹) via Razorpay or UPI. Amounts are verified server-side."
+              : "Pay securely in USD ($) via PayPal. Amounts are verified server-side."}
           </p>
         </div>
 
@@ -493,6 +501,7 @@ function PaymentCheckoutInner() {
             type="button"
             onClick={() => {
               setCurrency("INR");
+              setAppCurrency("inr");
               setErrorMsg(null);
               router.replace(`/payment?tier=${tier}&currency=inr`, { scroll: false });
             }}
@@ -508,6 +517,7 @@ function PaymentCheckoutInner() {
             type="button"
             onClick={() => {
               setCurrency("USD");
+              setAppCurrency("usd");
               setErrorMsg(null);
               router.replace(`/payment?tier=${tier}&currency=usd`, { scroll: false });
             }}
@@ -827,16 +837,23 @@ function PaymentCheckoutInner() {
               )}
 
               <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
-                <span className="inline-flex items-center gap-1 rounded border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-2 py-0.5 text-[11px] font-bold text-[#072654] dark:text-sky-400">
-                  Razorpay
-                </span>
-                <span className="inline-flex items-center gap-1 rounded border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-2 py-0.5 text-[11px] font-bold text-[#003087] dark:text-blue-400">
-                  PayPal
-                </span>
+                {currency === "INR" ? (
+                  <span className="inline-flex items-center gap-1 rounded border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-2.5 py-0.5 text-[11px] font-bold text-[#072654] dark:text-sky-400">
+                    Razorpay / UPI (INR ₹)
+                  </span>
+                ) : (
+                  <span className="inline-flex items-center gap-1 rounded border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-2.5 py-0.5 text-[11px] font-bold text-[#003087] dark:text-blue-400">
+                    PayPal (USD $)
+                  </span>
+                )}
               </div>
               <div className="flex items-center justify-center gap-1.5 text-center text-[11px] text-[var(--text-muted)]">
                 <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-emerald-500" />
-                <span>Payments are processed securely by Razorpay and PayPal. We never store your card details.</span>
+                <span>
+                  {currency === "INR"
+                    ? "Payments are processed securely by Razorpay. We never store your card details."
+                    : "Payments are processed securely by PayPal. We never store your card details."}
+                </span>
               </div>
             </div>
           </div>
