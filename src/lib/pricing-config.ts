@@ -15,8 +15,10 @@ export interface PricingConfigItem {
   category: "website" | "kit" | "subscription";
   billingType: "advance_50" | "full_onetime" | "monthly_subscription";
   totalInr: number;
+  originalInr?: number;
   advanceInr: number;
   totalUsd: number;
+  originalUsd?: number;
   advanceUsd: number;
   deliveryTimeline: string;
   serviceDescriptionInr: string;
@@ -35,8 +37,10 @@ export const PRICING_CONFIG: Record<PaymentTierId, PricingConfigItem> = {
     category: "website",
     billingType: "advance_50",
     totalInr: 4999,
+    originalInr: 9999,
     advanceInr: 2499,
     totalUsd: 149,
+    originalUsd: 249,
     advanceUsd: 75,
     deliveryTimeline: "3–4 business days",
     serviceDescriptionInr: "Website Development – Starter Package, 50% advance",
@@ -54,8 +58,10 @@ export const PRICING_CONFIG: Record<PaymentTierId, PricingConfigItem> = {
     category: "website",
     billingType: "advance_50",
     totalInr: 9999,
+    originalInr: 19999,
     advanceInr: 4999,
     totalUsd: 299,
+    originalUsd: 499,
     advanceUsd: 150,
     deliveryTimeline: "5–7 business days",
     serviceDescriptionInr: "Website Development – Growth Package, 50% advance",
@@ -73,8 +79,10 @@ export const PRICING_CONFIG: Record<PaymentTierId, PricingConfigItem> = {
     category: "website",
     billingType: "advance_50",
     totalInr: 14999,
+    originalInr: 29999,
     advanceInr: 7499,
     totalUsd: 499,
+    originalUsd: 799,
     advanceUsd: 250,
     deliveryTimeline: "7–10 business days",
     serviceDescriptionInr: "Website Development – Pro + Local SEO Package, 50% advance",

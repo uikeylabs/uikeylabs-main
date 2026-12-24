@@ -143,10 +143,20 @@ export function PricingView() {
                   )}
                 </div>
 
-                <div className="mt-4 flex items-baseline gap-2">
+                <div className="mt-4 flex flex-wrap items-baseline gap-2">
                   <span className="text-3xl font-extrabold text-[var(--text-primary)]">
                     {region === "inr" ? tier.priceInr : `${tier.usdPrice} USD`}
                   </span>
+                  {(region === "inr" ? tier.originalInr : tier.originalUsd) && (
+                    <span className="text-base font-medium text-[var(--text-muted)] line-through">
+                      {region === "inr" ? tier.originalInr : tier.originalUsd}
+                    </span>
+                  )}
+                  {tier.discountBadge && (
+                    <span className="rounded-full bg-emerald-500/10 px-2 py-0.5 text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">
+                      {tier.discountBadge}
+                    </span>
+                  )}
                 </div>
                 <p className="mt-1 text-xs text-[var(--text-muted)]">
                   {tier.summary}

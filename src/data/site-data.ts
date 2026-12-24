@@ -128,9 +128,12 @@ export interface PricingTier {
   name: string;
   badge?: string;
   priceInr: string;
+  originalInr?: string;
   advanceInr: string;
   usdPrice: string;
+  originalUsd?: string;
   advanceUsd: string;
+  discountBadge?: string;
   summary: string;
   features: string[];
   recommended?: boolean;
@@ -143,9 +146,16 @@ export const PRICING_TIERS: PricingTier[] = [
     id: "starter",
     name: "Starter",
     priceInr: `₹${PRICING_CONFIG.starter.totalInr.toLocaleString("en-IN")}`,
+    originalInr: PRICING_CONFIG.starter.originalInr
+      ? `₹${PRICING_CONFIG.starter.originalInr.toLocaleString("en-IN")}`
+      : undefined,
     advanceInr: `₹${PRICING_CONFIG.starter.advanceInr.toLocaleString("en-IN")}`,
     usdPrice: `$${PRICING_CONFIG.starter.totalUsd}`,
+    originalUsd: PRICING_CONFIG.starter.originalUsd
+      ? `$${PRICING_CONFIG.starter.originalUsd}`
+      : undefined,
     advanceUsd: `$${PRICING_CONFIG.starter.advanceUsd}`,
+    discountBadge: "50% OFF",
     summary: "1-Page Site + WhatsApp Funnel",
     features: [
       "1-Page mobile-first business website",
@@ -160,9 +170,16 @@ export const PRICING_TIERS: PricingTier[] = [
     name: "Growth",
     badge: "Recommended",
     priceInr: `₹${PRICING_CONFIG.growth.totalInr.toLocaleString("en-IN")}`,
+    originalInr: PRICING_CONFIG.growth.originalInr
+      ? `₹${PRICING_CONFIG.growth.originalInr.toLocaleString("en-IN")}`
+      : undefined,
     advanceInr: `₹${PRICING_CONFIG.growth.advanceInr.toLocaleString("en-IN")}`,
     usdPrice: `$${PRICING_CONFIG.growth.totalUsd}`,
+    originalUsd: PRICING_CONFIG.growth.originalUsd
+      ? `$${PRICING_CONFIG.growth.originalUsd}`
+      : undefined,
     advanceUsd: `$${PRICING_CONFIG.growth.advanceUsd}`,
+    discountBadge: "50% OFF",
     summary: "5-Page Custom Site + Google Business Setup",
     recommended: true,
     features: [
@@ -177,9 +194,16 @@ export const PRICING_TIERS: PricingTier[] = [
     id: "pro",
     name: "Pro + Local SEO",
     priceInr: `₹${PRICING_CONFIG.pro.totalInr.toLocaleString("en-IN")}`,
+    originalInr: PRICING_CONFIG.pro.originalInr
+      ? `₹${PRICING_CONFIG.pro.originalInr.toLocaleString("en-IN")}`
+      : undefined,
     advanceInr: `₹${PRICING_CONFIG.pro.advanceInr.toLocaleString("en-IN")}`,
     usdPrice: `$${PRICING_CONFIG.pro.totalUsd}`,
+    originalUsd: PRICING_CONFIG.pro.originalUsd
+      ? `$${PRICING_CONFIG.pro.originalUsd}`
+      : undefined,
     advanceUsd: `$${PRICING_CONFIG.pro.advanceUsd}`,
+    discountBadge: "50% OFF",
     summary: "5–8 Pages + JSON-LD Local SEO + 3-Month Reports",
     features: [
       "5–8 custom pages + everything in Growth",
