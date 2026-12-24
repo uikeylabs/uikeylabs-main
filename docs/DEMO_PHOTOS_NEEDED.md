@@ -18,30 +18,21 @@ All 4 gallery photos added in `public/demos/school-img/`:
 All 8 menu photos added in `public/demos/cafe-img/`:
 - `cold-coffee.jpg`, `kulhad-chai.jpg`, `cheese-fries.jpg`, `paneer-sandwich.jpg`, `margherita-pizza.jpg`, `white-pasta.jpg`, `veg-burger.jpg`, `brownie-shake.jpg`
 
-## 5. Real Estate & Property (`public/demos/realestate.html`) — 1/4 ADDED
-Added in `public/demos/realestate-img/`:
-- `2bhk-flat.jpg` — 2 BHK Apartment Building
+## 5. Real Estate & Property (`public/demos/realestate.html`) — COMPLETE (4/4)
+All 4 property photos added in `public/demos/realestate-img/`:
+- `2bhk-flat.jpg`, `residential-plot.jpg`, `duplex-villa.jpg`, `commercial-shop.jpg`
 
-Remaining (3 items):
-- `public/demos/realestate-img/residential-plot.jpg` — Demarcated Residential Plot
-- `public/demos/realestate-img/duplex-villa.jpg` — 3 BHK Duplex Villa
-- `public/demos/realestate-img/commercial-shop.jpg` — Commercial Ground-Floor Shop
+## 6. Law Firm & CA Office (`public/demos/law.html`) — COMPLETE (3/3)
+All 3 team photos added in `public/demos/law-img/`:
+- `adv-verma.jpg`, `ca-sneha.jpg`, `adv-aman.jpg`
 
-## 6. Law Firm & CA Office (`public/demos/law.html`)
-- `public/demos/law-img/adv-verma.jpg` — Senior Advocate
-- `public/demos/law-img/ca-sneha.jpg` — Chartered Accountant (Female)
-- `public/demos/law-img/adv-aman.jpg` — Corporate & Documentation Counsel
+## 7. Salon & Bridal Studio (`public/demos/salon.html`) — COMPLETE (4/4)
+All 4 service photos added in `public/demos/salon-img/`:
+- `haircut-styling.jpg`, `glow-facial.jpg`, `hair-keratin.jpg`, `bridal-makeup.jpg`
 
-## 7. Salon & Bridal Studio (`public/demos/salon.html`)
-- `public/demos/salon-img/haircut-styling.jpg` — Haircut & Styling
-- `public/demos/salon-img/glow-facial.jpg` — Glow Facial & Cleanup
-- `public/demos/salon-img/hair-keratin.jpg` — Keratin & Hair Spa
-- `public/demos/salon-img/bridal-makeup.jpg` — HD Bridal Makeup
-
-## 8. Gym & Fitness Club (`public/demos/gym.html`)
-- `public/demos/gym-img/coach-strength.jpg` — Head Strength Coach
-- `public/demos/gym-img/coach-yoga.jpg` — Yoga & Zumba Trainer (Female)
-- `public/demos/gym-img/coach-crossfit.jpg` — Functional & CrossFit Coach
+## 8. Gym & Fitness Club (`public/demos/gym.html`) — COMPLETE (3/3)
+All 3 trainer photos added in `public/demos/gym-img/`:
+- `coach-strength.jpg`, `coach-yoga.jpg`, `coach-crossfit.jpg`
 
 ## 9. Wedding & Event Studio (`public/demos/wedding.html`)
 - `public/demos/wedding-img/pre-wedding.jpg` — Pre-Wedding Outdoor Shoot
