@@ -34,8 +34,8 @@ All 4 service photos added in `public/demos/salon-img/`:
 All 3 trainer photos added in `public/demos/gym-img/`:
 - `coach-strength.jpg`, `coach-yoga.jpg`, `coach-crossfit.jpg`
 
-## 9. Wedding & Event Studio (`public/demos/wedding.html`)
-- `public/demos/wedding-img/pre-wedding.jpg` — Pre-Wedding Outdoor Shoot
-- `public/demos/wedding-img/haldi-mehndi.jpg` — Haldi & Mehndi Candid
-- `public/demos/wedding-img/varmala.jpg` — Royal Varmala & Mandap
-- `public/demos/wedding-img/reception-film.jpg` — Reception & Cinematic Film
+## 9. Wedding & Event Studio (`public/demos/wedding.html`) — COMPLETE (4/4)
+All 4 gallery photos added in `public/demos/wedding-img/`:
+- `pre-wedding.jpg`, `haldi-mehndi.jpg`, `varmala.jpg`, `reception-film.jpg`
+
+**STATUS: ALL 9/9 DEMOS COMPLETE — 0 PENDING PHOTOS!**
