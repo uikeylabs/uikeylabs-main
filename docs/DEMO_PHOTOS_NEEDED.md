@@ -10,24 +10,19 @@ All 20 products + shop photo added in `public/demos/retail-img/`:
 All 5 doctor photos added in `public/demos/doctor-img/`:
 - `doc-physician.jpg`, `doc-pediatric.jpg`, `doc-gynec.jpg`, `doc-dental.jpg`, `doc-ortho.jpg`
 
-## 3. School & Coaching (`public/demos/school.html`)
-- `public/demos/school-img/smart-classroom.jpg` — Smart Digital Classroom
-- `public/demos/school-img/science-lab.jpg` — Science & Computer Lab
-- `public/demos/school-img/library.jpg` — School Library
-- `public/demos/school-img/sports-ground.jpg` — Playground & Sports Ground
+## 3. School & Coaching (`public/demos/school.html`) — COMPLETE (4/4)
+All 4 gallery photos added in `public/demos/school-img/`:
+- `smart-classroom.jpg`, `science-lab.jpg`, `library.jpg`, `sports-ground.jpg`
 
-## 4. Cafe & Restaurant (`public/demos/cafe.html`)
-- `public/demos/cafe-img/cold-coffee.jpg` — Classic Cold Coffee
-- `public/demos/cafe-img/kulhad-chai.jpg` — Kulhad Masala Chai
-- `public/demos/cafe-img/cheese-fries.jpg` — Peri-Peri Cheese Fries
-- `public/demos/cafe-img/paneer-sandwich.jpg` — Paneer Tikka Sandwich
-- `public/demos/cafe-img/margherita-pizza.jpg` — Margherita Pizza
-- `public/demos/cafe-img/white-pasta.jpg` — White Sauce Pasta
-- `public/demos/cafe-img/veg-burger.jpg` — Veg Loaded Burger
-- `public/demos/cafe-img/brownie-shake.jpg` — Chocolate Brownie Shake
+## 4. Cafe & Restaurant (`public/demos/cafe.html`) — COMPLETE (8/8)
+All 8 menu photos added in `public/demos/cafe-img/`:
+- `cold-coffee.jpg`, `kulhad-chai.jpg`, `cheese-fries.jpg`, `paneer-sandwich.jpg`, `margherita-pizza.jpg`, `white-pasta.jpg`, `veg-burger.jpg`, `brownie-shake.jpg`
 
-## 5. Real Estate & Property (`public/demos/realestate.html`)
-- `public/demos/realestate-img/2bhk-flat.jpg` — 2 BHK Apartment Building
+## 5. Real Estate & Property (`public/demos/realestate.html`) — 1/4 ADDED
+Added in `public/demos/realestate-img/`:
+- `2bhk-flat.jpg` — 2 BHK Apartment Building
+
+Remaining (3 items):
 - `public/demos/realestate-img/residential-plot.jpg` — Demarcated Residential Plot
 - `public/demos/realestate-img/duplex-villa.jpg` — 3 BHK Duplex Villa
 - `public/demos/realestate-img/commercial-shop.jpg` — Commercial Ground-Floor Shop

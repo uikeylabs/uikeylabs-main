@@ -184,7 +184,7 @@
 
   <script>
     const PROPERTIES = [
-      { id: "p1", title: "Shree Heights — 2 BHK Flat", type: "2/3 BHK Flat", area: "1,080 Sq.ft", loc: "Ring Road Extension", price: "₹38 Lakh", status: "Ready to Move", photoLabel: "Photo aayegi — 2 BHK Apartment" },
+      { id: "p1", title: "Shree Heights — 2 BHK Flat", type: "2/3 BHK Flat", area: "1,080 Sq.ft", loc: "Ring Road Extension", price: "₹38 Lakh", status: "Ready to Move", image: "/demos/realestate-img/2bhk-flat.jpg" },
       { id: "p2", title: "Green Valley — Residential Plot", type: "Plot", area: "1,200 Sq.ft", loc: "New Bypass Road", price: "₹22 Lakh", status: "Clear Registry", photoLabel: "Photo aayegi — Residential Plot" },
       { id: "p3", title: "Royal Enclave — 3 BHK Duplex", type: "Duplex Villa", area: "1,850 Sq.ft", loc: "Civil Lines", price: "₹68 Lakh", status: "Under Finishing", photoLabel: "Photo aayegi — 3 BHK Duplex Villa" },
       { id: "p4", title: "Market Square — Ground Shop", type: "Commercial", area: "320 Sq.ft", loc: "Main Market Chowk", price: "₹29 Lakh", status: "Ready Possession", photoLabel: "Photo aayegi — Commercial Shop" }
@@ -209,10 +209,11 @@
       propGrid.innerHTML = list.map((p) => `
         <article class="flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs">
           <div>
-            <div class="flex h-44 w-full flex-col items-center justify-center border-b border-slate-100 bg-blue-50/70 px-4 text-center">
-              <span class="text-2xl">🏘️</span>
-              <span class="mt-2 rounded-full border border-blue-200 bg-white px-3 py-1 text-[11px] font-bold text-blue-800">${p.photoLabel}</span>
-            </div>
+            ${
+              p.image
+                ? `<div class="h-44 w-full overflow-hidden border-b border-slate-100 bg-blue-50/40"><img src="${p.image}" alt="${p.title}" loading="lazy" class="h-full w-full object-cover" /></div>`
+                : `<div class="flex h-44 w-full flex-col items-center justify-center border-b border-slate-100 bg-blue-50/70 px-4 text-center"><span class="text-2xl">🏘️</span><span class="mt-2 rounded-full border border-blue-200 bg-white px-3 py-1 text-[11px] font-bold text-blue-800">${p.photoLabel}</span></div>`
+            }
             <div class="p-4">
               <div class="flex items-center justify-between gap-2">
                 <span class="rounded bg-blue-50 px-2 py-0.5 text-[10px] font-bold uppercase text-blue-700">${p.type}</span>

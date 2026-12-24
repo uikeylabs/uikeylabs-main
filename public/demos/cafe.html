@@ -214,14 +214,14 @@
 
   <script>
     const MENU = [
-      { id: "c1", name: "Classic Cold Coffee", cat: "Beverages", price: 120, desc: "Creamy iced coffee with choco drizzle", photoLabel: "Photo aayegi — Cold Coffee" },
-      { id: "c2", name: "Kulhad Masala Chai", cat: "Beverages", price: 40, desc: "Fresh ginger & cardamom tea", photoLabel: "Photo aayegi — Kulhad Chai" },
-      { id: "c3", name: "Peri-Peri Cheese Fries", cat: "Snacks", price: 140, desc: "Crispy fries with melted cheese", photoLabel: "Photo aayegi — Cheese Fries" },
-      { id: "c4", name: "Paneer Tikka Sandwich", cat: "Snacks", price: 160, desc: "Grilled jumbo sandwich", photoLabel: "Photo aayegi — Paneer Sandwich" },
-      { id: "c5", name: "Margherita Wood-Style Pizza", cat: "Meals", price: 240, desc: "8-inch fresh mozzarella & basil", photoLabel: "Photo aayegi — Margherita Pizza" },
-      { id: "c6", name: "White Sauce Alfredo Pasta", cat: "Meals", price: 210, desc: "Penne pasta with garlic bread", photoLabel: "Photo aayegi — White Sauce Pasta" },
-      { id: "c7", name: "Veg Loaded Burger + Coke", cat: "Snacks", price: 150, desc: "Crispy patty & house sauce", photoLabel: "Photo aayegi — Veg Burger" },
-      { id: "c8", name: "Chocolate Brownie Shake", cat: "Beverages", price: 160, desc: "Thick Belgian choco shake", photoLabel: "Photo aayegi — Brownie Shake" }
+      { id: "c1", name: "Classic Cold Coffee", cat: "Beverages", price: 120, desc: "Creamy iced coffee with choco drizzle", image: "/demos/cafe-img/cold-coffee.jpg" },
+      { id: "c2", name: "Kulhad Masala Chai", cat: "Beverages", price: 40, desc: "Fresh ginger & cardamom tea", image: "/demos/cafe-img/kulhad-chai.jpg" },
+      { id: "c3", name: "Peri-Peri Cheese Fries", cat: "Snacks", price: 140, desc: "Crispy fries with melted cheese", image: "/demos/cafe-img/cheese-fries.jpg" },
+      { id: "c4", name: "Paneer Tikka Sandwich", cat: "Snacks", price: 160, desc: "Grilled jumbo sandwich", image: "/demos/cafe-img/paneer-sandwich.jpg" },
+      { id: "c5", name: "Margherita Wood-Style Pizza", cat: "Meals", price: 240, desc: "8-inch fresh mozzarella & basil", image: "/demos/cafe-img/margherita-pizza.jpg" },
+      { id: "c6", name: "White Sauce Alfredo Pasta", cat: "Meals", price: 210, desc: "Penne pasta with garlic bread", image: "/demos/cafe-img/white-pasta.jpg" },
+      { id: "c7", name: "Veg Loaded Burger + Coke", cat: "Snacks", price: 150, desc: "Crispy patty & house sauce", image: "/demos/cafe-img/veg-burger.jpg" },
+      { id: "c8", name: "Chocolate Brownie Shake", cat: "Beverages", price: 160, desc: "Thick Belgian choco shake", image: "/demos/cafe-img/brownie-shake.jpg" }
     ];
 
     let activeCat = "All";
@@ -243,10 +243,11 @@
         return `
           <article class="flex flex-col justify-between overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-xs">
             <div>
-              <div class="flex h-36 sm:h-40 w-full flex-col items-center justify-center border-b border-stone-100 bg-amber-50/70 px-3 text-center">
-                <span class="text-2xl">🍽️</span>
-                <span class="mt-2 rounded-full border border-amber-200 bg-white px-2.5 py-1 text-[10px] font-bold text-amber-800">${m.photoLabel}</span>
-              </div>
+              ${
+                m.image
+                  ? `<div class="h-36 sm:h-40 w-full overflow-hidden border-b border-stone-100 bg-amber-50/40"><img src="${m.image}" alt="${m.name}" loading="lazy" class="h-full w-full object-cover" /></div>`
+                  : `<div class="flex h-36 sm:h-40 w-full flex-col items-center justify-center border-b border-stone-100 bg-amber-50/70 px-3 text-center"><span class="text-2xl">🍽️</span><span class="mt-2 rounded-full border border-amber-200 bg-white px-2.5 py-1 text-[10px] font-bold text-amber-800">${m.photoLabel}</span></div>`
+              }
               <div class="p-3 sm:p-4">
                 <span class="rounded bg-amber-50 px-2 py-0.5 text-[10px] font-bold uppercase text-amber-700">${m.cat}</span>
                 <h3 class="mt-1.5 text-xs sm:text-sm font-extrabold text-stone-900">${m.name}</h3>
