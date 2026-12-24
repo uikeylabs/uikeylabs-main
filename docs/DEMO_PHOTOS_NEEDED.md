@@ -2,26 +2,13 @@
 
 Sabhi demos mein har slot ke liye **alag realistic photo** chahiye (ek photo ko dobara repeat nahi karna hai). Neeche har demo ki bachi hui photos ki complete list hai:
 
-## 1. Retail / Supermarket (`public/demos/retail.html`)
-Already added (13 unique photos in `public/demos/retail-img/`):
-- `tomatoes.jpg`, `potatoes.jpg`, `onions.jpg`, `bhindi.jpg`, `mangoes.jpg`, `milk.jpg`, `ghee.jpg`, `paneer.jpg`, `curd.jpg`, `almonds.jpg`, `cashews.jpg`, `raisins.jpg`, `shop.jpg`
+## 1. Retail / Supermarket (`public/demos/retail.html`) — COMPLETE (21/21)
+All 20 products + shop photo added in `public/demos/retail-img/`:
+- `tomatoes.jpg`, `potatoes.jpg`, `onions.jpg`, `bhindi.jpg`, `mangoes.jpg`, `bananas.jpg`, `apples.jpg`, `pomegranate.jpg`, `atta.jpg`, `rice.jpg`, `toordal.jpg`, `mustard-oil.jpg`, `milk.jpg`, `ghee.jpg`, `paneer.jpg`, `curd.jpg`, `almonds.jpg`, `cashews.jpg`, `raisins.jpg`, `walnuts.jpg`, `shop.jpg`
 
-Remaining (8 products):
-- `bananas.jpg` — Kela (Bananas)
-- `apples.jpg` — Seb (Kashmiri Apples)
-- `pomegranate.jpg` — Anar (Pomegranate)
-- `atta.jpg` — Chakki Atta (5 kg sack)
-- `rice.jpg` — Basmati Rice
-- `toordal.jpg` — Toor Dal
-- `mustard-oil.jpg` — Sarso Tel (Mustard Oil)
-- `walnuts.jpg` — Akhrot (Walnuts)
-
-## 2. Doctor Clinic & Hospital (`public/demos/doctor.html`)
-- `public/demos/doctor-img/doc-physician.jpg` — Male General Physician
-- `public/demos/doctor-img/doc-pediatric.jpg` — Female Child Specialist
-- `public/demos/doctor-img/doc-gynec.jpg` — Female Gynecologist
-- `public/demos/doctor-img/doc-dental.jpg` — Dental Surgeon
-- `public/demos/doctor-img/doc-ortho.jpg` — Orthopedic Doctor
+## 2. Doctor Clinic & Hospital (`public/demos/doctor.html`) — COMPLETE (5/5)
+All 5 doctor photos added in `public/demos/doctor-img/`:
+- `doc-physician.jpg`, `doc-pediatric.jpg`, `doc-gynec.jpg`, `doc-dental.jpg`, `doc-ortho.jpg`
 
 ## 3. School & Coaching (`public/demos/school.html`)
 - `public/demos/school-img/smart-classroom.jpg` — Smart Digital Classroom

@@ -231,11 +231,11 @@
 
   <script>
     const DOCTORS = [
-      { id: "doc1", name: "Dr. Arvind Sharma", deg: "MBBS, MD (Medicine)", dept: "General Physician", exp: "11 yrs exp", fee: "₹300", slot: "9:30 AM – 1:30 PM", photoLabel: "Photo aayegi — Male General Physician" },
-      { id: "doc2", name: "Dr. Meera Joshi", deg: "MBBS, DCH (Pediatrics)", dept: "Child Specialist", exp: "8 yrs exp", fee: "₹400", slot: "10:00 AM – 1:00 PM", photoLabel: "Photo aayegi — Female Child Specialist" },
-      { id: "doc3", name: "Dr. Priya Deshmukh", deg: "MBBS, MS (OBG)", dept: "Gynecology", exp: "9 yrs exp", fee: "₹500", slot: "5:00 PM – 8:00 PM", photoLabel: "Photo aayegi — Female Gynecologist" },
-      { id: "doc4", name: "Dr. Kunal Tiwari", deg: "BDS, MDS", dept: "Dental Care", exp: "7 yrs exp", fee: "₹300", slot: "10:30 AM – 7:30 PM", photoLabel: "Photo aayegi — Dental Surgeon" },
-      { id: "doc5", name: "Dr. Vikram Nair", deg: "MBBS, MS (Ortho)", dept: "Orthopedic", exp: "12 yrs exp", fee: "₹500", slot: "5:30 PM – 8:30 PM", photoLabel: "Photo aayegi — Orthopedic Doctor" }
+      { id: "doc1", name: "Dr. Arvind Sharma", deg: "MBBS, MD (Medicine)", dept: "General Physician", exp: "11 yrs exp", fee: "₹300", slot: "9:30 AM – 1:30 PM", image: "/demos/doctor-img/doc-physician.jpg" },
+      { id: "doc2", name: "Dr. Meera Joshi", deg: "MBBS, DCH (Pediatrics)", dept: "Child Specialist", exp: "8 yrs exp", fee: "₹400", slot: "10:00 AM – 1:00 PM", image: "/demos/doctor-img/doc-pediatric.jpg" },
+      { id: "doc3", name: "Dr. Priya Deshmukh", deg: "MBBS, MS (OBG)", dept: "Gynecology", exp: "9 yrs exp", fee: "₹500", slot: "5:00 PM – 8:00 PM", image: "/demos/doctor-img/doc-gynec.jpg" },
+      { id: "doc4", name: "Dr. Kunal Tiwari", deg: "BDS, MDS", dept: "Dental Care", exp: "7 yrs exp", fee: "₹300", slot: "10:30 AM – 7:30 PM", image: "/demos/doctor-img/doc-dental.jpg" },
+      { id: "doc5", name: "Dr. Vikram Nair", deg: "MBBS, MS (Ortho)", dept: "Orthopedic", exp: "12 yrs exp", fee: "₹500", slot: "5:30 PM – 8:30 PM", image: "/demos/doctor-img/doc-ortho.jpg" }
     ];
 
     let activeDept = "All";
@@ -257,9 +257,8 @@
       grid.innerHTML = list.map((d) => `
         <article class="flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs">
           <div>
-            <div class="flex h-44 w-full flex-col items-center justify-center border-b border-slate-200 bg-sky-50/70 px-4 text-center">
-              <span class="text-2xl">🩺</span>
-              <span class="mt-2 rounded-full border border-sky-200 bg-white px-3 py-1 text-[11px] font-bold text-sky-800">${d.photoLabel}</span>
+            <div class="h-52 w-full overflow-hidden border-b border-slate-200 bg-sky-50/70">
+              <img src="${d.image}" alt="${d.name}" loading="lazy" class="h-full w-full object-cover object-top" />
             </div>
             <div class="p-4">
               <span class="inline-block rounded-md bg-sky-50 px-2 py-0.5 text-[10px] font-bold uppercase text-sky-700">${d.dept}</span>
