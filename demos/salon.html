@@ -1,502 +1,235 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
+  <meta name="robots" content="index, follow" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Luxury Salon, Bridal Makeup & Spa Booking Website Demo | UIKEY LABS</title>
-  <meta name="description" content="Modern salon and bridal studio website demo featuring service packages, portfolio gallery, and WhatsApp slot booking by UIKEY LABS." />
+  <title>Glamour Touch Salon &amp; Bridal Studio — Services, Price List &amp; Slot Booking Demo | UIKEY LABS</title>
+  <meta name="description" content="Sample salon, makeup and spa website demo with services, price list, and WhatsApp slot booking by UIKEY LABS." />
   <link rel="canonical" href="https://uikeylabs.com/demos/salon.html" />
-  <meta property="og:title" content="Luxury Salon, Bridal Makeup & Spa Booking Website Demo | UIKEY LABS" />
-  <meta property="og:description" content="Modern salon and bridal studio website demo featuring service packages, portfolio gallery, and WhatsApp slot booking by UIKEY LABS." />
-  <meta property="og:url" content="https://uikeylabs.com/demos/salon.html" />
-  <meta property="og:image" content="https://uikeylabs.com/salon-demo.jpg" />
-  <meta property="og:type" content="website" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Luxury Salon, Bridal Makeup & Spa Booking Website Demo | UIKEY LABS" />
-  <meta name="twitter:description" content="Modern salon and bridal studio website demo featuring service packages, portfolio gallery, and WhatsApp slot booking by UIKEY LABS." />
-  <meta name="twitter:image" content="https://uikeylabs.com/salon-demo.jpg" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@700;800;900&display=swap" rel="stylesheet" />
-  <style>
-    body {
-      background-color: #050811;
-      color: #F8FAFC;
-      font-family: 'Inter', sans-serif;
-    }
-    h1, h2, h3, h4 {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-    }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/demos/demo-base.css" />
+  <style>
+    body { background-color: #fffbfc; color: #1f2937; font-family: 'Inter', sans-serif; }
+    h1, h2, h3, h4 { font-family: 'Plus Jakarta Sans', sans-serif; }
+  </style>
 </head>
-<body class="bg-[#050811] text-slate-100 antialiased selection:bg-amber-400 selection:text-[#050811]">
-  <!-- CLEAN TOP DEMO BAR (MATCHES UIKEYLABS.COM) -->
-  <div class="sticky top-0 z-50 border-b border-slate-800 bg-[#090D16]/95 backdrop-blur-md">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-      <div class="flex items-center gap-3 min-w-0">
-        <a href="/#demos" class="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-white hover:text-blue-400 whitespace-nowrap">
-          <img src="/uikeylabs-logo.jpg" alt="UIKEY LABS" class="h-8 w-8 rounded-lg border border-slate-700 object-cover" />
+<body class="bg-[#fffbfc] text-slate-900 antialiased">
+
+  <!-- UIKEY LABS TOP DEMO BAR -->
+  <div class="border-b border-rose-200 bg-slate-900 text-white">
+    <div class="mx-auto flex h-12 max-w-6xl items-center justify-between gap-2 px-3 sm:px-6">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <a href="/#demos" class="inline-flex items-center gap-1.5 text-xs font-bold text-white hover:text-rose-300 whitespace-nowrap">
+          <img src="/uikeylabs-logo.jpg" alt="UIKEY LABS" class="h-6 w-6 rounded-md border border-slate-700 object-cover" />
           <span>← UIKEY LABS</span>
         </a>
-        <span class="hidden md:inline-flex items-center rounded-full border border-amber-400/40 bg-amber-500/10 px-2.5 py-0.5 text-[11px] font-medium text-amber-300">
-          Sample demo with fictional data
+        <span class="inline-flex items-center rounded-full border border-amber-400/50 bg-amber-500/15 px-2 py-0.5 text-[10px] sm:text-[11px] font-semibold text-amber-200 whitespace-nowrap">
+          Sample demo
         </span>
       </div>
-      <div class="flex items-center gap-2.5 shrink-0">
-        <select aria-label="Switch Industry Demo" onchange="if(this.value)window.location.href=this.value" class="hidden sm:block rounded-lg border border-slate-700 bg-[#111827] px-3 py-1.5 text-xs font-medium text-slate-200 focus:border-blue-500 focus:outline-none">
-          <option value="doctor/index.html" selected>Doctor Clinic & Hospital</option><option value="school/index.html">School & Coaching</option><option value="realestate/index.html">Real Estate & Property</option><option value="cafe/index.html">Cafe & Restaurant</option><option value="gym/index.html">Gym & Fitness Club</option><option value="salon/index.html">Salon & Bridal Studio</option><option value="retail/index.html">Retail & Supermarket</option><option value="law/index.html">Law Firm & CA Office</option><option value="wedding/index.html">Wedding & Event Studio</option>
+      <div class="flex items-center gap-2 shrink-0">
+        <select aria-label="Switch Industry Demo" onchange="if(this.value)window.location.href='/demos/'+this.value" class="hidden sm:block rounded-lg border border-slate-700 bg-slate-800 px-2.5 py-1 text-xs font-medium text-slate-100 focus:border-rose-400 focus:outline-none">
+          <option value="doctor.html">Doctor Clinic &amp; Hospital</option>
+          <option value="school.html">School &amp; Coaching</option>
+          <option value="realestate.html">Real Estate &amp; Property</option>
+          <option value="cafe.html">Cafe &amp; Restaurant</option>
+          <option value="gym.html">Gym &amp; Fitness Club</option>
+          <option value="salon.html" selected>Salon &amp; Bridal Studio</option>
+          <option value="retail.html">Supermarket &amp; Sabji</option>
+          <option value="law.html">Law Firm &amp; CA Office</option>
+          <option value="wedding.html">Wedding &amp; Event Studio</option>
         </select>
-        <a href="/payment?tier=growth&currency=inr" class="rounded-lg bg-blue-600 hover:bg-blue-500 px-3.5 py-2 text-xs font-semibold text-white whitespace-nowrap transition-colors">
+        <a href="/payment?tier=growth&amp;currency=inr" class="rounded-lg bg-rose-600 hover:bg-rose-500 px-3 py-1.5 text-xs font-semibold text-white whitespace-nowrap transition-colors">
           Request This Site
         </a>
       </div>
     </div>
   </div>
 
-  <!-- PERSONALIZED GREETING RIBBON (VISIBLE WHEN CUSTOMIZED FOR A CLIENT) -->
-  <div id="personalizedBanner" class="hidden bg-gradient-to-r from-amber-500/20 via-emerald-500/20 to-cyan-500/20 border-b border-amber-400/40 py-2 px-4 text-center">
-    <p class="text-xs sm:text-sm font-bold text-white">
-      👑 <span class="text-amber-300">SPECIAL LIVE PREVIEW PREPARED FOR:</span>
-      <span id="bannerBizName" class="underline decoration-amber-400 font-black text-white mx-1"></span>
-      <span class="text-emerald-300 font-mono text-xs">— Sample Live Preview</span>
-    </p>
-  </div>
-
-  <!-- INDUSTRY DEMO BRAND NAVBAR -->
-  <header class="border-b border-slate-800/80 bg-[#0A1022]/70">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-4">
-      <div class="flex items-center gap-3">
-        <div class="w-11 h-11 rounded-2xl bg-cyan-500/15 border border-amber-400/40 flex items-center justify-center text-2xl">
-          💇
-        </div>
+  <!-- STICKY SALON HEADER -->
+  <header class="sticky top-0 z-40 border-b border-rose-200/70 bg-white/95 shadow-sm backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-3 py-3 sm:px-6">
+      <a href="#top" class="flex items-center gap-2.5">
+        <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-rose-600 text-xl text-white shadow-sm">💇‍♀️</div>
         <div>
-          <span id="dynamicTagline" class="text-[11px] font-mono uppercase tracking-wider text-amber-300 block">Celebrity Makeup Artists • L'Oréal Professionnel, Dyson & Korean Glass-Skin Treatments</span>
-          <h1 id="dynamicBrandName" class="text-base sm:text-xl font-black text-white">Aura Luxury Unisex Salon, Bridal Studio & Korean Spa</h1>
+          <div class="flex items-center gap-1.5">
+            <span class="text-base sm:text-lg font-extrabold text-slate-900">Glamour Touch Studio</span>
+            <span class="rounded bg-rose-100 px-1.5 py-0.5 text-[10px] font-bold uppercase text-rose-800">Sample Demo</span>
+          </div>
+          <p class="text-[11px] font-medium text-slate-500">Unisex Salon, Hair, Skin &amp; Bridal Makeup</p>
         </div>
-      </div>
-      <div class="flex items-center gap-2.5">
-        <a href="#booking-simulator" class="px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-[#050811] font-black text-xs sm:text-sm transition-all">
-          💄 Book Stylist / Bridal Slot Now
-        </a>
-      </div>
+      </a>
+      <a href="#slot-booking" class="rounded-xl bg-rose-600 px-3.5 py-2 text-xs font-bold text-white shadow-sm hover:bg-rose-700 whitespace-nowrap">
+        ✨ Book Salon Slot
+      </a>
     </div>
   </header>
 
-  <!-- HERO SECTION -->
-  <section class="max-w-7xl mx-auto px-4 sm:px-6 py-10 lg:py-14">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-      <div class="lg:col-span-7 space-y-5">
-        <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full border bg-amber-400/15 text-amber-300 border-amber-400/40 text-xs font-mono">
-          <span>⚡ <span id="heroCityBadge">Top Rated in Your City</span></span>
-          <span>•</span>
-          <span class="text-emerald-400 font-bold">Mobile-First Demo</span>
-        </div>
-        <h2 class="text-3xl sm:text-5xl font-black text-white leading-tight tracking-tight">
-          <span id="heroCustomBrandPrefix" class="text-amber-400 block text-xl sm:text-2xl font-extrabold mb-1 hidden"></span>
-          Flawless <span class='text-amber-400'>HD Airbrush Bridal Makeup</span> & Luxury Hair Transformations.
-        </h2>
-        <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
-          Brides-to-be and luxury salon clients can browse lookbooks, check transparent rate cards, and lock their stylist appointment slot on WhatsApp.
-        </p>
-        <div class="flex flex-wrap gap-3 pt-1">
-          <a href="#booking-simulator" class="px-6 py-3.5 rounded-2xl bg-amber-400 hover:bg-amber-300 text-[#050811] font-black text-sm shadow-xl transition-all">
-            💄 Book Stylist / Bridal Slot Now
-          </a>
-          <a href="#roi-calculator" class="px-6 py-3.5 rounded-2xl bg-[#0A1022] hover:bg-slate-900 border border-amber-400/50 text-amber-300 font-bold text-sm transition-all">
-            💰 Calculate Your Monthly Profit →
-          </a>
-        </div>
+  <main id="top" class="mx-auto max-w-6xl px-3 py-5 sm:px-6 sm:py-8">
 
-        <!-- 4 Key Metrics -->
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-3">
-          
-        <div class="p-4 rounded-2xl bg-[#0A1022]/90 border border-slate-800 text-center">
-          <div class="text-2xl sm:text-3xl font-black text-amber-300 font-mono">850+</div>
-          <div class="text-xs text-slate-400 mt-1">Real Brides Styled in 2025–26</div>
-        </div>
-        <div class="p-4 rounded-2xl bg-[#0A1022]/90 border border-slate-800 text-center">
-          <div class="text-2xl sm:text-3xl font-black text-amber-300 font-mono">100%</div>
-          <div class="text-xs text-slate-400 mt-1">International Original Products</div>
-        </div>
-        <div class="p-4 rounded-2xl bg-[#0A1022]/90 border border-slate-800 text-center">
-          <div class="text-2xl sm:text-3xl font-black text-amber-300 font-mono">4.9 ★</div>
-          <div class="text-xs text-slate-400 mt-1">Top-Rated Luxury Studio</div>
-        </div>
-        <div class="p-4 rounded-2xl bg-[#0A1022]/90 border border-slate-800 text-center">
-          <div class="text-2xl sm:text-3xl font-black text-amber-300 font-mono">0 Wait</div>
-          <div class="text-xs text-slate-400 mt-1">Pre-Booked VIP Stylist Chairs</div>
-        </div>
-        </div>
-      </div>
-
-      <div class="lg:col-span-5">
-        <div class="relative rounded-3xl overflow-hidden border-2 border-amber-400/40 shadow-[0_0_50px_rgba(34,211,238,0.15)] bg-[#0A1022]">
-          <img src="/salon-demo.jpg" alt="Aura Luxury Unisex Salon, Bridal Studio & Korean Spa" class="w-full h-80 sm:h-96 object-cover" />
-          <div class="p-5 bg-gradient-to-t from-[#050811] via-[#050811]/95 to-transparent">
-            <div class="flex items-center justify-between gap-2">
-              <div>
-                <p class="text-xs font-mono text-emerald-400 font-bold">● 5–7 BUSINESS DAYS DELIVERY</p>
-                <p id="cardOverlayBrand" class="text-sm font-bold text-white mt-0.5">Aura Luxury Unisex Salon, Bridal Studio & Korean Spa</p>
-              </div>
-              <a href="/payment?tier=growth&currency=inr" class="px-3 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-[#050811] font-mono text-xs font-black shrink-0">
-                Get This Site
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- WEAPON #2: INTERACTIVE BUSINESS OWNER PROFIT & ROI CALCULATOR -->
-  <section id="roi-calculator" class="max-w-7xl mx-auto px-4 sm:px-6 py-10">
-    <div class="rounded-3xl bg-gradient-to-br from-[#0d1b2a] via-[#0A1022] to-[#1a1405] border-2 border-amber-400/70 p-6 sm:p-10 shadow-[0_0_60px_rgba(251,191,36,0.15)]">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-        <div class="lg:col-span-7 space-y-4">
-          <span class="inline-block px-3 py-1 rounded-full bg-amber-400 text-[#050811] font-mono text-[11px] font-black uppercase">
-            📊 BUSINESS OWNER REVENUE CALCULATOR
+    <!-- HERO BANNER -->
+    <section class="overflow-hidden rounded-2xl bg-gradient-to-r from-rose-700 via-rose-600 to-pink-600 p-5 sm:p-8 text-white shadow-md">
+      <div class="grid grid-cols-1 gap-6 md:grid-cols-12 md:items-center">
+        <div class="md:col-span-7">
+          <span class="inline-block rounded-full bg-white/20 px-3 py-0.5 text-[11px] font-bold uppercase tracking-wide">
+            Hair • Skin • Bridal • Sample Demo
           </span>
-          <h3 class="text-2xl sm:text-3xl font-black text-white">
-            Dekhiye Ye Website Aapको Har Mahine Kitna <span class="text-amber-400">Extra Profit (₹₹₹)</span> Dilayegi:
-          </h3>
-          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-            Just 2 extra HD Bridal Makeup bookings (₹15,000) + 6 Keratin/HydraFacial clients adds ₹44,000+/month in high-margin studio revenue!
+          <h1 class="mt-2.5 text-2xl sm:text-4xl font-extrabold leading-tight">
+            Transparent Rate Card, Bridal Packages &amp; Instant Slot Booking
+          </h1>
+          <p class="mt-2 text-xs sm:text-sm text-rose-50">
+            Apni service chunein, rate dekhein aur bina wait kiye apna salon time slot WhatsApp par confirm karein.
           </p>
-
-          <div class="p-5 rounded-2xl bg-[#050811]/90 border border-slate-800 space-y-3">
-            <div class="flex items-center justify-between">
-              <label for="roiSlider" class="text-xs sm:text-sm font-bold text-cyan-300">Extra Bridal Makeups + Keratin / HydraFacial Bookings Per Month:</label>
-              <span id="roiQtyDisplay" class="px-3 py-1 rounded-lg bg-cyan-400/20 border border-cyan-400 text-cyan-300 font-mono text-base font-black">8</span>
-            </div>
-            <input id="roiSlider" type="range" min="2" max="30" value="8" oninput="updateRoiCalc()" class="w-full accent-amber-400 cursor-pointer h-2 bg-slate-800 rounded-lg" />
-            <div class="flex justify-between text-[11px] font-mono text-slate-500">
-              <span>Conservative (2)</span>
-              <span>Average Growth</span>
-              <span>High Demand (30)</span>
-            </div>
+          <div class="mt-5 flex flex-wrap gap-2.5">
+            <a href="#services" class="rounded-xl bg-white px-4 py-2.5 text-xs sm:text-sm font-extrabold text-rose-800 shadow hover:bg-rose-50">
+              View Price List ↓
+            </a>
+            <a href="#slot-booking" class="rounded-xl border border-white/40 bg-white/10 px-4 py-2.5 text-xs sm:text-sm font-bold text-white hover:bg-white/20">
+              Book Slot
+            </a>
           </div>
         </div>
-
-        <div class="lg:col-span-5">
-          <div class="rounded-2xl bg-[#050811] border-2 border-emerald-400/60 p-6 text-center space-y-4 shadow-2xl">
-            <p class="text-xs font-mono uppercase text-slate-400">ESTIMATED EXTRA MONTHLY REVENUE</p>
-            <div id="roiMonthlyAmount" class="text-4xl sm:text-5xl font-black text-emerald-400 font-mono">
-              ₹44,000 / mo
-            </div>
-            <div class="py-2 px-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-xs text-emerald-300 font-bold">
-              📈 Yearly Extra Business: <span id="roiYearlyAmount" class="font-mono underline">₹528,000 / year</span>
-            </div>
-            <p class="text-[11px] font-medium text-amber-300">Sirf andaza, guarantee nahi — actual results aapke business aur local demand par depend karte hain.</p>
-            <div class="text-xs text-amber-300 font-mono">
-              ⚡ Website One-Time Cost: <strong class="text-white">Just ₹9,999</strong> <br/>
-              ✅ <span class="underline">Sirf andaza, guarantee nahi • 5–7 business days delivery</span>
-            </div>
-            <a id="roiLockBtn" href="https://wa.me/918770912734?text=Hi%20UIKEY%20LABS!%20I%20calculated%20my%20ROI%20on%20/demos/salon%20and%20want%20to%20book%20this%20website%20at%2050%25%20OFF!" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-400 hover:from-amber-300 hover:to-yellow-300 text-[#050811] font-black text-xs sm:text-sm block shadow-lg transition-all">
-              🚀 Request This Website on WhatsApp →</a>
+        <div class="md:col-span-5">
+          <div class="overflow-hidden rounded-xl border border-white/25 bg-white/10">
+            <img src="/salon-demo.webp" alt="Glamour Touch Salon Studio (Sample Demo)" class="h-48 sm:h-56 w-full object-cover" />
           </div>
         </div>
       </div>
+    </section>
+
+    <!-- SERVICES & PRICE LIST -->
+    <section id="services" class="mt-10">
+      <h2 class="text-lg sm:text-2xl font-extrabold text-slate-900">Salon Services &amp; Price List (Sample)</h2>
+      <div class="mt-4 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+        <article class="overflow-hidden rounded-2xl border border-rose-200/70 bg-white shadow-xs">
+          <div class="flex h-36 flex-col items-center justify-center border-b border-rose-100 bg-rose-50/70 px-3 text-center">
+            <span class="text-2xl">✂️</span>
+            <span class="mt-2 rounded-full border border-rose-200 bg-white px-2.5 py-1 text-[10px] font-bold text-rose-800">Photo aayegi — Haircut &amp; Styling</span>
+          </div>
+          <div class="p-3.5">
+            <h3 class="text-xs sm:text-sm font-extrabold text-slate-900">Haircut, Wash &amp; Styling</h3>
+            <p class="mt-1 text-xs font-bold text-rose-700">₹399 onwards</p>
+          </div>
+        </article>
+        <article class="overflow-hidden rounded-2xl border border-rose-200/70 bg-white shadow-xs">
+          <div class="flex h-36 flex-col items-center justify-center border-b border-rose-100 bg-rose-50/70 px-3 text-center">
+            <span class="text-2xl">💆‍♀️</span>
+            <span class="mt-2 rounded-full border border-rose-200 bg-white px-2.5 py-1 text-[10px] font-bold text-rose-800">Photo aayegi — Facial &amp; Cleanup</span>
+          </div>
+          <div class="p-3.5">
+            <h3 class="text-xs sm:text-sm font-extrabold text-slate-900">Glow Facial &amp; Cleanup</h3>
+            <p class="mt-1 text-xs font-bold text-rose-700">₹799 onwards</p>
+          </div>
+        </article>
+        <article class="overflow-hidden rounded-2xl border border-rose-200/70 bg-white shadow-xs">
+          <div class="flex h-36 flex-col items-center justify-center border-b border-rose-100 bg-rose-50/70 px-3 text-center">
+            <span class="text-2xl">✨</span>
+            <span class="mt-2 rounded-full border border-rose-200 bg-white px-2.5 py-1 text-[10px] font-bold text-rose-800">Photo aayegi — Hair Keratin / Spa</span>
+          </div>
+          <div class="p-3.5">
+            <h3 class="text-xs sm:text-sm font-extrabold text-slate-900">Keratin &amp; Hair Spa</h3>
+            <p class="mt-1 text-xs font-bold text-rose-700">₹1,999 onwards</p>
+          </div>
+        </article>
+        <article class="overflow-hidden rounded-2xl border border-rose-200/70 bg-white shadow-xs">
+          <div class="flex h-36 flex-col items-center justify-center border-b border-rose-100 bg-rose-50/70 px-3 text-center">
+            <span class="text-2xl">👰</span>
+            <span class="mt-2 rounded-full border border-rose-200 bg-white px-2.5 py-1 text-[10px] font-bold text-rose-800">Photo aayegi — Bridal HD Makeup</span>
+          </div>
+          <div class="p-3.5">
+            <h3 class="text-xs sm:text-sm font-extrabold text-slate-900">HD Bridal Makeup Package</h3>
+            <p class="mt-1 text-xs font-bold text-rose-700">₹9,999 onwards</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SLOT BOOKING -->
+    <section id="slot-booking" class="mt-12 rounded-2xl border border-rose-200/80 bg-white p-5 sm:p-7 shadow-sm">
+      <div class="grid grid-cols-1 gap-6 md:grid-cols-12">
+        <div class="md:col-span-5 space-y-3">
+          <span class="inline-block rounded-full bg-rose-50 px-3 py-0.5 text-[11px] font-bold text-rose-700">Appointment Desk</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Book Your Salon Slot</h2>
+          <p class="text-xs sm:text-sm text-slate-600">
+            Service aur time slot chunein — WhatsApp par turant booking request bhejein.
+          </p>
+          <div class="rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-xs text-slate-600 space-y-1">
+            <p class="font-bold text-slate-900">Salon Timing (Sample):</p>
+            <p>• Daily Open: 10:00 AM – 8:30 PM</p>
+            <p>• Main Market Plaza, 2nd Floor</p>
+          </div>
+        </div>
+
+        <form id="salonBookingForm" class="md:col-span-7 grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div>
+            <label for="salonName" class="block text-xs font-bold text-slate-700 mb-1">Your Name *</label>
+            <input id="salonName" type="text" required placeholder="e.g. Pooja Singh" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm focus:border-rose-500 focus:bg-white focus:outline-none" />
+          </div>
+          <div>
+            <label for="salonPhone" class="block text-xs font-bold text-slate-700 mb-1">Mobile / WhatsApp *</label>
+            <input id="salonPhone" type="tel" required placeholder="10-digit mobile number" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm focus:border-rose-500 focus:bg-white focus:outline-none" />
+          </div>
+          <div>
+            <label for="salonService" class="block text-xs font-bold text-slate-700 mb-1">Select Service</label>
+            <select id="salonService" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm focus:border-rose-500 focus:bg-white focus:outline-none">
+              <option value="Haircut & Styling (₹399+)">Haircut &amp; Styling (₹399+)</option>
+              <option value="Glow Facial & Cleanup (₹799+)">Glow Facial &amp; Cleanup (₹799+)</option>
+              <option value="Keratin & Hair Spa (₹1,999+)">Keratin &amp; Hair Spa (₹1,999+)</option>
+              <option value="HD Bridal Makeup (₹9,999+)">HD Bridal Makeup (₹9,999+)</option>
+            </select>
+          </div>
+          <div>
+            <label for="salonSlot" class="block text-xs font-bold text-slate-700 mb-1">Preferred Date &amp; Time</label>
+            <input id="salonSlot" type="text" placeholder="e.g. Saturday 4:00 PM" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm focus:border-rose-500 focus:bg-white focus:outline-none" />
+          </div>
+          <div class="sm:col-span-2 pt-1">
+            <button type="submit" id="salonWaBtn" class="w-full rounded-xl bg-rose-600 py-3 text-sm font-extrabold text-white shadow hover:bg-rose-700 transition-colors">
+              📲 WhatsApp par Slot Book Karein
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="mt-10 text-center">
+      <div class="inline-flex flex-col items-center gap-2 rounded-2xl border border-slate-200 bg-white px-6 py-5 shadow-sm">
+        <p class="text-xs font-medium text-slate-500">Apne salon ya bridal studio ke liye</p>
+        <a href="/payment?tier=growth&amp;currency=inr" class="inline-flex items-center gap-2 rounded-xl bg-slate-900 px-5 py-2.5 text-xs sm:text-sm font-bold text-white hover:bg-slate-800 transition-colors">
+          Aisi website chahiye? →
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="mt-10 border-t border-slate-200 bg-white py-6 text-center text-xs text-slate-500">
+    <div class="mx-auto max-w-6xl px-4">
+      <p class="font-semibold text-slate-700">Glamour Touch Studio • Sample Demo Website by UIKEY LABS</p>
+      <p class="mt-1">Sample demo with fictional rate cards for demonstration purposes.</p>
     </div>
-  </section>
-
-  <!-- CATALOGUE / SERVICES / PACKAGES GRID -->
-  <section id="catalogue" class="max-w-7xl mx-auto px-4 sm:px-6 py-12 border-t border-slate-800/80">
-    <div class="text-center max-w-3xl mx-auto mb-10 space-y-2">
-      <span class="text-xs font-mono uppercase tracking-widest text-amber-300">INTERACTIVE CUSTOMER FUNNEL</span>
-      <h2 class="text-2xl sm:text-4xl font-black text-white">Bridal Makeup Packages, Hair Couture & Korean Skin Bar</h2>
-      <p class="text-slate-400 text-xs sm:text-sm">Clients can check transparent package prices and lock their appointment slot without calling.</p>
-    </div>
-
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-      
-      <div class="rounded-3xl bg-[#0A1022] border border-slate-800 hover:border-amber-400/40 p-6 flex flex-col justify-between transition-all shadow-lg group">
-        <div>
-          <div class="flex items-center justify-between gap-2 mb-3">
-            <span class="px-2.5 py-1 rounded-full text-[10px] font-mono font-bold uppercase border bg-amber-400/15 text-amber-300 border-amber-400/40">SIGNATURE BRIDAL STUDIO</span>
-            <span class="text-sm font-black text-emerald-400 font-mono">₹14,999 (Includes Trial)</span>
-          </div>
-          <h3 class="text-lg sm:text-xl font-extrabold text-white mb-2 group-hover:text-amber-300 transition-colors">Royal HD Airbrush / MAC Bridal Makeup Package</h3>
-          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed mb-6">Waterproof 24-hour HD Airbrush makeup, designer hairdo, real floral bun, saree/lehenga draping & eyelashes.</p>
-        </div>
-        <button type="button" onclick="quickBookItem('Royal HD Airbrush / MAC Bridal Makeup Package', '₹14,999 (Includes Trial)')" class="w-full py-3 px-4 rounded-xl bg-amber-400 hover:bg-amber-300 text-[#050811] font-black text-xs sm:text-sm text-center transition-all shadow-md">
-          Check Bridal Date Availability →
-        </button>
-      </div>
-      <div class="rounded-3xl bg-[#0A1022] border border-slate-800 hover:border-amber-400/40 p-6 flex flex-col justify-between transition-all shadow-lg group">
-        <div>
-          <div class="flex items-center justify-between gap-2 mb-3">
-            <span class="px-2.5 py-1 rounded-full text-[10px] font-mono font-bold uppercase border bg-amber-400/15 text-amber-300 border-amber-400/40">FRIZZ-FREE MIRROR SHINE</span>
-            <span class="text-sm font-black text-emerald-400 font-mono">₹3,499 (Any Length)</span>
-          </div>
-          <h3 class="text-lg sm:text-xl font-extrabold text-white mb-2 group-hover:text-amber-300 transition-colors">Nanoplastia / Keratin / Botox Smooth Hair Treatment</h3>
-          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed mb-6">100% formaldehyde-free Brazilian Nanoplastia for silky, straight, damage-free hair + free sulfate-free shampoo.</p>
-        </div>
-        <button type="button" onclick="quickBookItem('Nanoplastia / Keratin / Botox Smooth Hair Treatment', '₹3,499 (Any Length)')" class="w-full py-3 px-4 rounded-xl bg-amber-400 hover:bg-amber-300 text-[#050811] font-black text-xs sm:text-sm text-center transition-all shadow-md">
-          Book Hair Transformation →
-        </button>
-      </div>
-      <div class="rounded-3xl bg-[#0A1022] border border-slate-800 hover:border-amber-400/40 p-6 flex flex-col justify-between transition-all shadow-lg group">
-        <div>
-          <div class="flex items-center justify-between gap-2 mb-3">
-            <span class="px-2.5 py-1 rounded-full text-[10px] font-mono font-bold uppercase border bg-amber-400/15 text-amber-300 border-amber-400/40">INSTANT GLOW CLINIC</span>
-            <span class="text-sm font-black text-emerald-400 font-mono">₹1,999 (Flat 40% OFF)</span>
-          </div>
-          <h3 class="text-lg sm:text-xl font-extrabold text-white mb-2 group-hover:text-amber-300 transition-colors">10-Step Korean Glass Skin HydraFacial + LED Therapy</h3>
-          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed mb-6">Deep vortex pore cleansing, hyaluronic infusion, ice globe tightening & collagen LED light therapy.</p>
-        </div>
-        <button type="button" onclick="quickBookItem('10-Step Korean Glass Skin HydraFacial + LED Therapy', '₹1,999 (Flat 40% OFF)')" class="w-full py-3 px-4 rounded-xl bg-amber-400 hover:bg-amber-300 text-[#050811] font-black text-xs sm:text-sm text-center transition-all shadow-md">
-          Book HydraFacial Slot →
-        </button>
-      </div>
-      <div class="rounded-3xl bg-[#0A1022] border border-slate-800 hover:border-amber-400/40 p-6 flex flex-col justify-between transition-all shadow-lg group">
-        <div>
-          <div class="flex items-center justify-between gap-2 mb-3">
-            <span class="px-2.5 py-1 rounded-full text-[10px] font-mono font-bold uppercase border bg-amber-400/15 text-amber-300 border-amber-400/40">MASTER COLORIST</span>
-            <span class="text-sm font-black text-emerald-400 font-mono">₹2,999 Onwards</span>
-          </div>
-          <h3 class="text-lg sm:text-xl font-extrabold text-white mb-2 group-hover:text-amber-300 transition-colors">French Balayage / Global Hair Color + Olaplex Bond Care</h3>
-          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed mb-6">Customized ammonia-free L'Oréal Majirel / INOA shades with Olaplex Step 1 & 2 bond protection.</p>
-        </div>
-        <button type="button" onclick="quickBookItem('French Balayage / Global Hair Color + Olaplex Bond Care', '₹2,999 Onwards')" class="w-full py-3 px-4 rounded-xl bg-amber-400 hover:bg-amber-300 text-[#050811] font-black text-xs sm:text-sm text-center transition-all shadow-md">
-          Consult Master Hair Stylist →
-        </button>
-      </div>
-      <div class="rounded-3xl bg-[#0A1022] border border-slate-800 hover:border-amber-400/40 p-6 flex flex-col justify-between transition-all shadow-lg group">
-        <div>
-          <div class="flex items-center justify-between gap-2 mb-3">
-            <span class="px-2.5 py-1 rounded-full text-[10px] font-mono font-bold uppercase border bg-amber-400/15 text-amber-300 border-amber-400/40">MEN'S LUXURY LOUNGE</span>
-            <span class="text-sm font-black text-emerald-400 font-mono">₹4,999 All-Inclusive</span>
-          </div>
-          <h3 class="text-lg sm:text-xl font-extrabold text-white mb-2 group-hover:text-amber-300 transition-colors">Groom Royal Pre-Wedding Makeover Package</h3>
-          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed mb-6">Designer haircut, beard sculpting, O3+ diamond facial, manicure-pedicure, hair spa & wedding day HD grooming.</p>
-        </div>
-        <button type="button" onclick="quickBookItem('Groom Royal Pre-Wedding Makeover Package', '₹4,999 All-Inclusive')" class="w-full py-3 px-4 rounded-xl bg-amber-400 hover:bg-amber-300 text-[#050811] font-black text-xs sm:text-sm text-center transition-all shadow-md">
-          Book Groom Package →
-        </button>
-      </div>
-      <div class="rounded-3xl bg-[#0A1022] border border-slate-800 hover:border-amber-400/40 p-6 flex flex-col justify-between transition-all shadow-lg group">
-        <div>
-          <div class="flex items-center justify-between gap-2 mb-3">
-            <span class="px-2.5 py-1 rounded-full text-[10px] font-mono font-bold uppercase border bg-amber-400/15 text-amber-300 border-amber-400/40">NAIL COUTURE BAR</span>
-            <span class="text-sm font-black text-emerald-400 font-mono">₹999 Full Set</span>
-          </div>
-          <h3 class="text-lg sm:text-xl font-extrabold text-white mb-2 group-hover:text-amber-300 transition-colors">Acrylic & Gel Nail Extensions + 3D Chrome Nail Art</h3>
-          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed mb-6">Long-lasting Russian manicure, cat-eye magnetic gel, bridal Swarovski nail art & luxury spa pedicure.</p>
-        </div>
-        <button type="button" onclick="quickBookItem('Acrylic & Gel Nail Extensions + 3D Chrome Nail Art', '₹999 Full Set')" class="w-full py-3 px-4 rounded-xl bg-amber-400 hover:bg-amber-300 text-[#050811] font-black text-xs sm:text-sm text-center transition-all shadow-md">
-          Book Nail Art Chair →
-        </button>
-      </div>
-    </div>
-  </section>
-
-  <!-- WEAPON #3: BRUTAL REALITY CHECK — WITHOUT WEBSITE vs WITH UIKEY LABS -->
-  <section class="max-w-7xl mx-auto px-4 sm:px-6 py-12">
-    <div class="text-center max-w-3xl mx-auto mb-8">
-      <span class="px-3 py-1 rounded-full bg-rose-500/15 border border-rose-500/40 text-rose-300 font-mono text-xs font-bold uppercase">
-        ⚠️ WHY YOUR COMPETITORS ARE WINNING ONLINE
-      </span>
-      <h3 class="text-2xl sm:text-4xl font-black text-white mt-2">
-        Bina Website Ke Nuksan vs <span class="text-cyan-400">UIKEY LABS Automation</span>
-      </h3>
-    </div>
-
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-      <!-- Without Website -->
-      <div class="rounded-3xl bg-rose-950/20 border-2 border-rose-500/40 p-6 sm:p-8 space-y-4">
-        <div class="flex items-center justify-between border-b border-rose-500/30 pb-3">
-          <h4 class="text-lg sm:text-xl font-black text-rose-300">❌ Abhi (Without This Website)</h4>
-          <span class="px-2.5 py-1 rounded bg-rose-500/20 text-rose-300 font-mono text-[10px] font-bold">LOSING CUSTOMERS DAILY</span>
-        </div>
-        <ul class="space-y-3">
-          <li class="flex items-start gap-2.5 text-xs sm:text-sm text-rose-200/90"><span class="text-rose-400 font-black shrink-0 mt-0.5">✖</span><span>Brides searching for 'Best Bridal Makeup Artist in City' book studios that have a luxury portfolio website.</span></li>
-<li class="flex items-start gap-2.5 text-xs sm:text-sm text-rose-200/90"><span class="text-rose-400 font-black shrink-0 mt-0.5">✖</span><span>Clients hesitate to walk in because they don't know your package rates or combo offers.</span></li>
-<li class="flex items-start gap-2.5 text-xs sm:text-sm text-rose-200/90"><span class="text-rose-400 font-black shrink-0 mt-0.5">✖</span><span>Empty salon chairs on Monday–Thursday afternoons due to zero online slot booking.</span></li>
-<li class="flex items-start gap-2.5 text-xs sm:text-sm text-rose-200/90"><span class="text-rose-400 font-black shrink-0 mt-0.5">✖</span><span>Instagram DMs get buried and brides book another makeup artist before you reply.</span></li>
-        </ul>
-      </div>
-
-      <!-- With UIKEY LABS -->
-      <div class="rounded-3xl bg-emerald-950/20 border-2 border-emerald-400/50 p-6 sm:p-8 space-y-4 shadow-[0_0_40px_rgba(16,185,129,0.12)]">
-        <div class="flex items-center justify-between border-b border-emerald-500/30 pb-3">
-          <h4 class="text-lg sm:text-xl font-black text-emerald-300">✅ 48 Hours Baad (With UIKEY LABS)</h4>
-          <span class="px-2.5 py-1 rounded bg-emerald-400 text-[#050811] font-mono text-[10px] font-black">24×7 AUTO-SALES</span>
-        </div>
-        <ul class="space-y-3">
-          <li class="flex items-start gap-2.5 text-xs sm:text-sm text-emerald-100"><span class="text-emerald-400 font-black shrink-0 mt-0.5">✔</span><span>24×7 Bridal Date Availability & Pre-Bridal Package Booking Engine directly on WhatsApp.</span></li>
-<li class="flex items-start gap-2.5 text-xs sm:text-sm text-emerald-100"><span class="text-emerald-400 font-black shrink-0 mt-0.5">✔</span><span>High-ticket Nanoplastia, Keratin, Balayage & Korean HydraFacial showcase sells ₹3,500+ combos effortlessly.</span></li>
-<li class="flex items-start gap-2.5 text-xs sm:text-sm text-emerald-100"><span class="text-emerald-400 font-black shrink-0 mt-0.5">✔</span><span>Weekday Happy-Hour Offer banner fills up empty afternoon chairs automatically.</span></li>
-<li class="flex items-start gap-2.5 text-xs sm:text-sm text-emerald-100"><span class="text-emerald-400 font-black shrink-0 mt-0.5">✔</span><span>1 SINGLE Bridal Makeup booking recovers your entire website investment!</span></li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- INTERACTIVE WHATSAPP BOOKING / ORDER SIMULATOR -->
-  <section id="booking-simulator" class="max-w-4xl mx-auto px-4 sm:px-6 py-12">
-    <div class="rounded-3xl bg-gradient-to-b from-[#0E1730] to-[#0A1022] border-2 border-amber-400/40 p-6 sm:p-10 shadow-2xl">
-      <div class="text-center max-w-2xl mx-auto mb-8">
-        <span class="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 font-mono text-xs font-bold">
-          💬 LIVE WHATSAPP FUNNEL SIMULATOR
-        </span>
-        <h3 class="text-2xl sm:text-3xl font-black text-white mt-3">Book Your Salon Chair or Bridal Consultation on WhatsApp</h3>
-        <p class="text-slate-300 text-xs sm:text-sm mt-1">Clients select their service and preferred time to get instant appointment confirmation!</p>
-      </div>
-
-      <form onsubmit="submitDemoBooking(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div>
-          <label class="block text-xs font-mono uppercase text-slate-300 mb-1.5">Customer / Client Name *</label>
-          <input id="simName" type="text" required placeholder="e.g. Rahul Sharma" class="w-full px-4 py-3 rounded-xl bg-[#050811] border border-slate-700 text-white text-sm focus:border-cyan-400 focus:outline-none" />
-        </div>
-        <div>
-          <label class="block text-xs font-mono uppercase text-slate-300 mb-1.5">Phone / WhatsApp Number *</label>
-          <input id="simPhone" type="tel" required placeholder="+91 98765 43210" class="w-full px-4 py-3 rounded-xl bg-[#050811] border border-slate-700 text-white text-sm focus:border-cyan-400 focus:outline-none" />
-        </div>
-        <div class="sm:col-span-2">
-          <label class="block text-xs font-mono uppercase text-slate-300 mb-1.5">Select Salon Service / Package *</label>
-          <select id="simService" class="w-full px-4 py-3 rounded-xl bg-[#050811] border border-slate-700 text-white text-sm focus:border-cyan-400 focus:outline-none">
-            <option value="HD Airbrush Bridal Makeup Consultation (₹14,999)">HD Airbrush Bridal Makeup Consultation (₹14,999)</option>
-              <option value="Nanoplastia / Keratin Hair Treatment (₹3,499)">Nanoplastia / Keratin Hair Treatment (₹3,499)</option>
-              <option value="Korean Glass Skin HydraFacial (₹1,999)">Korean Glass Skin HydraFacial (₹1,999)</option>
-              <option value="Haircut + Beard + Hair Spa Combo (₹999)">Haircut + Beard + Hair Spa Combo (₹999)</option>
-              <option value="Global Hair Color / Balayage + Olaplex">Global Hair Color / Balayage + Olaplex</option>
-              <option value="Acrylic / Gel Nail Extensions (₹999)">Acrylic / Gel Nail Extensions (₹999)</option>
-          </select>
-        </div>
-        <div>
-          <label class="block text-xs font-mono uppercase text-slate-300 mb-1.5">Preferred Date / Time</label>
-          <input id="simDate" type="text" value="Today / Tomorrow Evening" class="w-full px-4 py-3 rounded-xl bg-[#050811] border border-slate-700 text-white text-sm focus:border-cyan-400 focus:outline-none" />
-        </div>
-        <div>
-          <label class="block text-xs font-mono uppercase text-slate-300 mb-1.5">Special Note / City</label>
-          <input id="simNote" type="text" placeholder="Any specific requirement..." class="w-full px-4 py-3 rounded-xl bg-[#050811] border border-slate-700 text-white text-sm focus:border-cyan-400 focus:outline-none" />
-        </div>
-        <div class="sm:col-span-2 pt-2">
-          <button type="submit" class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-emerald-400 to-cyan-400 hover:from-emerald-300 hover:to-cyan-300 text-[#050811] font-black text-sm sm:text-base shadow-xl transition-all">
-            📲 Test How Customers Will Send You Orders on WhatsApp →
-          </button>
-        </div>
-      </form>
-    </div>
-  </section>
-
-  
-
-  
+  </footer>
 
   <script>
-    var ROI_UNIT_VALUE = 5500;
-    var IS_DAILY_MULTIPLIER = false;
-    var DEMO_TOASTS = [];
-    var currentToastIdx = 0;
-
-    function updateRoiCalc() {
-      var qty = parseInt(document.getElementById('roiSlider').value, 10) || 1;
-      document.getElementById('roiQtyDisplay').innerText = qty;
-      var monthly = IS_DAILY_MULTIPLIER ? (qty * ROI_UNIT_VALUE * 30) : (qty * ROI_UNIT_VALUE);
-      var yearly = monthly * 12;
-      document.getElementById('roiMonthlyAmount').innerText = '₹' + monthly.toLocaleString('en-IN') + ' / mo';
-      document.getElementById('roiYearlyAmount').innerText = '₹' + yearly.toLocaleString('en-IN') + ' / year';
-    }
-
-    function applyClientPersonalization() {
-      var biz = document.getElementById('customBizInput').value.trim();
-      var city = document.getElementById('customCityInput').value.trim();
-      if (!biz) {
-        alert('Please type the Client Business Name first!');
-        document.getElementById('customBizInput').focus();
-        return;
-      }
-      var fullTitle = city ? (biz + ' — ' + city) : biz;
-      document.getElementById('dynamicBrandName').innerText = fullTitle;
-      document.getElementById('cardOverlayBrand').innerText = fullTitle;
-      var prefixEl = document.getElementById('heroCustomBrandPrefix');
-      prefixEl.innerText = '✨ Welcome to ' + fullTitle;
-      prefixEl.classList.remove('hidden');
-      if (city) {
-        document.getElementById('heroCityBadge').innerText = 'Trusted in ' + city;
-      }
-      var banner = document.getElementById('personalizedBanner');
-      document.getElementById('bannerBizName').innerText = fullTitle;
-      banner.classList.remove('hidden');
-      document.title = fullTitle + ' — Official Website Preview | UIKEY LABS';
-
-      var waMsg = "Hi UIKEY LABS! I just previewed the customized website for *" + fullTitle + "* (/demos/salon) and want to LOCK my area slot at 50% OFF!";
-      var waHref = "https://wa.me/918770912734?text=" + encodeURIComponent(waMsg);
-      document.getElementById('topClaimWaBtn').href = waHref;
-      document.getElementById('bottomClaimWaBtn').href = waHref;
-      document.getElementById('roiLockBtn').href = waHref;
-    }
-
-    function copyPersonalizedClientLink() {
-      var biz = document.getElementById('customBizInput').value.trim() || 'Aura Luxury Unisex Salon, Bridal Studio & Korean Spa';
-      var city = document.getElementById('customCityInput').value.trim() || 'Your City';
-      var baseUrl = window.location.href.split('?')[0];
-      var shareUrl = baseUrl + '?biz=' + encodeURIComponent(biz) + '&city=' + encodeURIComponent(city);
-      var pitchText = "Namaste *" + biz + " (" + city + ")* Team! 👋\n\n"
-        + "Maine aapke business ke liye ek ultra-fast (<0.4s) *Live Demo Website* taiyar ki hai jisme aapka naam, rates aur direct WhatsApp Booking/Order system laga hai.\n\n"
-        + "👉 *Yahan click karke apna Live Preview dekhiye:*\n" + shareUrl + "\n\n"
-        + "🔥 First 10 Businesses ke liye *Transparent Pricing* (Starts ₹9,999) + 1 Area Exclusivity Lock hai. Bataiye ise aapke official domain par kab live karein? — *UIKEY LABS (+91 87709 12734)*";
-
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(pitchText).then(function() {
-          var btn = document.getElementById('copyLinkBtn');
-          btn.innerText = '✅ Pitch + Link Copied!';
-          setTimeout(function() { btn.innerText = '📋 Copy Client Link'; }, 3000);
-        });
-      } else {
-        prompt('Copy this WhatsApp Client Pitch + Link:', pitchText);
-      }
-    }
-
-    // Auto-read ?biz=...&city=... on page load so clients see their own name immediately!
-    (function initFromUrlParams() {
-      var params = new URLSearchParams(window.location.search);
-      var bizParam = params.get('biz') || params.get('name');
-      var cityParam = params.get('city');
-      if (bizParam) {
-        document.getElementById('customBizInput').value = bizParam;
-        if (cityParam) document.getElementById('customCityInput').value = cityParam;
-        applyClientPersonalization();
-      }
-      
-    })();
-
-    function quickBookItem(itemName, price) {
-      var selectEl = document.getElementById('simService');
-      var customText = itemName + ' (' + price + ')';
-      var opt = document.createElement('option');
-      opt.value = customText;
-      opt.text = customText;
-      selectEl.add(opt);
-      selectEl.value = customText;
-      document.getElementById('booking-simulator').scrollIntoView({ behavior: 'smooth' });
-      document.getElementById('simName').focus();
-    }
-
-    function submitDemoBooking(e) {
+    document.getElementById("salonBookingForm").addEventListener("submit", (e) => {
       e.preventDefault();
-      var bizTitle = document.getElementById('dynamicBrandName').innerText;
-      var name = document.getElementById('simName').value.trim();
-      var phone = document.getElementById('simPhone').value.trim();
-      var service = document.getElementById('simService').value;
-      var date = document.getElementById('simDate').value.trim();
-      var note = document.getElementById('simNote').value.trim();
-
-      var msg = "Hello UIKEY LABS! I just tested the Live Demo for *" + bizTitle + "* (/demos/salon).\n\n"
-        + "📋 *Simulated Customer Booking:*\n"
-        + "• Customer Name: " + name + "\n"
-        + "• Phone: " + phone + "\n"
-        + "• Selected Option: " + service + "\n"
-        + "• Preferred Time: " + date + "\n"
-        + (note ? "• Note: " + note + "\n" : "")
-        + "\n🚀 Mujhe apne business ke liye yahi exact website 50% OFF me book karni hai!";
-
-      var waUrl = "https://wa.me/918770912734?text=" + encodeURIComponent(msg);
-      window.open(waUrl, "_blank");
-    }
+      const name = document.getElementById("salonName").value.trim();
+      const phone = document.getElementById("salonPhone").value.trim();
+      const service = document.getElementById("salonService").value;
+      const slot = document.getElementById("salonSlot").value.trim() || "Next Available";
+      const msg = [
+        "*Salon Slot Booking — Glamour Touch Studio (Sample Demo)*",
+        "",
+        `Name: ${name}`,
+        `Mobile: ${phone}`,
+        `Service: ${service}`,
+        `Preferred Slot: ${slot}`,
+      ].join("\n");
+      window.open(`https://wa.me/918770912734?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
+    });
   </script>
 </body>
 </html>
