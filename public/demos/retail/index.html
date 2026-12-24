@@ -4,514 +4,544 @@
   <meta name="robots" content="index, follow" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Retail Store, Supermarket & Kirana E-Commerce Website Demo | UIKEY LABS</title>
-  <meta name="description" content="Local retail store and supermarket catalog website demo with direct WhatsApp order cart and home delivery inquiry by UIKEY LABS." />
+  <title>Apna SuperMart — Fresh Sabji, Phal, Dairy &amp; Kirana Shopping Demo | UIKEY LABS</title>
+  <meta name="description" content="Sample online grocery, fresh vegetables, fruits, dairy and dry fruits shopping website demo with cart and WhatsApp ordering by UIKEY LABS." />
   <link rel="canonical" href="https://uikeylabs.com/demos/retail.html" />
-  <meta property="og:title" content="Retail Store, Supermarket & Kirana E-Commerce Website Demo | UIKEY LABS" />
-  <meta property="og:description" content="Local retail store and supermarket catalog website demo with direct WhatsApp order cart and home delivery inquiry by UIKEY LABS." />
-  <meta property="og:url" content="https://uikeylabs.com/demos/retail.html" />
-  <meta property="og:image" content="https://uikeylabs.com/retail-demo.jpg" />
-  <meta property="og:type" content="website" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Retail Store, Supermarket & Kirana E-Commerce Website Demo | UIKEY LABS" />
-  <meta name="twitter:description" content="Local retail store and supermarket catalog website demo with direct WhatsApp order cart and home delivery inquiry by UIKEY LABS." />
-  <meta name="twitter:image" content="https://uikeylabs.com/retail-demo.jpg" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/demos/demo-base.css" />
   <style>
     body {
-      background-color: #050811;
-      color: #F8FAFC;
+      background-color: #f8fafc;
+      color: #0f172a;
       font-family: 'Inter', sans-serif;
     }
     h1, h2, h3, h4 {
       font-family: 'Plus Jakarta Sans', sans-serif;
     }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
   </style>
-  <link rel="stylesheet" href="/demos/demo-base.css" />
 </head>
-<body class="bg-[#050811] text-slate-100 antialiased selection:bg-amber-400 selection:text-[#050811]">
-  <!-- UIKEY LABS Sleek Portfolio Demo Bar -->
-  <div id="uikey-portfolio-demo-bar" style="background:#0F172A;color:#F8FAFC;border-bottom:1px solid rgba(255,255,255,0.12);padding:8px 16px;font-family:Inter,system-ui,sans-serif;font-size:12px;">
-    <div style="max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
-      <div style="display:flex;align-items:center;gap:8px;font-weight:600;">
-        <span style="display:inline-block;width:8px;height:8px;border-radius:9999px;background:#10B981;"></span>
-        <span>Live Portfolio Demo by <strong>UIKEY LABS</strong></span>
-      </div>
-      <div style="display:flex;align-items:center;gap:8px;">
-        <a href="https://uikeylabs.com/contact" style="background:#2563EB;color:#FFFFFF;padding:5px 12px;border-radius:6px;font-weight:600;text-decoration:none;">Request Similar Website →</a>
-        <a href="https://wa.me/918770912734?text=Hello%20UIKEY%20LABS!%20I%20saw%20your%20live%20demo%20and%20want%20a%20similar%20website." target="_blank" rel="noopener noreferrer" style="background:#059669;color:#FFFFFF;padding:5px 12px;border-radius:6px;font-weight:600;text-decoration:none;">WhatsApp</a>
-      </div>
-    </div>
-  </div>
+<body class="bg-slate-50 text-slate-900 antialiased">
 
-
-    <!-- CLEAN TOP DEMO BAR (MATCHES UIKEYLABS.COM) -->
-  <div class="sticky top-0 z-50 border-b border-slate-800 bg-[#090D16]/95 backdrop-blur-md">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-      <div class="flex items-center gap-3 min-w-0">
-        <a href="/#demos" class="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-white hover:text-blue-400 whitespace-nowrap">
-          <img src="/uikeylabs-logo.jpg" alt="UIKEY LABS" class="h-8 w-8 rounded-lg border border-slate-700 object-cover" />
+  <!-- UIKEY LABS TOP DEMO BAR -->
+  <div class="border-b border-slate-200 bg-slate-900 text-white">
+    <div class="mx-auto flex h-12 max-w-6xl items-center justify-between gap-2 px-3 sm:px-6">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <a href="/#demos" class="inline-flex items-center gap-1.5 text-xs font-bold text-white hover:text-emerald-300 whitespace-nowrap">
+          <img src="/uikeylabs-logo.jpg" alt="UIKEY LABS" class="h-6 w-6 rounded-md border border-slate-700 object-cover" />
           <span>← UIKEY LABS</span>
         </a>
-        <span class="hidden md:inline-flex items-center rounded-full border border-amber-400/40 bg-amber-500/10 px-2.5 py-0.5 text-[11px] font-medium text-amber-300">
-          Sample demo with fictional data
+        <span class="inline-flex items-center rounded-full border border-amber-400/50 bg-amber-500/15 px-2 py-0.5 text-[10px] sm:text-[11px] font-semibold text-amber-200 whitespace-nowrap">
+          Sample demo
         </span>
       </div>
-      <div class="flex items-center gap-2.5 shrink-0">
-        <select aria-label="Switch Industry Demo" onchange="if(this.value)window.location.href=this.value" class="hidden sm:block rounded-lg border border-slate-700 bg-[#111827] px-3 py-1.5 text-xs font-medium text-slate-200 focus:border-blue-500 focus:outline-none">
-          <option value="../doctor/index.html">Doctor Clinic & Hospital</option><option value="../school/index.html">School & Coaching</option><option value="../realestate/index.html">Real Estate & Property</option><option value="../cafe/index.html">Cafe & Restaurant</option><option value="../gym/index.html">Gym & Fitness Club</option><option value="../salon/index.html">Salon & Bridal Studio</option><option value="../retail/index.html" selected>Retail & Supermarket</option><option value="../law/index.html">Law Firm & CA Office</option><option value="../wedding/index.html">Wedding & Event Studio</option>
+      <div class="flex items-center gap-2 shrink-0">
+        <select aria-label="Switch Industry Demo" onchange="if(this.value)window.location.href=this.value" class="hidden sm:block rounded-lg border border-slate-700 bg-slate-800 px-2.5 py-1 text-xs font-medium text-slate-100 focus:border-emerald-400 focus:outline-none">
+          <option value="doctor.html">Doctor Clinic &amp; Hospital</option>
+          <option value="school.html">School &amp; Coaching</option>
+          <option value="realestate.html">Real Estate &amp; Property</option>
+          <option value="cafe.html">Cafe &amp; Restaurant</option>
+          <option value="gym.html">Gym &amp; Fitness Club</option>
+          <option value="salon.html">Salon &amp; Bridal Studio</option>
+          <option value="retail.html" selected>Supermarket &amp; Sabji</option>
+          <option value="law.html">Law Firm &amp; CA Office</option>
+          <option value="wedding.html">Wedding &amp; Event Studio</option>
         </select>
-        <a href="/payment?tier=growth&currency=inr" class="rounded-lg bg-blue-600 hover:bg-blue-500 px-3.5 py-2 text-xs font-semibold text-white whitespace-nowrap transition-colors">
+        <a href="/payment?tier=growth&amp;currency=inr" class="rounded-lg bg-emerald-600 hover:bg-emerald-500 px-3 py-1.5 text-xs font-semibold text-white whitespace-nowrap transition-colors">
           Request This Site
         </a>
       </div>
     </div>
   </div>
 
-  <!-- PERSONALIZED GREETING RIBBON (VISIBLE WHEN CUSTOMIZED FOR A CLIENT) -->
-  <div id="personalizedBanner" class="hidden bg-gradient-to-r from-amber-500/20 via-emerald-500/20 to-cyan-500/20 border-b border-amber-400/40 py-2 px-4 text-center">
-    <p class="text-xs sm:text-sm font-bold text-white">
-      👑 <span class="text-amber-300">SPECIAL LIVE PREVIEW PREPARED FOR:</span>
-      <span id="bannerBizName" class="underline decoration-amber-400 font-black text-white mx-1"></span>
-      <span class="text-emerald-300 font-mono text-xs">— Sample Live Preview</span>
-    </p>
-  </div>
-
-  <!-- INDUSTRY DEMO BRAND NAVBAR -->
-  <header class="border-b border-slate-800/80 bg-[#0A1022]/70">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-4">
-      <div class="flex items-center gap-3">
-        <div class="w-11 h-11 rounded-2xl bg-cyan-500/15 border border-cyan-400/40 flex items-center justify-center text-2xl">
-          🛒
-        </div>
-        <div>
-          <span id="dynamicTagline" class="text-[11px] font-mono uppercase tracking-wider text-cyan-300 block">Wholesale Prices • Free 30-Minute Doorstep Delivery Within 5 KM • Pay on Delivery or UPI</span>
-          <h1 id="dynamicBrandName" class="text-base sm:text-xl font-black text-white">Apna SuperMart — Quick-Commerce Kirana, Dry Fruits & Electronics</h1>
-        </div>
-      </div>
-      <div class="flex items-center gap-2.5">
-        <a href="#booking-simulator" class="px-4 py-2.5 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-[#050811] font-black text-xs sm:text-sm transition-all">
-          🛍️ Start WhatsApp Express Order
+  <!-- STICKY SHOPPING HEADER: LOGO, SEARCH, CART & CATEGORIES -->
+  <header class="sticky top-0 z-40 border-b border-slate-200 bg-white/95 shadow-sm backdrop-blur-md">
+    <div class="mx-auto max-w-6xl px-3 py-3 sm:px-6">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <!-- Store Logo & Name -->
+        <a href="#top" class="flex items-center gap-2.5 shrink-0">
+          <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-600 text-xl text-white shadow-sm">
+            🥬
+          </div>
+          <div>
+            <div class="flex items-center gap-1.5">
+              <span id="storeTitle" class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900">Apna Fresh Mart</span>
+              <span class="rounded bg-emerald-100 px-1.5 py-0.5 text-[10px] font-bold uppercase text-emerald-800">Sample Demo</span>
+            </div>
+            <p class="text-[11px] font-medium text-slate-500">Fresh Sabji, Phal, Dairy &amp; Kirana</p>
+          </div>
         </a>
+
+        <!-- Search Input (Desktop & Tablet) -->
+        <div class="order-3 w-full sm:order-2 sm:w-auto sm:flex-1 sm:max-w-md">
+          <label for="productSearch" class="sr-only">Search products</label>
+          <div class="relative">
+            <span class="pointer-events-none absolute inset-y-0 left-3 flex items-center text-slate-400 text-sm">🔍</span>
+            <input
+              id="productSearch"
+              type="search"
+              placeholder="Search tamatar, aloo, doodh, badam..."
+              class="w-full rounded-xl border border-slate-200 bg-slate-50 py-2 pl-9 pr-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+            />
+          </div>
+        </div>
+
+        <!-- Cart Button -->
+        <button
+          id="openCartBtn"
+          type="button"
+          class="order-2 sm:order-3 inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-3.5 py-2 text-xs sm:text-sm font-bold text-white shadow-sm hover:bg-emerald-700 transition-colors"
+        >
+          <span>🛒 Cart</span>
+          <span id="headerCartCount" class="inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-white px-1.5 text-xs font-extrabold text-emerald-700">0</span>
+          <span id="headerCartTotal" class="hidden sm:inline font-bold">• ₹0</span>
+        </button>
       </div>
+
+      <!-- Category Pills -->
+      <nav aria-label="Product Categories" class="no-scrollbar mt-3 flex items-center gap-2 overflow-x-auto pb-0.5">
+        <button type="button" data-cat="All" class="cat-btn rounded-full bg-emerald-600 px-4 py-1.5 text-xs font-bold text-white whitespace-nowrap shadow-sm">
+          All Items
+        </button>
+        <button type="button" data-cat="Sabji" class="cat-btn rounded-full border border-slate-200 bg-slate-50 px-4 py-1.5 text-xs font-semibold text-slate-700 hover:border-emerald-400 whitespace-nowrap">
+          🥬 Sabji
+        </button>
+        <button type="button" data-cat="Phal" class="cat-btn rounded-full border border-slate-200 bg-slate-50 px-4 py-1.5 text-xs font-semibold text-slate-700 hover:border-emerald-400 whitespace-nowrap">
+          🥭 Phal
+        </button>
+        <button type="button" data-cat="Kirana" class="cat-btn rounded-full border border-slate-200 bg-slate-50 px-4 py-1.5 text-xs font-semibold text-slate-700 hover:border-emerald-400 whitespace-nowrap">
+          🌾 Kirana
+        </button>
+        <button type="button" data-cat="Dairy" class="cat-btn rounded-full border border-slate-200 bg-slate-50 px-4 py-1.5 text-xs font-semibold text-slate-700 hover:border-emerald-400 whitespace-nowrap">
+          🥛 Dairy
+        </button>
+        <button type="button" data-cat="Dry Fruits" class="cat-btn rounded-full border border-slate-200 bg-slate-50 px-4 py-1.5 text-xs font-semibold text-slate-700 hover:border-emerald-400 whitespace-nowrap">
+          🌰 Dry Fruits
+        </button>
+      </nav>
     </div>
   </header>
 
-  <!-- HERO SECTION -->
-  <section class="max-w-7xl mx-auto px-4 sm:px-6 py-10 lg:py-14">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-      <div class="lg:col-span-7 space-y-5">
-        <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full border bg-cyan-400/15 text-cyan-300 border-cyan-400/40 text-xs font-mono">
-          <span>⚡ <span id="heroCityBadge">Top Rated in Your City</span></span>
-          <span>•</span>
-          <span class="text-emerald-400 font-bold">Mobile-First Demo</span>
-        </div>
-        <h2 class="text-3xl sm:text-5xl font-black text-white leading-tight tracking-tight">
-          <span id="heroCustomBrandPrefix" class="text-amber-400 block text-xl sm:text-2xl font-extrabold mb-1 hidden"></span>
-          Your Trusted Local Supermarket, Now Delivering to Your Door in <span class='text-cyan-400'>30 Minutes!</span>
-        </h2>
-        <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
-          Protect your loyal family customers from Blinkit, Zepto & Instamart! Let neighborhood families order monthly ration combos or send a photo of their handwritten parcha directly on WhatsApp.
-        </p>
-        <div class="flex flex-wrap gap-3 pt-1">
-          <a href="#booking-simulator" class="px-6 py-3.5 rounded-2xl bg-cyan-400 hover:bg-cyan-300 text-[#050811] font-black text-sm shadow-xl transition-all">
-            🛍️ Start WhatsApp Express Order
-          </a>
-          <a href="#roi-calculator" class="px-6 py-3.5 rounded-2xl bg-[#0A1022] hover:bg-slate-900 border border-amber-400/50 text-amber-300 font-bold text-sm transition-all">
-            💰 Calculate Your Monthly Profit →
-          </a>
-        </div>
+  <main id="top" class="mx-auto max-w-6xl px-3 py-5 sm:px-6 sm:py-8">
 
-        <!-- 4 Key Metrics -->
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-3">
-          
-        <div class="p-4 rounded-2xl bg-[#0A1022]/90 border border-slate-800 text-center">
-          <div class="text-2xl sm:text-3xl font-black text-cyan-300 font-mono">30 Mins</div>
-          <div class="text-xs text-slate-400 mt-1">Scheduled Local Delivery</div>
-        </div>
-        <div class="p-4 rounded-2xl bg-[#0A1022]/90 border border-slate-800 text-center">
-          <div class="text-2xl sm:text-3xl font-black text-cyan-300 font-mono">Save 20%</div>
-          <div class="text-xs text-slate-400 mt-1">Wholesale MRP Discounts</div>
-        </div>
-        <div class="p-4 rounded-2xl bg-[#0A1022]/90 border border-slate-800 text-center">
-          <div class="text-2xl sm:text-3xl font-black text-cyan-300 font-mono">5,000+</div>
-          <div class="text-xs text-slate-400 mt-1">Daily Household Products</div>
-        </div>
-        <div class="p-4 rounded-2xl bg-[#0A1022]/90 border border-slate-800 text-center">
-          <div class="text-2xl sm:text-3xl font-black text-cyan-300 font-mono">₹0 Fee</div>
-          <div class="text-xs text-slate-400 mt-1">Free Delivery Above ₹499</div>
-        </div>
-        </div>
-      </div>
-
-      <div class="lg:col-span-5">
-        <div class="relative rounded-3xl overflow-hidden border-2 border-cyan-400/40 shadow-[0_0_50px_rgba(34,211,238,0.15)] bg-[#0A1022]">
-          <img src="../../retail-demo.jpg" alt="Apna SuperMart — Quick-Commerce Kirana, Dry Fruits & Electronics" class="w-full h-80 sm:h-96 object-cover" />
-          <div class="p-5 bg-gradient-to-t from-[#050811] via-[#050811]/95 to-transparent">
-            <div class="flex items-center justify-between gap-2">
-              <div>
-                <p class="text-xs font-mono text-emerald-400 font-bold">● 5–7 BUSINESS DAYS DELIVERY</p>
-                <p id="cardOverlayBrand" class="text-sm font-bold text-white mt-0.5">Apna SuperMart — Quick-Commerce Kirana, Dry Fruits & Electronics</p>
-              </div>
-              <a href="..//payment?tier=growth&currency=inr" class="px-3 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-[#050811] font-mono text-xs font-black shrink-0">
-                Get This Site
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- WEAPON #2: INTERACTIVE BUSINESS OWNER PROFIT & ROI CALCULATOR -->
-  <section id="roi-calculator" class="max-w-7xl mx-auto px-4 sm:px-6 py-10">
-    <div class="rounded-3xl bg-gradient-to-br from-[#0d1b2a] via-[#0A1022] to-[#1a1405] border-2 border-amber-400/70 p-6 sm:p-10 shadow-[0_0_60px_rgba(251,191,36,0.15)]">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-        <div class="lg:col-span-7 space-y-4">
-          <span class="inline-block px-3 py-1 rounded-full bg-amber-400 text-[#050811] font-mono text-[11px] font-black uppercase">
-            📊 BUSINESS OWNER REVENUE CALCULATOR
+    <!-- BRIGHT OFFER BANNER -->
+    <section aria-label="Store Offer Banner" class="overflow-hidden rounded-2xl bg-gradient-to-r from-emerald-700 via-emerald-600 to-teal-600 p-5 sm:p-7 text-white shadow-md">
+      <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div class="max-w-xl">
+          <span class="inline-block rounded-full bg-amber-400 px-3 py-0.5 text-[11px] font-extrabold uppercase tracking-wide text-slate-900">
+            Daily Fresh Mandi Offer
           </span>
-          <h3 class="text-2xl sm:text-3xl font-black text-white">
-            Dekhiye Ye Website Aapको Har Mahine Kitna <span class="text-amber-400">Extra Profit (₹₹₹)</span> Dilayegi:
-          </h3>
-          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-            Just 8 family grocery/retail orders a day (@ ₹350 net profit per ₹2,500 family order) generates ₹84,000/month in extra doorstep sales!
+          <h1 class="mt-2.5 text-xl sm:text-3xl font-extrabold leading-tight">
+            Taza Sabji, Phal, Shuddh Dairy &amp; Dry Fruits — Sidha Aapke Ghar!
+          </h1>
+          <p class="mt-1.5 text-xs sm:text-sm text-emerald-50">
+            ₹499 se upar ke order par <strong>Free Home Delivery</strong> • 30–45 minute mein delivery • Cash on Delivery ya UPI se payment.
           </p>
-
-          <div class="p-5 rounded-2xl bg-[#050811]/90 border border-slate-800 space-y-3">
-            <div class="flex items-center justify-between">
-              <label for="roiSlider" class="text-xs sm:text-sm font-bold text-cyan-300">Monthly Family Ration / Home Delivery Orders Per Day:</label>
-              <span id="roiQtyDisplay" class="px-3 py-1 rounded-lg bg-cyan-400/20 border border-cyan-400 text-cyan-300 font-mono text-base font-black">8</span>
-            </div>
-            <input id="roiSlider" type="range" min="2" max="40" value="8" oninput="updateRoiCalc()" class="w-full accent-amber-400 cursor-pointer h-2 bg-slate-800 rounded-lg" />
-            <div class="flex justify-between text-[11px] font-mono text-slate-500">
-              <span>Conservative (2)</span>
-              <span>Average Growth</span>
-              <span>High Demand (40)</span>
-            </div>
-          </div>
         </div>
-
-        <div class="lg:col-span-5">
-          <div class="rounded-2xl bg-[#050811] border-2 border-emerald-400/60 p-6 text-center space-y-4 shadow-2xl">
-            <p class="text-xs font-mono uppercase text-slate-400">ESTIMATED EXTRA MONTHLY REVENUE</p>
-            <div id="roiMonthlyAmount" class="text-4xl sm:text-5xl font-black text-emerald-400 font-mono">
-              ₹84,000 / mo
-            </div>
-            <div class="py-2 px-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-xs text-emerald-300 font-bold">
-              📈 Yearly Extra Business: <span id="roiYearlyAmount" class="font-mono underline">₹1,008,000 / year</span>
-            </div>
-            <p class="text-[11px] font-medium text-amber-300">Sirf andaza, guarantee nahi — actual results aapke business aur local demand par depend karte hain.</p>
-            <div class="text-xs text-amber-300 font-mono">
-              ⚡ Website One-Time Cost: <strong class="text-white">Just ₹9,999</strong> <br/>
-              ✅ <span class="underline">Sirf andaza, guarantee nahi • 5–7 business days delivery</span>
-            </div>
-            <a id="roiLockBtn" href="https://wa.me/918770912734?text=Hi%20UIKEY%20LABS!%20I%20calculated%20my%20ROI%20on%20/demos/retail%20and%20want%20to%20book%20this%20website%20at%2050%25%20OFF!" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-400 hover:from-amber-300 hover:to-yellow-300 text-[#050811] font-black text-xs sm:text-sm block shadow-lg transition-all">
-              🚀 Request This Website on WhatsApp →</a>
-          </div>
+        <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+          <a href="#products-section" class="rounded-xl bg-white px-4 py-2.5 text-xs sm:text-sm font-extrabold text-emerald-800 shadow hover:bg-emerald-50 transition-colors">
+            Shop Now ↓
+          </a>
+          <a href="#store-info" class="rounded-xl border border-white/40 bg-white/10 px-4 py-2.5 text-xs sm:text-sm font-bold text-white hover:bg-white/20 transition-colors">
+            Dukaan &amp; Timing
+          </a>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- CATALOGUE / SERVICES / PACKAGES GRID -->
-  <section id="catalogue" class="max-w-7xl mx-auto px-4 sm:px-6 py-12 border-t border-slate-800/80">
-    <div class="text-center max-w-3xl mx-auto mb-10 space-y-2">
-      <span class="text-xs font-mono uppercase tracking-widest text-cyan-300">INTERACTIVE CUSTOMER FUNNEL</span>
-      <h2 class="text-2xl sm:text-4xl font-black text-white">Today's Super-Saver Deals — Click to Order on WhatsApp</h2>
-      <p class="text-slate-400 text-xs sm:text-sm">Customers can either tap ready combos or send a photo of their monthly grocery list on WhatsApp.</p>
-    </div>
-
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-      
-      <div class="rounded-3xl bg-[#0A1022] border border-slate-800 hover:border-cyan-400/40 p-6 flex flex-col justify-between transition-all shadow-lg group">
+    <!-- PRODUCTS GRID (2 PER ROW ON PHONE) -->
+    <section id="products-section" class="mt-7">
+      <div class="flex items-center justify-between gap-2">
         <div>
-          <div class="flex items-center justify-between gap-2 mb-3">
-            <span class="px-2.5 py-1 rounded-full text-[10px] font-mono font-bold uppercase border bg-cyan-400/15 text-cyan-300 border-cyan-400/40">WHOLESALE FAMILY SAVER</span>
-            <span class="text-sm font-black text-emerald-400 font-mono">₹2,499 (MRP ₹3,150)</span>
-          </div>
-          <h3 class="text-lg sm:text-xl font-extrabold text-white mb-2 group-hover:text-cyan-300 transition-colors">Monthly Family Ration Mega Pack (Atta 10kg, Rice 5kg, Oil 5L, Pulses)</h3>
-          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed mb-6">Aashirvaad Chakki Atta 10kg, Daawat Basmati 5kg, Fortune Sunlite 5L, Toor Dal 2kg, Sugar 5kg & Tata Tea 1kg.</p>
+          <h2 id="catalogHeading" class="text-lg sm:text-2xl font-extrabold text-slate-900">All Fresh Products</h2>
+          <p id="catalogSub" class="text-xs text-slate-500">Har product par "Add" dabakar cart me jodein aur WhatsApp par order bhejein.</p>
         </div>
-        <button type="button" onclick="quickBookItem('Monthly Family Ration Mega Pack (Atta 10kg, Rice 5kg, Oil 5L, Pulses)', '₹2,499 (MRP ₹3,150)')" class="w-full py-3 px-4 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-[#050811] font-black text-xs sm:text-sm text-center transition-all shadow-md">
-          Order Monthly Ration Pack →
-        </button>
-      </div>
-      <div class="rounded-3xl bg-[#0A1022] border border-slate-800 hover:border-cyan-400/40 p-6 flex flex-col justify-between transition-all shadow-lg group">
-        <div>
-          <div class="flex items-center justify-between gap-2 mb-3">
-            <span class="px-2.5 py-1 rounded-full text-[10px] font-mono font-bold uppercase border bg-cyan-400/15 text-cyan-300 border-cyan-400/40">100% FARM FRESH</span>
-            <span class="text-sm font-black text-emerald-400 font-mono">₹1,199 (Save ₹400)</span>
-          </div>
-          <h3 class="text-lg sm:text-xl font-extrabold text-white mb-2 group-hover:text-cyan-300 transition-colors">Premium Kashmiri Dry Fruits & Immunity Gift Box (1.5 Kg)</h3>
-          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed mb-6">California Almonds 500g, Jumbo W240 Cashews 500g, Kashmiri Walnuts 250g & Afghani Anjeer 250g.</p>
-        </div>
-        <button type="button" onclick="quickBookItem('Premium Kashmiri Dry Fruits & Immunity Gift Box (1.5 Kg)', '₹1,199 (Save ₹400)')" class="w-full py-3 px-4 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-[#050811] font-black text-xs sm:text-sm text-center transition-all shadow-md">
-          Order Dry Fruits Box →
-        </button>
-      </div>
-      <div class="rounded-3xl bg-[#0A1022] border border-slate-800 hover:border-cyan-400/40 p-6 flex flex-col justify-between transition-all shadow-lg group">
-        <div>
-          <div class="flex items-center justify-between gap-2 mb-3">
-            <span class="px-2.5 py-1 rounded-full text-[10px] font-mono font-bold uppercase border bg-cyan-400/15 text-cyan-300 border-cyan-400/40">SUPER FAST PARCHA ORDER</span>
-            <span class="text-sm font-black text-emerald-400 font-mono">30-Min Packing</span>
-          </div>
-          <h3 class="text-lg sm:text-xl font-extrabold text-white mb-2 group-hover:text-cyan-300 transition-colors">Upload Photo of Your Handwritten Kirana / Medicine List</h3>
-          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed mb-6">Don't want to type? Just click a photo of your notebook list on WhatsApp and our rider will deliver it in 30 mins!</p>
-        </div>
-        <button type="button" onclick="quickBookItem('Upload Photo of Your Handwritten Kirana / Medicine List', '30-Min Packing')" class="w-full py-3 px-4 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-[#050811] font-black text-xs sm:text-sm text-center transition-all shadow-md">
-          Send List Photo on WhatsApp →
-        </button>
-      </div>
-      <div class="rounded-3xl bg-[#0A1022] border border-slate-800 hover:border-cyan-400/40 p-6 flex flex-col justify-between transition-all shadow-lg group">
-        <div>
-          <div class="flex items-center justify-between gap-2 mb-3">
-            <span class="px-2.5 py-1 rounded-full text-[10px] font-mono font-bold uppercase border bg-cyan-400/15 text-cyan-300 border-cyan-400/40">AUTHORIZED DEALER WARRANTY</span>
-            <span class="text-sm font-black text-emerald-400 font-mono">Up to 35% Below MRP</span>
-          </div>
-          <h3 class="text-lg sm:text-xl font-extrabold text-white mb-2 group-hover:text-cyan-300 transition-colors">Smart Home Kitchen Appliances (Mixer, Induction, Air Fryer)</h3>
-          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed mb-6">Philips Digital Air Fryer, Prestige Induction Cooktop & Bajaj 750W Mixer Grinder with same-day home demo.</p>
-        </div>
-        <button type="button" onclick="quickBookItem('Smart Home Kitchen Appliances (Mixer, Induction, Air Fryer)', 'Up to 35% Below MRP')" class="w-full py-3 px-4 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-[#050811] font-black text-xs sm:text-sm text-center transition-all shadow-md">
-          Check Electronics Offer Price →
-        </button>
-      </div>
-      <div class="rounded-3xl bg-[#0A1022] border border-slate-800 hover:border-cyan-400/40 p-6 flex flex-col justify-between transition-all shadow-lg group">
-        <div>
-          <div class="flex items-center justify-between gap-2 mb-3">
-            <span class="px-2.5 py-1 rounded-full text-[10px] font-mono font-bold uppercase border bg-cyan-400/15 text-cyan-300 border-cyan-400/40">MORNING 7 AM DELIVERY</span>
-            <span class="text-sm font-black text-emerald-400 font-mono">Starting ₹65</span>
-          </div>
-          <h3 class="text-lg sm:text-xl font-extrabold text-white mb-2 group-hover:text-cyan-300 transition-colors">Farm-Fresh Organic Dairy, Paneer, Cold-Pressed Oils & Millets</h3>
-          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed mb-6">A2 Gir Cow Ghee, Wood-pressed Mustard & Coconut Oil, Fresh Malai Paneer & Unpolished Foxtail Millets.</p>
-        </div>
-        <button type="button" onclick="quickBookItem('Farm-Fresh Organic Dairy, Paneer, Cold-Pressed Oils & Millets', 'Starting ₹65')" class="w-full py-3 px-4 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-[#050811] font-black text-xs sm:text-sm text-center transition-all shadow-md">
-          Subscribe Morning Delivery →
-        </button>
-      </div>
-      <div class="rounded-3xl bg-[#0A1022] border border-slate-800 hover:border-cyan-400/40 p-6 flex flex-col justify-between transition-all shadow-lg group">
-        <div>
-          <div class="flex items-center justify-between gap-2 mb-3">
-            <span class="px-2.5 py-1 rounded-full text-[10px] font-mono font-bold uppercase border bg-cyan-400/15 text-cyan-300 border-cyan-400/40">B2B HORECA SUPPLY</span>
-            <span class="text-sm font-black text-emerald-400 font-mono">GST Billing Available</span>
-          </div>
-          <h3 class="text-lg sm:text-xl font-extrabold text-white mb-2 group-hover:text-cyan-300 transition-colors">Wholesale Bulk Order for Hotels, Cafes & Marriage Catering</h3>
-          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed mb-6">Special wholesale crate pricing on edible oils, spices, dairy, disposables & beverages for local businesses.</p>
-        </div>
-        <button type="button" onclick="quickBookItem('Wholesale Bulk Order for Hotels, Cafes & Marriage Catering', 'GST Billing Available')" class="w-full py-3 px-4 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-[#050811] font-black text-xs sm:text-sm text-center transition-all shadow-md">
-          Request Wholesale Rate Card →
-        </button>
-      </div>
-    </div>
-  </section>
-
-  <!-- WEAPON #3: BRUTAL REALITY CHECK — WITHOUT WEBSITE vs WITH UIKEY LABS -->
-  <section class="max-w-7xl mx-auto px-4 sm:px-6 py-12">
-    <div class="text-center max-w-3xl mx-auto mb-8">
-      <span class="px-3 py-1 rounded-full bg-rose-500/15 border border-rose-500/40 text-rose-300 font-mono text-xs font-bold uppercase">
-        ⚠️ WHY YOUR COMPETITORS ARE WINNING ONLINE
-      </span>
-      <h3 class="text-2xl sm:text-4xl font-black text-white mt-2">
-        Bina Website Ke Nuksan vs <span class="text-cyan-400">UIKEY LABS Automation</span>
-      </h3>
-    </div>
-
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-      <!-- Without Website -->
-      <div class="rounded-3xl bg-rose-950/20 border-2 border-rose-500/40 p-6 sm:p-8 space-y-4">
-        <div class="flex items-center justify-between border-b border-rose-500/30 pb-3">
-          <h4 class="text-lg sm:text-xl font-black text-rose-300">❌ Abhi (Without This Website)</h4>
-          <span class="px-2.5 py-1 rounded bg-rose-500/20 text-rose-300 font-mono text-[10px] font-bold">LOSING CUSTOMERS DAILY</span>
-        </div>
-        <ul class="space-y-3">
-          <li class="flex items-start gap-2.5 text-xs sm:text-sm text-rose-200/90"><span class="text-rose-400 font-black shrink-0 mt-0.5">✖</span><span>Blinkit, Zepto, JioMart & Flipkart are stealing your 10-year-old loyal neighborhood customers.</span></li>
-<li class="flex items-start gap-2.5 text-xs sm:text-sm text-rose-200/90"><span class="text-rose-400 font-black shrink-0 mt-0.5">✖</span><span>Young families prefer ordering on their phone instead of standing at a crowded shop counter.</span></li>
-<li class="flex items-start gap-2.5 text-xs sm:text-sm text-rose-200/90"><span class="text-rose-400 font-black shrink-0 mt-0.5">✖</span><span>Festive Dry Fruit boxes, Electronics & Wholesale Combos stay unsold in stock without digital promotion.</span></li>
-<li class="flex items-start gap-2.5 text-xs sm:text-sm text-rose-200/90"><span class="text-rose-400 font-black shrink-0 mt-0.5">✖</span><span>Zero system to send 1-click monthly restock reminders to 500+ colony households.</span></li>
-        </ul>
-      </div>
-
-      <!-- With UIKEY LABS -->
-      <div class="rounded-3xl bg-emerald-950/20 border-2 border-emerald-400/50 p-6 sm:p-8 space-y-4 shadow-[0_0_40px_rgba(16,185,129,0.12)]">
-        <div class="flex items-center justify-between border-b border-emerald-500/30 pb-3">
-          <h4 class="text-lg sm:text-xl font-black text-emerald-300">✅ 48 Hours Baad (With UIKEY LABS)</h4>
-          <span class="px-2.5 py-1 rounded bg-emerald-400 text-[#050811] font-mono text-[10px] font-black">24×7 AUTO-SALES</span>
-        </div>
-        <ul class="space-y-3">
-          <li class="flex items-start gap-2.5 text-xs sm:text-sm text-emerald-100"><span class="text-emerald-400 font-black shrink-0 mt-0.5">✔</span><span>Your Own 30-Minute Neighborhood Quick-Commerce Store — with ZERO app development cost!</span></li>
-<li class="flex items-start gap-2.5 text-xs sm:text-sm text-emerald-100"><span class="text-emerald-400 font-black shrink-0 mt-0.5">✔</span><span>'Upload Parcha Photo on WhatsApp' button lets elders & homemakers order monthly ration in 10 seconds.</span></li>
-<li class="flex items-start gap-2.5 text-xs sm:text-sm text-emerald-100"><span class="text-emerald-400 font-black shrink-0 mt-0.5">✔</span><span>Lock 200+ colony families on recurring ₹2,500–₹5,000 monthly grocery subscriptions.</span></li>
-<li class="flex items-start gap-2.5 text-xs sm:text-sm text-emerald-100"><span class="text-emerald-400 font-black shrink-0 mt-0.5">✔</span><span>Beat quick-commerce apps with your personal trust + wholesale family discounts!</span></li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- INTERACTIVE WHATSAPP BOOKING / ORDER SIMULATOR -->
-  <section id="booking-simulator" class="max-w-4xl mx-auto px-4 sm:px-6 py-12">
-    <div class="rounded-3xl bg-gradient-to-b from-[#0E1730] to-[#0A1022] border-2 border-cyan-400/40 p-6 sm:p-10 shadow-2xl">
-      <div class="text-center max-w-2xl mx-auto mb-8">
-        <span class="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 font-mono text-xs font-bold">
-          💬 LIVE WHATSAPP FUNNEL SIMULATOR
+        <span id="productCountBadge" class="rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1 text-xs font-bold text-emerald-800">
+          12 items
         </span>
-        <h3 class="text-2xl sm:text-3xl font-black text-white mt-3">30-Minute WhatsApp Express Checkout</h3>
-        <p class="text-slate-300 text-xs sm:text-sm mt-1">Enter your delivery address and items—your order goes directly to the store counter on WhatsApp!</p>
       </div>
 
-      <form onsubmit="submitDemoBooking(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div>
-          <label class="block text-xs font-mono uppercase text-slate-300 mb-1.5">Customer / Client Name *</label>
-          <input id="simName" type="text" required placeholder="e.g. Rahul Sharma" class="w-full px-4 py-3 rounded-xl bg-[#050811] border border-slate-700 text-white text-sm focus:border-cyan-400 focus:outline-none" />
+      <div id="productGrid" class="mt-4 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
+        <!-- Rendered by JS -->
+      </div>
+
+      <div id="emptyState" class="hidden mt-6 rounded-2xl border border-slate-200 bg-white p-8 text-center">
+        <p class="text-sm font-bold text-slate-800">Is category ya search mein abhi koi product nahi mila.</p>
+        <p class="mt-1 text-xs text-slate-500">Sabji, Phal, Dairy ya Dry Fruits category dekhein ya search clear karein.</p>
+        <button id="resetFilterBtn" type="button" class="mt-4 rounded-xl bg-emerald-600 px-4 py-2 text-xs font-bold text-white hover:bg-emerald-700">
+          Show All Products
+        </button>
+      </div>
+    </section>
+
+    <!-- DUKAAN KI PHOTO, DELIVERY JANKARI, TIMING & CONTACT -->
+    <section id="store-info" class="mt-12 rounded-2xl border border-slate-200 bg-white p-4 sm:p-6 shadow-sm">
+      <div class="grid grid-cols-1 gap-6 md:grid-cols-2 md:items-center">
+        <div class="overflow-hidden rounded-xl border border-slate-200 bg-slate-100">
+          <img
+            src="/demos/retail-img/shop.jpg"
+            alt="Apna Fresh Mart Dukaan Photo"
+            class="h-60 sm:h-72 w-full object-cover"
+          />
         </div>
-        <div>
-          <label class="block text-xs font-mono uppercase text-slate-300 mb-1.5">Phone / WhatsApp Number *</label>
-          <input id="simPhone" type="tel" required placeholder="+91 98765 43210" class="w-full px-4 py-3 rounded-xl bg-[#050811] border border-slate-700 text-white text-sm focus:border-cyan-400 focus:outline-none" />
+        <div class="space-y-4">
+          <div>
+            <span class="inline-block rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-bold text-emerald-700">
+              Our Neighborhood Store (Sample Demo)
+            </span>
+            <h2 class="mt-1.5 text-xl sm:text-2xl font-extrabold text-slate-900">
+              Apna Fresh Mart — Delivery, Timing &amp; Contact
+            </h2>
+            <p class="mt-1 text-xs sm:text-sm text-slate-600">
+              Rozana subah taza mandi se aayi sabjiyan, phal, shuddh dairy aur premium dry fruits sidha aapke ghar tak.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 text-xs sm:text-sm">
+            <div class="rounded-xl border border-slate-200 bg-slate-50 p-3.5">
+              <p class="font-bold text-slate-900">🚚 Delivery Jankari</p>
+              <p class="mt-1 text-slate-600">5 KM ke andar 30–45 min delivery. ₹499+ par Free Delivery (warna ₹29 charge).</p>
+            </div>
+            <div class="rounded-xl border border-slate-200 bg-slate-50 p-3.5">
+              <p class="font-bold text-slate-900">🕒 Dukaan Timing</p>
+              <p class="mt-1 text-slate-600">Somwar – Raviwar (Rozana)<br />Subah 7:00 AM – Raat 10:00 PM</p>
+            </div>
+            <div class="rounded-xl border border-slate-200 bg-slate-50 p-3.5">
+              <p class="font-bold text-slate-900">📍 Pata (Sample Address)</p>
+              <p class="mt-1 text-slate-600">Shop No. 12, Main Market Road, Near Bus Stand</p>
+            </div>
+            <div class="rounded-xl border border-slate-200 bg-slate-50 p-3.5">
+              <p class="font-bold text-slate-900">📞 Contact &amp; Order</p>
+              <p class="mt-1 text-slate-600">Phone / WhatsApp: +91 98765 00000 (Sample)</p>
+            </div>
+          </div>
         </div>
-        <div class="sm:col-span-2">
-          <label class="block text-xs font-mono uppercase text-slate-300 mb-1.5">Select Order Category *</label>
-          <select id="simService" class="w-full px-4 py-3 rounded-xl bg-[#050811] border border-slate-700 text-white text-sm focus:border-cyan-400 focus:outline-none">
-            <option value="Monthly Family Ration Mega Pack (₹2,499)">Monthly Family Ration Mega Pack (₹2,499)</option>
-              <option value="Premium Dry Fruits Pack 1.5Kg (₹1,199)">Premium Dry Fruits Pack 1.5Kg (₹1,199)</option>
-              <option value="Custom Grocery List (I will send photo/text on WhatsApp)">Custom Grocery List (I will send photo/text on WhatsApp)</option>
-              <option value="Kitchen & Home Electronics Offer">Kitchen & Home Electronics Offer</option>
-              <option value="B2B Wholesale / Catering Bulk Inquiry">B2B Wholesale / Catering Bulk Inquiry</option>
-          </select>
-        </div>
-        <div>
-          <label class="block text-xs font-mono uppercase text-slate-300 mb-1.5">Preferred Date / Time</label>
-          <input id="simDate" type="text" value="Today / Tomorrow Evening" class="w-full px-4 py-3 rounded-xl bg-[#050811] border border-slate-700 text-white text-sm focus:border-cyan-400 focus:outline-none" />
-        </div>
-        <div>
-          <label class="block text-xs font-mono uppercase text-slate-300 mb-1.5">Special Note / City</label>
-          <input id="simNote" type="text" placeholder="Any specific requirement..." class="w-full px-4 py-3 rounded-xl bg-[#050811] border border-slate-700 text-white text-sm focus:border-cyan-400 focus:outline-none" />
-        </div>
-        <div class="sm:col-span-2 pt-2">
-          <button type="submit" class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-emerald-400 to-cyan-400 hover:from-emerald-300 hover:to-cyan-300 text-[#050811] font-black text-sm sm:text-base shadow-xl transition-all">
-            📲 Test How Customers Will Send You Orders on WhatsApp →
-          </button>
-        </div>
-      </form>
+      </div>
+    </section>
+
+    <!-- SIMPLE CTA BUTTON FOR BUSINESS OWNERS -->
+    <section class="mt-10 text-center">
+      <div class="inline-flex flex-col items-center gap-2 rounded-2xl border border-slate-200 bg-white px-6 py-5 shadow-sm">
+        <p class="text-xs font-medium text-slate-500">Apni Kirana, Sabji ya Supermarket dukaan ke liye</p>
+        <a
+          href="/payment?tier=growth&amp;currency=inr"
+          class="inline-flex items-center gap-2 rounded-xl bg-slate-900 px-5 py-2.5 text-xs sm:text-sm font-bold text-white hover:bg-slate-800 transition-colors"
+        >
+          Aisi website chahiye? →
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="mt-10 border-t border-slate-200 bg-white py-6 text-center text-xs text-slate-500">
+    <div class="mx-auto max-w-6xl px-4">
+      <p class="font-semibold text-slate-700">Apna Fresh Mart • Sample Demo Website by UIKEY LABS</p>
+      <p class="mt-1">Sample demo with fictional store data and prices for demonstration purposes.</p>
     </div>
-  </section>
+  </footer>
 
-  
+  <!-- MOBILE FLOATING CART BAR (VISIBLE WHEN CART HAS ITEMS) -->
+  <div id="mobileCartBar" class="fixed bottom-3 left-3 right-3 z-40 hidden sm:hidden">
+    <button
+      id="mobileCartBarBtn"
+      type="button"
+      class="flex w-full items-center justify-between rounded-2xl bg-emerald-600 px-4 py-3 text-white shadow-xl"
+    >
+      <div class="text-left">
+        <p id="mobileCartSummary" class="text-xs font-bold">0 items • ₹0</p>
+        <p class="text-[11px] text-emerald-100">Cart dekhein &amp; WhatsApp par order karein</p>
+      </div>
+      <span class="rounded-xl bg-white px-3 py-1.5 text-xs font-extrabold text-emerald-700">
+        View Cart →
+      </span>
+    </button>
+  </div>
 
-  
+  <!-- SLIDE-OVER CART DRAWER -->
+  <div id="cartOverlay" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs">
+    <div class="ml-auto flex h-full w-full max-w-md flex-col bg-white shadow-2xl">
+      <div class="flex items-center justify-between border-b border-slate-200 px-4 py-3.5">
+        <div>
+          <h2 class="text-base font-extrabold text-slate-900">Your Shopping Cart</h2>
+          <p class="text-[11px] text-slate-500">Free delivery on orders ₹499+</p>
+        </div>
+        <button id="closeCartBtn" type="button" class="rounded-lg border border-slate-200 px-2.5 py-1 text-xs font-bold text-slate-600 hover:bg-slate-100">
+          ✕ Close
+        </button>
+      </div>
+
+      <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-4 space-y-3">
+        <!-- Cart items rendered here -->
+      </div>
+
+      <div class="border-t border-slate-200 bg-slate-50 p-4 space-y-3">
+        <div class="space-y-1 text-xs">
+          <div class="flex justify-between text-slate-600">
+            <span>Items Subtotal</span>
+            <span id="cartSubtotal" class="font-semibold text-slate-900">₹0</span>
+          </div>
+          <div class="flex justify-between text-slate-600">
+            <span>Delivery Fee</span>
+            <span id="cartDelivery" class="font-semibold text-emerald-700">Free</span>
+          </div>
+          <div class="flex justify-between border-t border-slate-200 pt-1.5 text-sm font-extrabold text-slate-900">
+            <span>Total Payable</span>
+            <span id="cartGrandTotal">₹0</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 gap-2">
+          <input id="custName" type="text" placeholder="Aapka Naam (e.g. Rajesh)" class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs text-slate-900 focus:border-emerald-500 focus:outline-none" />
+          <input id="custAddress" type="text" placeholder="Delivery Address / Mohalla" class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs text-slate-900 focus:border-emerald-500 focus:outline-none" />
+        </div>
+
+        <button
+          id="whatsappOrderBtn"
+          type="button"
+          class="w-full rounded-xl bg-emerald-600 py-3 text-sm font-extrabold text-white shadow hover:bg-emerald-700 transition-colors disabled:opacity-50"
+        >
+          📲 WhatsApp par Order Bhejein
+        </button>
+      </div>
+    </div>
+  </div>
 
   <script>
-    var ROI_UNIT_VALUE = 350;
-    var IS_DAILY_MULTIPLIER = true;
-    var DEMO_TOASTS = [];
-    var currentToastIdx = 0;
+    const PRODUCTS = [
+      { id: "tomatoes", name: "Desi Tamatar (Tomatoes)", weight: "1 kg", price: 40, category: "Sabji", image: "/demos/retail-img/tomatoes.jpg" },
+      { id: "potatoes", name: "Taza Aloo (Potatoes)", weight: "1 kg", price: 32, category: "Sabji", image: "/demos/retail-img/potatoes.jpg" },
+      { id: "onions", name: "Lal Pyaz (Red Onions)", weight: "1 kg", price: 45, category: "Sabji", image: "/demos/retail-img/onions.jpg" },
+      { id: "bhindi", name: "Hari Bhindi (Ladyfinger)", weight: "500 g", price: 35, category: "Sabji", image: "/demos/retail-img/bhindi.jpg" },
+      { id: "mangoes", name: "Alphonso Aam (Mangoes)", weight: "1 kg", price: 140, category: "Phal", image: "/demos/retail-img/mangoes.jpg" },
+      { id: "milk", name: "Full Cream Taza Doodh (Milk)", weight: "1 Litre", price: 66, category: "Dairy", image: "/demos/retail-img/milk.jpg" },
+      { id: "ghee", name: "Shuddh Cow Desi Ghee", weight: "500 ml", price: 340, category: "Dairy", image: "/demos/retail-img/ghee.jpg" },
+      { id: "paneer", name: "Fresh Malai Paneer", weight: "200 g", price: 90, category: "Dairy", image: "/demos/retail-img/paneer.jpg" },
+      { id: "curd", name: "Creamy Dahi (Fresh Curd)", weight: "400 g", price: 45, category: "Dairy", image: "/demos/retail-img/curd.jpg" },
+      { id: "almonds", name: "California Badam (Almonds)", weight: "250 g", price: 220, category: "Dry Fruits", image: "/demos/retail-img/almonds.jpg" },
+      { id: "cashews", name: "Whole Kaju (Cashews)", weight: "250 g", price: 245, category: "Dry Fruits", image: "/demos/retail-img/cashews.jpg" },
+      { id: "raisins", name: "Golden Kishmish (Raisins)", weight: "250 g", price: 110, category: "Dry Fruits", image: "/demos/retail-img/raisins.jpg" }
+    ];
 
-    function updateRoiCalc() {
-      var qty = parseInt(document.getElementById('roiSlider').value, 10) || 1;
-      document.getElementById('roiQtyDisplay').innerText = qty;
-      var monthly = IS_DAILY_MULTIPLIER ? (qty * ROI_UNIT_VALUE * 30) : (qty * ROI_UNIT_VALUE);
-      var yearly = monthly * 12;
-      document.getElementById('roiMonthlyAmount').innerText = '₹' + monthly.toLocaleString('en-IN') + ' / mo';
-      document.getElementById('roiYearlyAmount').innerText = '₹' + yearly.toLocaleString('en-IN') + ' / year';
+    let activeCategory = "All";
+    let searchQuery = "";
+    const cart = {}; // id -> qty
+
+    const productGrid = document.getElementById("productGrid");
+    const emptyState = document.getElementById("emptyState");
+    const catalogHeading = document.getElementById("catalogHeading");
+    const productCountBadge = document.getElementById("productCountBadge");
+    const searchInput = document.getElementById("productSearch");
+
+    const cartOverlay = document.getElementById("cartOverlay");
+    const cartItemsContainer = document.getElementById("cartItemsContainer");
+    const headerCartCount = document.getElementById("headerCartCount");
+    const headerCartTotal = document.getElementById("headerCartTotal");
+    const mobileCartBar = document.getElementById("mobileCartBar");
+    const mobileCartSummary = document.getElementById("mobileCartSummary");
+    const cartSubtotalEl = document.getElementById("cartSubtotal");
+    const cartDeliveryEl = document.getElementById("cartDelivery");
+    const cartGrandTotalEl = document.getElementById("cartGrandTotal");
+    const whatsappOrderBtn = document.getElementById("whatsappOrderBtn");
+
+    function getCartStats() {
+      let count = 0;
+      let subtotal = 0;
+      const items = [];
+      for (const p of PRODUCTS) {
+        const qty = cart[p.id] || 0;
+        if (qty > 0) {
+          count += qty;
+          subtotal += qty * p.price;
+          items.push({ ...p, qty });
+        }
+      }
+      const delivery = subtotal === 0 || subtotal >= 499 ? 0 : 29;
+      return { count, subtotal, delivery, total: subtotal + delivery, items };
     }
 
-    function applyClientPersonalization() {
-      var biz = document.getElementById('customBizInput').value.trim();
-      var city = document.getElementById('customCityInput').value.trim();
-      if (!biz) {
-        alert('Please type the Client Business Name first!');
-        document.getElementById('customBizInput').focus();
+    function updateQty(id, delta) {
+      const next = (cart[id] || 0) + delta;
+      if (next <= 0) {
+        delete cart[id];
+      } else {
+        cart[id] = next;
+      }
+      renderProducts();
+      renderCart();
+    }
+
+    function renderProducts() {
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = PRODUCTS.filter((p) => {
+        const catOk = activeCategory === "All" || p.category === activeCategory;
+        const qOk = !q || p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q);
+        return catOk && qOk;
+      });
+
+      catalogHeading.textContent = activeCategory === "All" ? "All Fresh Products" : `${activeCategory} Products`;
+      productCountBadge.textContent = `${filtered.length} ${filtered.length === 1 ? "item" : "items"}`;
+
+      if (filtered.length === 0) {
+        productGrid.innerHTML = "";
+        emptyState.classList.remove("hidden");
         return;
       }
-      var fullTitle = city ? (biz + ' — ' + city) : biz;
-      document.getElementById('dynamicBrandName').innerText = fullTitle;
-      document.getElementById('cardOverlayBrand').innerText = fullTitle;
-      var prefixEl = document.getElementById('heroCustomBrandPrefix');
-      prefixEl.innerText = '✨ Welcome to ' + fullTitle;
-      prefixEl.classList.remove('hidden');
-      if (city) {
-        document.getElementById('heroCityBadge').innerText = 'Trusted in ' + city;
-      }
-      var banner = document.getElementById('personalizedBanner');
-      document.getElementById('bannerBizName').innerText = fullTitle;
-      banner.classList.remove('hidden');
-      document.title = fullTitle + ' — Official Website Preview | UIKEY LABS';
+      emptyState.classList.add("hidden");
 
-      var waMsg = "Hi UIKEY LABS! I just previewed the customized website for *" + fullTitle + "* (/demos/retail) and want to LOCK my area slot at 50% OFF!";
-      var waHref = "https://wa.me/918770912734?text=" + encodeURIComponent(waMsg);
-      document.getElementById('topClaimWaBtn').href = waHref;
-      document.getElementById('bottomClaimWaBtn').href = waHref;
-      document.getElementById('roiLockBtn').href = waHref;
+      productGrid.innerHTML = filtered.map((p) => {
+        const qty = cart[p.id] || 0;
+        return `
+          <article class="flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs transition-shadow hover:shadow-md">
+            <div>
+              <div class="aspect-square w-full overflow-hidden bg-slate-50 border-b border-slate-100">
+                <img src="${p.image}" alt="${p.name}" loading="lazy" class="h-full w-full object-cover" />
+              </div>
+              <div class="p-3 sm:p-4">
+                <span class="inline-block rounded-md bg-emerald-50 px-2 py-0.5 text-[10px] font-bold uppercase text-emerald-700">${p.category}</span>
+                <h3 class="mt-1.5 text-xs sm:text-sm font-bold text-slate-900 leading-snug line-clamp-2">${p.name}</h3>
+                <p class="mt-1 text-[11px] font-medium text-slate-500">${p.weight}</p>
+              </div>
+            </div>
+            <div class="flex items-center justify-between gap-2 px-3 pb-3 sm:px-4 sm:pb-4">
+              <span class="text-sm sm:text-base font-extrabold text-slate-900">₹${p.price}</span>
+              ${
+                qty === 0
+                  ? `<button type="button" onclick="updateQty('${p.id}', 1)" class="rounded-lg border border-emerald-600 bg-emerald-50 px-3 py-1.5 text-xs font-extrabold text-emerald-700 hover:bg-emerald-600 hover:text-white transition-colors">Add</button>`
+                  : `<div class="inline-flex items-center rounded-lg bg-emerald-600 text-white font-bold text-xs">
+                      <button type="button" onclick="updateQty('${p.id}', -1)" class="px-2.5 py-1.5 hover:bg-emerald-700 rounded-l-lg">−</button>
+                      <span class="px-2">${qty}</span>
+                      <button type="button" onclick="updateQty('${p.id}', 1)" class="px-2.5 py-1.5 hover:bg-emerald-700 rounded-r-lg">+</button>
+                    </div>`
+              }
+            </div>
+          </article>
+        `;
+      }).join("");
     }
 
-    function copyPersonalizedClientLink() {
-      var biz = document.getElementById('customBizInput').value.trim() || 'Apna SuperMart';
-      var city = document.getElementById('customCityInput').value.trim() || 'Your City';
-      var baseUrl = window.location.href.split('?')[0];
-      var shareUrl = baseUrl + '?biz=' + encodeURIComponent(biz) + '&city=' + encodeURIComponent(city);
-      var pitchText = "Namaste *" + biz + " (" + city + ")* Team! 👋\n\n"
-        + "Maine aapke business ke liye ek ultra-fast (<0.4s) *Live Demo Website* taiyar ki hai jisme aapka naam, rates aur direct WhatsApp Booking/Order system laga hai.\n\n"
-        + "👉 *Yahan click karke apna Live Preview dekhiye:*\n" + shareUrl + "\n\n"
-        + "🔥 First 10 Businesses ke liye *Transparent Pricing* (Starts ₹9,999) + 1 Area Exclusivity Lock hai. Bataiye ise aapke official domain par kab live karein? — *UIKEY LABS (+91 87709 12734)*";
+    function renderCart() {
+      const stats = getCartStats();
+      headerCartCount.textContent = String(stats.count);
+      headerCartTotal.textContent = `• ₹${stats.subtotal}`;
 
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(pitchText).then(function() {
-          var btn = document.getElementById('copyLinkBtn');
-          btn.innerText = '✅ Pitch + Link Copied!';
-          setTimeout(function() { btn.innerText = '📋 Copy Client Link'; }, 3000);
-        });
+      if (stats.count > 0) {
+        mobileCartBar.classList.remove("hidden");
+        mobileCartSummary.textContent = `${stats.count} ${stats.count === 1 ? "item" : "items"} • ₹${stats.total}`;
       } else {
-        prompt('Copy this WhatsApp Client Pitch + Link:', pitchText);
+        mobileCartBar.classList.add("hidden");
       }
-    }
 
-    // Auto-read ?biz=...&city=... on page load so clients see their own name immediately!
-    (function initFromUrlParams() {
-      var params = new URLSearchParams(window.location.search);
-      var bizParam = params.get('biz') || params.get('name');
-      var cityParam = params.get('city');
-      if (bizParam) {
-        document.getElementById('customBizInput').value = bizParam;
-        if (cityParam) document.getElementById('customCityInput').value = cityParam;
-        applyClientPersonalization();
+      cartSubtotalEl.textContent = `₹${stats.subtotal}`;
+      cartDeliveryEl.textContent = stats.delivery === 0 ? "Free" : `₹${stats.delivery}`;
+      cartGrandTotalEl.textContent = `₹${stats.total}`;
+      whatsappOrderBtn.disabled = stats.count === 0;
+
+      if (stats.items.length === 0) {
+        cartItemsContainer.innerHTML = `
+          <div class="py-12 text-center">
+            <p class="text-3xl">🛒</p>
+            <p class="mt-2 text-sm font-bold text-slate-800">Aapka cart abhi khaali hai</p>
+            <p class="mt-1 text-xs text-slate-500">Sabji, Phal, Dairy ya Dry Fruits add karein.</p>
+          </div>
+        `;
+        return;
       }
-      
-    })();
 
-    function quickBookItem(itemName, price) {
-      var selectEl = document.getElementById('simService');
-      var customText = itemName + ' (' + price + ')';
-      var opt = document.createElement('option');
-      opt.value = customText;
-      opt.text = customText;
-      selectEl.add(opt);
-      selectEl.value = customText;
-      document.getElementById('booking-simulator').scrollIntoView({ behavior: 'smooth' });
-      document.getElementById('simName').focus();
+      cartItemsContainer.innerHTML = stats.items.map((item) => `
+        <div class="flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white p-2.5">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <img src="${item.image}" alt="${item.name}" class="h-12 w-12 rounded-lg object-cover border border-slate-100 shrink-0" />
+            <div class="min-w-0">
+              <p class="truncate text-xs font-bold text-slate-900">${item.name}</p>
+              <p class="text-[11px] text-slate-500">${item.weight} • ₹${item.price}</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <div class="inline-flex items-center rounded-lg border border-emerald-600 bg-emerald-50 text-emerald-800 text-xs font-bold">
+              <button type="button" onclick="updateQty('${item.id}', -1)" class="px-2 py-1 hover:bg-emerald-100">−</button>
+              <span class="px-1.5">${item.qty}</span>
+              <button type="button" onclick="updateQty('${item.id}', 1)" class="px-2 py-1 hover:bg-emerald-100">+</button>
+            </div>
+            <span class="w-12 text-right text-xs font-extrabold text-slate-900">₹${item.price * item.qty}</span>
+          </div>
+        </div>
+      `).join("");
     }
 
-    function submitDemoBooking(e) {
-      e.preventDefault();
-      var bizTitle = document.getElementById('dynamicBrandName').innerText;
-      var name = document.getElementById('simName').value.trim();
-      var phone = document.getElementById('simPhone').value.trim();
-      var service = document.getElementById('simService').value;
-      var date = document.getElementById('simDate').value.trim();
-      var note = document.getElementById('simNote').value.trim();
+    // Category buttons
+    document.querySelectorAll(".cat-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeCategory = btn.getAttribute("data-cat") || "All";
+        document.querySelectorAll(".cat-btn").forEach((b) => {
+          const isMatch = b === btn;
+          b.className = isMatch
+            ? "cat-btn rounded-full bg-emerald-600 px-4 py-1.5 text-xs font-bold text-white whitespace-nowrap shadow-sm"
+            : "cat-btn rounded-full border border-slate-200 bg-slate-50 px-4 py-1.5 text-xs font-semibold text-slate-700 hover:border-emerald-400 whitespace-nowrap";
+        });
+        renderProducts();
+      });
+    });
 
-      var msg = "Hello UIKEY LABS! I just tested the Live Demo for *" + bizTitle + "* (/demos/retail).\n\n"
-        + "📋 *Simulated Customer Booking:*\n"
-        + "• Customer Name: " + name + "\n"
-        + "• Phone: " + phone + "\n"
-        + "• Selected Option: " + service + "\n"
-        + "• Preferred Time: " + date + "\n"
-        + (note ? "• Note: " + note + "\n" : "")
-        + "\n🚀 Mujhe apne business ke liye yahi exact website 50% OFF me book karni hai!";
+    searchInput.addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderProducts();
+    });
 
-      var waUrl = "https://wa.me/918770912734?text=" + encodeURIComponent(msg);
-      window.open(waUrl, "_blank");
+    document.getElementById("resetFilterBtn").addEventListener("click", () => {
+      activeCategory = "All";
+      searchQuery = "";
+      searchInput.value = "";
+      document.querySelector('.cat-btn[data-cat="All"]').click();
+    });
+
+    function openCart() {
+      cartOverlay.classList.remove("hidden");
     }
+    function closeCart() {
+      cartOverlay.classList.add("hidden");
+    }
+
+    document.getElementById("openCartBtn").addEventListener("click", openCart);
+    document.getElementById("mobileCartBarBtn").addEventListener("click", openCart);
+    document.getElementById("closeCartBtn").addEventListener("click", closeCart);
+    cartOverlay.addEventListener("click", (e) => {
+      if (e.target === cartOverlay) closeCart();
+    });
+
+    whatsappOrderBtn.addEventListener("click", () => {
+      const stats = getCartStats();
+      if (stats.items.length === 0) return;
+      const name = document.getElementById("custName").value.trim() || "Customer";
+      const address = document.getElementById("custAddress").value.trim() || "Address on call";
+      const lines = stats.items.map((i, idx) => `${idx + 1}. ${i.name} (${i.weight}) x ${i.qty} = ₹${i.price * i.qty}`);
+      const msg = [
+        "*New Grocery Order — Apna Fresh Mart (Sample Demo)*",
+        "",
+        ...lines,
+        "",
+        `Subtotal: ₹${stats.subtotal}`,
+        `Delivery: ${stats.delivery === 0 ? "Free" : "₹" + stats.delivery}`,
+        `*Total Payable: ₹${stats.total}*`,
+        "",
+        `Name: ${name}`,
+        `Address: ${address}`,
+      ].join("\n");
+      window.open(`https://wa.me/918770912734?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
+    });
+
+    renderProducts();
+    renderCart();
   </script>
 </body>
 </html>
